@@ -3,324 +3,651 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>삼생화 三生花 — 카미챗 상세 소개</title>
+<title>삼생화 三生花 | 카미챗 상세 소개</title>
+<meta name="description" content="세 번의 봄, 같은 인연, 다른 결말. 가상의 동양 왕조 연국을 배경으로 한 시대극 · 정치 미스터리 · 로맨스 RP.">
+<meta name="theme-color" content="#120f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-html,body,#page{margin:0;width:100%;height:100%;border:0;background:#171318}
-body{overflow:hidden}
-#loading{position:fixed;inset:0;display:grid;place-items:center;color:#f3e6e8;font-family:"Apple SD Gothic Neo",sans-serif;background:#171318;z-index:2}
+:root{
+  --ink:#120f14;--ink2:#19141b;--ink3:#231c25;
+  --paper:#f3ebe3;--paper-dim:#cfc3bb;--muted:#9a8b90;
+  --blossom:#eab0bd;--blossom2:#c9748a;--blossom-deep:#9d4a5f;
+  --gold:#caa56c;--gold-dim:rgba(202,165,108,.35);
+  --line:rgba(243,235,227,.11);--line2:rgba(234,176,189,.22);
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --body:"Gowun Batang","Noto Serif KR",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);line-height:1.75;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--blossom-deep);color:#fff}
+
+/* ───── petals ───── */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-6vh;width:11px;height:9px;border-radius:9px 1px 9px 1px;background:linear-gradient(135deg,#f6cfd8,#d98a9d);opacity:.0;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,0,0) rotate(0);opacity:0}
+  8%{opacity:.75}
+  100%{transform:translate3d(-18vw,112vh,0) rotate(540deg);opacity:0}
+}
+
+/* ───── intro gate : 비 갠 연화강 ───── */
+.gate{position:fixed;inset:0;z-index:100;overflow:hidden;background:#0d0b0f;transition:opacity 1.2s ease,visibility 1.2s ease}
+.gate.gone{opacity:0;visibility:hidden}
+.g-scene{position:absolute;inset:-4%;background:url('../assets/sh/hero.png') center 94%/cover no-repeat;opacity:0;filter:blur(10px) saturate(.6) brightness(.7);transform:scale(1.14);animation:scene 9s 1.6s cubic-bezier(.2,.6,.2,1) forwards}
+@media(max-aspect-ratio:1/1){.g-scene{background-size:auto 170%;background-position:62% 100%}}
+@keyframes scene{to{opacity:.62;filter:blur(1.5px) saturate(.85) brightness(.78);transform:scale(1.02)}}
+.g-rain{position:absolute;inset:-20% -10%;background-image:repeating-linear-gradient(102deg,transparent 0 22px,rgba(225,220,235,.16) 22px 23px,transparent 23px 57px);background-size:180px 240px;opacity:.9;animation:rain .42s linear infinite,rainstop 3.6s .4s ease-out forwards}
+@keyframes rain{to{background-position:-50px 240px}}
+@keyframes rainstop{0%{opacity:.9}100%{opacity:0}}
+.g-mist{position:absolute;left:-40%;right:-40%;height:46%;pointer-events:none;background:radial-gradient(ellipse at 30% 50%,rgba(235,225,232,.16),transparent 60%),radial-gradient(ellipse at 72% 60%,rgba(234,176,189,.10),transparent 62%);filter:blur(18px);opacity:0;animation:mistin 4s 2.2s forwards,drift 26s linear infinite}
+.g-mist.m1{bottom:2%}
+.g-mist.m2{bottom:24%;animation-duration:4s,38s;animation-direction:normal,reverse;height:34%}
+@keyframes mistin{to{opacity:1}}
+@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.g-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 30%,rgba(13,11,15,.85) 100%),linear-gradient(180deg,rgba(13,11,15,.6),transparent 30%,transparent 70%,rgba(13,11,15,.9))}
+.g-lines{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 28px;z-index:2}
+.g-line{grid-area:1/1;margin:0;font-family:var(--serif);color:var(--paper);opacity:0;animation:flash both ease}
+.g-line.l1{font-size:clamp(15px,2.2vw,19px);letter-spacing:.32em;color:var(--paper-dim);animation-duration:3.1s;animation-delay:.5s}
+.g-line.l2{font-size:clamp(17px,2.5vw,23px);line-height:2;max-width:22em;animation-duration:3.6s;animation-delay:3.5s}
+.g-line.l3{font-size:clamp(38px,7vw,68px);letter-spacing:.1em;color:var(--blossom);text-shadow:0 0 40px rgba(234,176,189,.35);animation-duration:2.8s;animation-delay:7.2s}
+@keyframes flash{0%{opacity:0;transform:translateY(8px);filter:blur(4px)}22%{opacity:1;transform:none;filter:none}76%{opacity:1;filter:none}100%{opacity:0;filter:blur(3px)}}
+.g-final{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.g-title{display:flex;align-items:flex-start;gap:18px}
+.g-title h2{margin:0;writing-mode:vertical-rl;font-family:var(--serif);font-weight:900;font-size:clamp(56px,11vh,104px);letter-spacing:.24em;line-height:1;color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.6);opacity:0;animation:ink 2.4s 9.6s cubic-bezier(.2,.7,.2,1) forwards}
+.g-title span{writing-mode:vertical-rl;font-family:var(--serif);font-size:13px;letter-spacing:.5em;color:var(--blossom);padding-top:.4em;border-left:1px solid var(--line2);padding-left:12px;opacity:0;animation:fade 1.6s 10.8s forwards}
+@keyframes ink{0%{opacity:0;clip-path:inset(0 0 100% 0);filter:blur(6px)}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
+.g-place{font-size:12px;letter-spacing:.42em;padding-left:.42em;color:var(--paper-dim);opacity:0;animation:fade 1.4s 11.2s forwards}
+.gate-enter{padding:13px 34px;border:1px solid rgba(243,235,227,.28);background:rgba(13,11,15,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;color:var(--paper);letter-spacing:.3em;padding-left:calc(34px + .3em);font-size:13px;cursor:pointer;opacity:0;animation:fade 1.2s 11.6s forwards;transition:background .25s,border-color .25s,color .25s}
+.gate-enter:hover,.gate-enter:focus-visible{background:var(--blossom-deep);border-color:var(--blossom-deep);color:#fff;outline:none}
+.gate-skip{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;background:none;border:0;color:var(--muted);font-size:12px;letter-spacing:.1em;cursor:pointer;padding:8px}
+.gate-skip:hover{color:var(--paper)}
+@keyframes fade{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes bloom{0%{opacity:0;letter-spacing:.5em;filter:blur(8px)}100%{opacity:1;letter-spacing:.18em;filter:none}}
+
+/* ───── hero ───── */
+.hero{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch;overflow:hidden}
+.hero-art{position:relative;min-height:60svh;background:url('../assets/sh/hero.png') center 42%/cover no-repeat}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--ink) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 28%)}
+.hero-copy{position:relative;display:flex;flex-direction:column;justify-content:center;padding:96px clamp(24px,5vw,72px) 64px clamp(10px,2vw,24px)}
+.eyebrow{font-size:11px;letter-spacing:.32em;color:var(--gold);margin:0 0 22px}
+.hero h1{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(56px,8.4vw,112px);line-height:1;letter-spacing:.1em}
+.hero h1 small{display:block;margin-top:16px;font-size:.24em;font-weight:600;letter-spacing:.5em;color:var(--blossom)}
+.hero-line{margin:36px 0 0;font-family:var(--serif);font-size:clamp(18px,2vw,23px);line-height:1.85;color:var(--paper)}
+.hero-line span{color:var(--paper-dim);font-size:.82em}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0;list-style:none}
+.hero-badges li{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--paper-dim);background:rgba(255,255,255,.02)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--muted);text-decoration:none}
+.scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--muted),transparent);animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ───── nav ───── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(18,15,20,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 16px}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-mark{font-family:var(--serif);font-weight:700;color:var(--blossom);letter-spacing:.2em;margin-right:12px;white-space:nowrap;font-size:14px;text-decoration:none}
+.nav a.tab{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:13px;color:var(--paper-dim);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.nav a.tab:hover{color:var(--paper);background:rgba(255,255,255,.05)}
+.nav a.tab.active{background:var(--blossom-deep);color:#fff}
+
+/* ───── layout ───── */
+main{position:relative;z-index:2}
+.section{max-width:1160px;margin:0 auto;padding:110px 24px 0;scroll-margin-top:56px}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:40px}
+.sec-no{grid-row:span 2;font-family:var(--serif);font-weight:900;font-size:clamp(44px,6vw,64px);line-height:.9;color:transparent;-webkit-text-stroke:1px var(--gold-dim)}
+.kicker{font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.section h2{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.3}
+.lead{max-width:720px;color:var(--paper-dim);font-size:15px;margin:-18px 0 34px}
+.hanja{font-family:var(--serif);color:var(--muted);font-weight:400;font-size:.62em;letter-spacing:.1em;margin-left:.5em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* prologue */
+.prologue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.prologue-text p{margin:0 0 18px;font-size:17px;color:var(--paper-dim)}
+.prologue-text b{color:var(--paper);font-weight:700}
+.found{margin:34px 0;font-family:var(--serif);font-size:clamp(30px,4vw,44px);color:var(--blossom);letter-spacing:.08em}
+.case-note{margin-top:30px;padding:22px 24px;border:1px solid var(--line);border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(202,165,108,.07),transparent)}
+.case-note strong{display:block;font-family:var(--serif);color:var(--paper);font-size:17px;margin-bottom:6px}
+.case-note p{margin:0!important;font-size:14px!important}
+.fragment{position:relative;border:1px solid var(--line)}
+.fragment img{width:100%;aspect-ratio:1216/190;object-fit:cover;filter:saturate(.85)}
+.fragment::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,transparent 18%,transparent 82%,var(--ink) 100%);pointer-events:none}
+.fragment-cap{display:flex;justify-content:space-between;gap:16px;padding:16px 4px 0;font-size:13px;color:var(--muted)}
+.fragment-cap strong{font-family:var(--serif);color:var(--paper);font-weight:600}
+.fragment-keys{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.fragment-keys span{font-family:var(--serif);font-size:14px;padding:8px 16px;border:1px solid var(--line2);color:var(--blossom);border-radius:2px}
+
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.world-card{padding:24px;border:1px solid var(--line);background:linear-gradient(160deg,var(--ink3),var(--ink2))}
+.world-card strong{display:block;font-family:var(--serif);font-size:19px;margin-bottom:6px}
+.world-card p{margin:0;font-size:14px;color:var(--paper-dim)}
+
+/* offices & case */
+.offices{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.office{padding:26px 22px;border:1px solid var(--line);background:var(--ink2);display:flex;flex-direction:column}
+.office .seal{width:54px;height:54px;border:1.5px solid var(--blossom-deep);color:var(--blossom);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.1;text-align:center;margin-bottom:18px;border-radius:4px}
+.office strong{font-family:var(--serif);font-size:19px}
+.office p{margin:8px 0 16px;font-size:13.5px;color:var(--paper-dim);flex:1}
+.office small{font-size:12px;color:var(--gold);letter-spacing:.06em}
+.case{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:56px}
+.case-main{padding:32px;border:1px solid var(--line2);background:radial-gradient(ellipse at 0 0,rgba(157,74,95,.22),transparent 70%),var(--ink2)}
+.case-main .kicker{display:block;margin-bottom:12px}
+.case-main h3{margin:0 0 12px;font-family:var(--serif);font-size:24px;line-height:1.45}
+.case-main p{margin:0;color:var(--paper-dim);font-size:14.5px}
+.case-opt{padding:28px 24px;border:1px solid var(--line);background:var(--ink2)}
+.case-opt b{display:block;font-family:var(--serif);font-size:18px;color:var(--blossom);margin-bottom:8px}
+.case-opt p{margin:0;font-size:14px;color:var(--paper-dim)}
+
+/* cast */
+.cast{display:grid;gap:28px}
+.person{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);background:var(--ink2);overflow:hidden;position:relative}
+.person:nth-child(even){grid-template-columns:minmax(0,1fr) 300px}
+.person:nth-child(even) .p-portrait{order:2}
+.p-portrait{position:relative;min-height:420px;background:var(--ink3)}
+.p-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.p-portrait::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(202,165,108,.18)}
+.p-body{position:relative;padding:40px 42px 36px;overflow:hidden}
+.p-body::before{content:"";position:absolute;inset:0;background:var(--banner) center/cover no-repeat;opacity:.13;filter:saturate(.6)}
+.p-body::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,20,27,.35),var(--ink2) 75%)}
+.p-body>*{position:relative;z-index:1}
+.p-no{position:absolute!important;right:28px;top:18px;font-family:var(--serif);font-size:64px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold-dim)}
+.p-role{font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.p-name{margin:8px 0 0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spacing:.06em}
+.p-name span{font-size:.5em;color:var(--muted);font-weight:400;margin-left:.5em;letter-spacing:.2em}
+.p-meta{margin:6px 0 20px;font-size:13px;color:var(--muted)}
+.p-desc{margin:0;font-size:15.5px;color:var(--paper-dim);max-width:560px}
+.p-quote{margin:24px 0 0;padding:16px 0 0 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:17px;line-height:1.7;color:var(--blossom)}
+.p-quote::before{content:"DIALOGUE";display:block;font-family:var(--body);font-size:10px;letter-spacing:.3em;color:var(--muted);margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tags span{font-size:12px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--paper-dim)}
+
+/* persona */
+.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.persona{padding:26px 24px;border:1px solid var(--line);background:var(--ink2);transition:border-color .25s,transform .25s}
+.persona:hover{border-color:var(--line2);transform:translateY(-3px)}
+.persona-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.persona-top span{font-size:22px}
+.persona-top em{font-style:normal;font-size:11px;letter-spacing:.1em;color:var(--gold)}
+.persona h3{margin:14px 0 6px;font-family:var(--serif);font-size:18px}
+.persona .ex{margin:0 0 16px;font-size:13px;color:var(--blossom)}
+.persona dl{margin:0;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+.persona dl div{display:grid;grid-template-columns:40px 1fr;gap:8px;font-size:13px}
+.persona dt{color:var(--muted)}
+.persona dd{margin:0;color:var(--paper-dim)}
+.persona-note{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* commands */
+.cmds{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cmd{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:start;padding:20px 22px;background:var(--ink)}
+.cmd code{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--blossom);white-space:nowrap}
+.cmd p{margin:0;font-size:14px;color:var(--paper-dim)}
+.cmd small{display:block;margin-top:4px;font-size:12px;color:var(--gold)}
+.tip{margin-top:18px;font-size:13.5px;color:var(--muted)}
+.tip b{color:var(--gold);margin-right:6px}
+
+/* places */
+.place-group+.place-group{margin-top:56px}
+.place-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.place-head h3{margin:0;font-family:var(--serif);font-size:21px}
+.place-head span{font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.places{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.places.four{grid-template-columns:repeat(4,1fr)}
+.place{margin:0;background:var(--ink2);border:1px solid var(--line);overflow:hidden}
+.place .ph{aspect-ratio:4/5;overflow:hidden;background:var(--ink3)}
+.place img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .6s ease;filter:saturate(.9)}
+.place:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.place figcaption{padding:12px 14px 15px}
+.place figcaption small{display:block;font-size:11px;color:var(--gold);letter-spacing:.04em}
+.place figcaption b{display:block;margin:3px 0 4px;font-family:var(--serif);font-size:15px;font-weight:600}
+.place figcaption p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+/* endings */
+.ending-sum{display:flex;align-items:center;gap:40px;padding:44px 48px;border:1px solid var(--gold-dim);background:radial-gradient(ellipse at 0 50%,rgba(202,165,108,.12),transparent 60%),var(--ink2)}
+.ending-count{display:flex;flex-direction:column;align-items:center;flex:0 0 auto}
+.ending-count b{font-family:var(--serif);font-weight:900;font-size:84px;line-height:1;color:var(--gold)}
+.ending-count span{margin-top:8px;font-size:11px;letter-spacing:.4em;padding-left:.4em;color:var(--muted)}
+.ending-sum p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.9;color:var(--paper-dim)}
+
+/* play */
+.plays{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play{padding:26px 24px;border-top:1px solid var(--blossom-deep);background:linear-gradient(180deg,rgba(157,74,95,.10),transparent 70%)}
+.play h3{margin:0 0 8px;font-family:var(--serif);font-size:18px}
+.play p{margin:0;font-size:14px;color:var(--paper-dim)}
+.jobs{margin-top:28px;padding:24px;border:1px solid var(--line);background:var(--ink2)}
+.jobs b{font-family:var(--serif);font-size:16px}
+.jobs div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jobs span{font-size:13px;padding:5px 12px;background:rgba(243,235,227,.05);border-radius:2px;color:var(--paper-dim)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin:28px 0 0;padding:0;list-style:none}
+.features li{padding:12px 0 12px 22px;border-bottom:1px solid var(--line);position:relative;font-size:14px;color:var(--paper-dim)}
+.features li::before{content:"❀";position:absolute;left:0;top:13px;color:var(--blossom2);font-size:11px}
+
+/* closing */
+.closing{position:relative;z-index:2;margin-top:140px;padding:120px 24px 110px;text-align:center;background:
+  linear-gradient(180deg,var(--ink) 0%,rgba(18,15,20,.55) 40%,rgba(18,15,20,.55) 60%,var(--ink) 100%),url('../assets/sh/fragment.png') center/cover no-repeat}
+.closing p{margin:0;font-family:var(--serif);font-size:clamp(18px,2.4vw,24px);line-height:1.9;color:var(--paper-dim)}
+.closing p b{display:block;color:var(--paper);font-weight:700;font-size:1.12em}
+.closing .seal-big{margin:36px auto 0;font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.5em;padding-left:.5em;color:var(--blossom)}
+.footer{position:relative;z-index:2;padding:30px 20px calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.footer button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px}
+.to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(18,15,20,.85);color:var(--blossom);font-family:var(--serif);font-size:14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;text-decoration:none;display:grid;place-items:center}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* ───── responsive ───── */
+@media(max-width:1000px){
+  .offices{grid-template-columns:repeat(2,1fr)}
+  .places{grid-template-columns:repeat(3,1fr)}
+  .places.four{grid-template-columns:repeat(3,1fr)}
+  .case{grid-template-columns:1fr 1fr}.case-main{grid-column:1/-1}
+  .personas,.plays,.features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-art{min-height:68svh}
+  .hero-art::after{background:linear-gradient(0deg,var(--ink) 0%,transparent 45%)}
+  .hero-copy{padding:0 22px 90px;margin-top:-120px}
+  .prologue{grid-template-columns:1fr;gap:40px}
+  .world-grid{grid-template-columns:1fr}
+  .person,.person:nth-child(even){grid-template-columns:1fr}
+  .person:nth-child(even) .p-portrait{order:0}
+  .p-portrait{min-height:0;aspect-ratio:4/4.2}
+  .p-body{padding:28px 22px 26px}
+  .p-no{font-size:48px;right:18px}
+  .cmds{grid-template-columns:1fr}
+  .ending-sum{flex-direction:column;gap:20px;padding:34px 24px;text-align:center}
+  .ending-sum p{font-size:16px}
+}
+@media(max-width:560px){
+  .section{padding:84px 16px 0}
+  .sec-head{gap:4px 14px;margin-bottom:30px}
+  .offices,.personas,.plays,.features{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .places,.places.four{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cmd{grid-template-columns:1fr;gap:6px;padding:16px 18px}
+  .fragment-cap{flex-direction:column;gap:4px}
+  .p-name{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .petals{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .gate *{animation-duration:.01s!important;animation-delay:0s!important}
+}
 </style>
 </head>
-<body>
-<div id="loading">삼생화 상세페이지를 불러오는 중...</div>
-<iframe id="page" title="삼생화 상세 소개"></iframe>
-<script>
-const DETAIL_VERSION="v5.4-20261018-kami-slash";
-const files=Array.from({length:28},(_,i)=>"../parts/part-"+String(i+1).padStart(2,"0")+".htmlpart?v="+DETAIL_VERSION);
+<body class="locked">
 
-function patchDetailPage(html){
-  const extraCss = `
-<style id="samsaenghwa-v3-patch">
-.sample-dialogue{margin-top:16px;padding:0;background:transparent;border:0}
-.dialogue-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
-.dialogue-head::after{content:"";height:1px;flex:1;background:var(--line)}
-.dialogue-kicker{font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:.16em;color:var(--rose);font-weight:700;white-space:nowrap}
-.dialogue-quote{margin:8px 0 0;padding:11px 13px;border:1px solid #ead8dc;background:rgba(255,251,249,.82);color:#6b4650;font-size:12.5px;line-height:1.65}
-.dialogue-quote+.dialogue-quote{margin-top:7px}
-#persona>h2{margin-bottom:25px}
-#persona>p{display:none!important}
-.persona-grid{gap:14px}
-.persona-card{padding:20px 20px 18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(252,246,245,.94));box-shadow:0 10px 28px rgba(82,55,63,.045)}
-.persona-card::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,var(--rose2),transparent 78%)}
-.persona-index{display:none!important}
-.persona-card h3{display:flex;align-items:center;gap:9px;margin:0;font-size:16px}
-.persona-emoji{display:inline;width:auto;height:auto;flex:0 0 auto;border:0;border-radius:0;background:transparent;font-size:18px;line-height:1}
-.persona-mini{margin-left:auto;font-size:9px;font-weight:600;letter-spacing:.08em;color:#a68890;white-space:nowrap}
-.persona-card .examples{margin:13px 0 12px;padding-bottom:12px;border-bottom:1px solid #efe1e3;font-size:12.5px;color:#765a62}
-.persona-card dl{margin:0}
-.persona-card dl div{display:flex;gap:8px;align-items:baseline;border:0;padding:3px 0}
-.persona-card dt{flex:0 0 auto;font-size:9px;letter-spacing:.08em;color:#b08d95}
-.persona-card dd{margin:0;font-size:11.5px;color:#695159}
-.command-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.command-card{background:#fff;border:1px solid var(--line);padding:17px 18px;position:relative;overflow:hidden}
-.command-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--rose2)}
-.command-card code{display:inline-block;font-family:inherit;font-size:14px;font-weight:700;color:#5d3c46;background:#faf1f2;border:1px solid #ecdadd;padding:5px 9px;border-radius:4px}
-.command-card p{margin:10px 0 0;font-size:12px;line-height:1.65;color:#665058}
-.command-note{margin-top:14px;padding:15px 17px;border:1px solid var(--line);background:var(--paper2);font-size:12px;line-height:1.7;color:#705861}
-.command-note b{color:#553841}
-.command-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.command-usage{font-size:9px;line-height:1.4;letter-spacing:.03em;color:#aa8d95}
-
-.office-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.office-card{position:relative;padding:18px 19px;border:1px solid var(--line);background:linear-gradient(145deg,#fff,#fcf7f5)}
-.office-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--rose2)}
-.office-card strong{display:flex;align-items:baseline;gap:8px;font-size:16px;color:#523740}
-.office-card strong em{font-style:normal;font-family:Georgia,"Times New Roman",serif;font-size:11px;color:#b17a87;letter-spacing:.08em}
-.office-card p{margin:9px 0 0;font-size:12.5px;line-height:1.7;color:#705861}
-.office-card small{display:block;margin-top:8px;font-size:10px;color:#a1848c}
-@media(max-width:680px){.command-grid{grid-template-columns:1fr}.persona-card{padding:18px 17px 16px}.office-grid{grid-template-columns:1fr}}
-</style>`;
-
-  if(!html.includes('id="samsaenghwa-v3-patch"')){
-    html = html.replace('</head>', extraCss + '\n</head>');
-  }
-
-  const dialogues = [
-    '“말하지 않아도 되는 일이라면 묻지 않겠습니다. 다만 사라지지는 마십시오.”',
-    '“돌려 말하지 마십시오. 그래서 뭘 원하는 겁니까.”',
-    '“그럴 줄 알았습니다. 그래서 밥은 드셨습니까?”',
-    '“이상하군요. 방금 말씀과 기록 중 하나는 틀렸다는 뜻인데.”',
-    '“괜찮기는요. 얼굴이 그 모양인데. 일단 앉아요.”',
-    '“믿고 있습니다. 그러나 그 문서를 보여드릴 권한은 없습니다.”'
-  ];
-
-  const oldQuotes = [
-    '“말하지 않아도 되는 일이라면 묻지 않겠습니다. 다만 사라지지는 마십시오.”',
-    '“돌려 말하지 마십시오. 그래서 뭘 원하는 겁니까.”',
-    '“그럴 줄 알았습니다. 그래서 밥은 드셨습니까?”',
-    '“이상하군요. 방금 말씀과 기록 중 하나는 틀렸다는 뜻인데.”',
-    '“괜찮기는요. 얼굴이 그 모양인데. 일단 앉아요.”',
-    '“믿고 있습니다. 그러나 그 문서를 보여드릴 권한은 없습니다.”'
-  ];
-
-  oldQuotes.forEach((q,i)=>{
-    const old = '<blockquote>'+q+'</blockquote>';
-    const d = dialogues[i];
-    const neu = '<div class="sample-dialogue"><div class="dialogue-head"><span class="dialogue-kicker">DIALOGUE</span></div><p class="dialogue-quote">'+d+'</p></div>';
-    if(html.includes(old)) html = html.replace(old, neu);
-  });
-
-  html = html.replace('<h2>USER 페르소나 추천</h2>','<h2>페르소나 추천</h2>');
-  html = html.replace('<p style="max-width:760px;margin-top:-7px;margin-bottom:24px;color:#705861;font-size:14px">전부 예시일 뿐입니다. 성별·성격·가문·세부 직업은 자유롭게 바꿔도 됩니다.</p>','');
-
-  const personas = [
-    ['기록을 만지는 사람','📜','문서 · 수사'],
-    ['북령과 연결된 사람','🐎','군문 · 물류'],
-    ['경화에서 먹고사는 사람','🏮','생활 · 경제'],
-    ['약재와 사람을 다루는 사람','🌿','약방 · 돌봄'],
-    ['관청 출입이 가능한 사람','🏛️','관료 · 정치'],
-    ['아무것도 모르는 외지인','🧳','자유 진입']
-  ];
-  personas.forEach(([title,emoji,note])=>{
-    const old='<h3>'+title+'</h3>';
-    const neu='<h3><span class="persona-emoji" aria-hidden="true">'+emoji+'</span>'+title+'<span class="persona-mini">'+note+'</span></h3>';
-    if(html.includes(old)) html=html.replace(old,neu);
-  });
-
-  const commandsSection = `
-<section class="section" id="commands">
-  <div class="kicker">CHAT COMMANDS</div>
-  <h2>필요할 때, 한 줄로 확인.</h2>
-  <p style="max-width:780px;margin-top:-7px;margin-bottom:24px;color:#705861;font-size:14px">채팅창에 그대로 입력해 현재 상태를 확인할 수 있습니다. 조회형 명령어는 장면을 진행하지 않고, 현재 공개된 정보만 보여줍니다.</p>
-  <div class="command-grid">
-    <article class="command-card reveal"><code>/상태</code><p>현재 날짜·시간·날씨·장소, 거처·생업·잔액과 사건 상태를 확인합니다.</p></article>
-    <article class="command-card reveal"><code>/관계</code><p>주요 인물과의 현재 공개 관계, 최근 접촉과 약속·갈등을 확인합니다.</p></article>
-    <article class="command-card reveal"><code>/사건</code><p>지금까지 확인한 사건 정보와 현재 가설, 아직 풀리지 않은 의문을 정리합니다.</p></article>
-    <article class="command-card reveal"><code>/기록</code><p>실제로 겪은 주요 사건과 확인된 기억·문서·증언을 다시 확인합니다.</p></article>
-    <article class="command-card reveal"><code>/생활</code><p>거처·생업·잔액·최근 거래·생활 약속처럼 현재 생활 상태를 확인합니다.</p></article>
-    <article class="command-card reveal"><code>/달력</code><p>오늘의 날짜·시간·날씨와 이미 공개된 일정, 실제로 잡힌 개인 약속을 확인합니다.</p></article>
-    <article class="command-card reveal"><code>/미션</code><p>현재 공개된 미션과 진행 가능한 목표, 최근 완료 기록을 확인합니다.</p></article>
-    <article class="command-card reveal"><code>/엔딩</code><p>실제로 달성해 기록된 엔딩만 확인합니다. 아직 없으면 빈 기록으로 표시됩니다.</p></article>
-    <article class="command-card reveal"><div class="command-head"><code>/캐붕점검</code><span class="command-usage">인물명 입력 · 예: /캐붕점검 류서겸</span></div><p>지정 인물의 공개된 성격·말투·행동을 기준으로 현재 캐릭터성 이탈 여부를 점검합니다.</p></article>
-    <article class="command-card reveal"><div class="command-head"><code>/오류수정</code><span class="command-usage">수정할 내용 입력</span></div><p>확정된 설정이나 현재 상태에서 발견한 오류만 점검하고 바로잡습니다.</p></article>
+<!-- ═════ INTRO GATE ═════ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="삼생화 인트로">
+  <div class="g-scene" aria-hidden="true"></div>
+  <div class="g-mist m2" aria-hidden="true"></div>
+  <div class="g-mist m1" aria-hidden="true"></div>
+  <div class="g-rain" aria-hidden="true"></div>
+  <div class="g-vig" aria-hidden="true"></div>
+  <div class="g-lines">
+    <p class="g-line l1">늦봄, 비가 그친 연화강.</p>
+    <p class="g-line l2">물안개 너머에서<br>처음 보는 사람이 당신을 오래 바라본다.</p>
+    <p class="g-line l3">“……찾았다.”</p>
   </div>
-  <div class="command-note reveal"><b>TIP</b> · 명령어는 정보를 확인하는 용도입니다. 관계·사건·미션·엔딩은 실제 RP에서 한 선택과 행동에 따라 달라집니다.</div>
+  <div class="g-final">
+    <div class="g-title"><h2>三生花</h2><span>삼생화</span></div>
+    <div class="g-place">연국 · 경화 · 연화강</div>
+    <button class="gate-enter" id="enter" type="button">이야기 속으로</button>
+  </div>
+  <button class="gate-skip" id="skip" type="button">건너뛰기 ›</button>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- ═════ HERO ═════ -->
+<header class="hero" id="top">
+  <div class="hero-art" role="img" aria-label="벚꽃이 지는 연화강의 황혼"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">ORIENTAL PERIOD DRAMA · POLITICAL MYSTERY · ROMANCE</p>
+    <h1>三生花<small>삼 생 화</small></h1>
+    <p class="hero-line">세 번의 봄, 같은 인연, 다른 결말.<br><span>꽃은 세 번 피었고, 우리는 매번 서로를 다르게 사랑했다.</span></p>
+    <ul class="hero-badges">
+      <li>성인 자유 페르소나</li>
+      <li>주요 NPC 6인 · 관계/로맨스</li>
+      <li>생활 · 사건 · 관계 자유 진행</li>
+      <li>엔딩 10종</li>
+    </ul>
+  </div>
+  <a class="scroll-cue" href="#prologue">SCROLL</a>
+</header>
+
+<nav class="nav" aria-label="섹션 이동">
+  <div class="nav-inner">
+    <a class="nav-mark" href="#top">三生花</a>
+    <a class="tab" href="#prologue">도입</a>
+    <a class="tab" href="#world">세계관</a>
+    <a class="tab" href="#offices">관청·사건</a>
+    <a class="tab" href="#cast">등장인물</a>
+    <a class="tab" href="#persona">페르소나</a>
+    <a class="tab" href="#commands">명령어</a>
+    <a class="tab" href="#places">생활·장소</a>
+    <a class="tab" href="#endings">엔딩 10종</a>
+    <a class="tab" href="#play">플레이</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═════ 序 PROLOGUE ═════ -->
+<section class="section" id="prologue">
+  <div class="sec-head reveal"><span class="sec-no">序</span><span class="kicker">LATE SPRING · YEONHWA RIVER</span><h2>연국의 늦봄.</h2></div>
+  <div class="prologue">
+    <div class="prologue-text reveal">
+      <p>비가 그친 연화강에서 처음 마주친 사헌부 지평 <b>류서겸</b>은 당신을 한참 바라보다 낮게 중얼거린다.</p>
+      <div class="found">“……찾았다.”</div>
+      <p>잠시 뒤 그는 아무 일도 없었던 사람처럼 물러난다.<br>하지만 당신은 그를 처음 본다.</p>
+      <div class="case-note">
+        <strong>그리고 며칠 뒤, 북령에서 시작된 군량 사건이 경화까지 닿는다.</strong>
+        <p>사건을 쫓아도, 일상을 살아도, 누구와 가까워져도 좋다. 어느 쪽을 택할지는 당신의 몫이다.</p>
+      </div>
+    </div>
+    <div class="reveal" id="fragment">
+      <p class="kicker" style="margin:0 0 14px">MEMORY FRAGMENT · 기억인지, 꿈인지</p>
+      <div class="fragment"><img src="../assets/sh/fragment.png" alt="정체를 알 수 없는 기억의 파편" width="1216" height="190" loading="lazy"></div>
+      <div class="fragment-cap"><strong>누구의 장면인지, 언제의 일인지 아직 알 수 없다.</strong><span>설명되지 않는 장면이 아주 짧게 스쳐 지나간다.</span></div>
+      <div class="fragment-keys"><span>벚꽃</span><span>물안개</span><span>처음인데도 익숙한 목소리</span></div>
+    </div>
+  </div>
 </section>
-`;
-  if(!html.includes('id="commands"')){
-    html = html.replace('<section class="section" id="play">', commandsSection + '\n<section class="section" id="play">');
-  }
 
-  html = html.replace('<button data-target="persona">추천 페르소나</button>\n      <button data-target="play">플레이 특징</button>',
-                      '<button data-target="persona">추천 페르소나</button>\n      <button data-target="commands">명령어</button>\n      <button data-target="play">플레이 특징</button>');
-  html = html.replace('<button class="nav-btn" data-target="persona">추천 페르소나</button>\n    <button class="nav-btn" data-target="play">플레이</button>',
-                      '<button class="nav-btn" data-target="persona">추천 페르소나</button>\n    <button class="nav-btn" data-target="commands">명령어</button>\n    <button class="nav-btn" data-target="play">플레이</button>');
-  html = html.replace('<button class="nav-btn" data-target="fragment">기억의 파편</button>\n    <button class="nav-btn" data-target="fragment">파편</button>',
-                      '<button class="nav-btn" data-target="fragment">파편</button>\n  <button class="nav-btn" data-target="commands">명령어</button>');
-  html = html.replace("const sectionIds = ['intro','fragment','world','case','cast','persona','play'];",
-                      "const sectionIds = ['intro','fragment','world','case','cast','persona','commands','play'];");
+<!-- ═════ 一 WORLD ═════ -->
+<section class="section" id="world">
+  <div class="sec-head reveal"><span class="sec-no">壹</span><span class="kicker">WORLD</span><h2>연국 한눈에 보기</h2></div>
+  <div class="world-grid">
+    <article class="world-card reveal"><strong>연국 <span class="hanja">燕國</span></strong><p>건국 약 230년의 가상 동양 왕조. 실존 역사와는 분리된 세계다.</p></article>
+    <article class="world-card reveal"><strong>경화 <span class="hanja">京華</span></strong><p>황궁·관청·시장과 생활권이 모인 수도.</p></article>
+    <article class="world-card reveal"><strong>연화강 <span class="hanja">煙花江</span></strong><p>경화 인근의 큰 강. 봄이면 벚꽃과 물안개로 유명하다.</p></article>
+    <article class="world-card reveal"><strong>북령 <span class="hanja">北嶺</span></strong><p>연국 북부의 군사 요충지이자 주요 물류권.</p></article>
+    <article class="world-card reveal"><strong>관청과 정치</strong><p>황실·문관·군문·상단의 이해관계가 맞물린다.</p></article>
+    <article class="world-card reveal"><strong>생활과 시간</strong><p>시장·숙박·일거리와 함께 날짜와 계절이 흐른다.</p></article>
+  </div>
+</section>
 
-  // v5: 조선계 관제로 통일
-  html = html.replaceAll('도찰원 감찰어사','사헌부 지평');
-  html = html.replaceAll('감찰어사','사헌부 지평');
-  html = html.replaceAll('도찰원','사헌부');
-
-  const officesSection = `
+<!-- ═════ 二 OFFICES & CASE ═════ -->
 <section class="section" id="offices">
-  <div class="kicker">CENTRAL OFFICES</div>
-  <h2>경화의 주요 관청</h2>
-  <p style="max-width:780px;margin-top:-7px;margin-bottom:22px;color:#705861;font-size:14px">연국의 중앙 관청은 실제 조선 관제를 바탕으로 재구성했다. 이름은 낯설어도, 역할만 알면 인물들의 움직임이 훨씬 쉽게 보인다.</p>
-  <div class="office-grid">
-    <article class="office-card reveal"><strong>사헌부 <em>司憲府</em></strong><p>관리의 비리와 기강을 살피고 감찰·탄핵을 맡는 관청.</p><small>류서겸 · 지평</small></article>
-    <article class="office-card reveal"><strong>승정원 <em>承政院</em></strong><p>왕명을 출납하고 국왕과 각 관청 사이의 보고·문서를 잇는 왕의 비서기관.</p><small>신윤서 · 주서</small></article>
-    <article class="office-card reveal"><strong>형조 <em>刑曹</em></strong><p>형벌·재판·법무를 담당하며 사건의 수사와 처분 절차에 관여하는 관청.</p><small>문지후 · 정랑</small></article>
-    <article class="office-card reveal"><strong>예문관 <em>藝文館</em></strong><p>왕명 문서와 교서, 기록과 문한 업무를 맡아 글과 기록을 다루는 관청.</p><small>서문령 · 검열</small></article>
+  <div class="sec-head reveal"><span class="sec-no">貳</span><span class="kicker">CENTRAL OFFICES · CURRENT CASE</span><h2>경화의 주요 관청</h2></div>
+  <p class="lead reveal">연국의 중앙 관청은 실제 조선 관제를 바탕으로 재구성했다. 이름은 낯설어도, 역할만 알면 인물들의 움직임이 훨씬 쉽게 보인다.</p>
+  <div class="offices">
+    <article class="office reveal"><div class="seal">司憲<br>府</div><strong>사헌부</strong><p>관리의 비리와 기강을 살피고 감찰·탄핵을 맡는 관청.</p><small>류서겸 · 지평</small></article>
+    <article class="office reveal"><div class="seal">承政<br>院</div><strong>승정원</strong><p>왕명을 출납하고 국왕과 각 관청 사이의 보고·문서를 잇는 왕의 비서기관.</p><small>신윤서 · 주서</small></article>
+    <article class="office reveal"><div class="seal">刑<br>曹</div><strong>형조</strong><p>형벌·재판·법무를 담당하며 사건의 수사와 처분 절차에 관여하는 관청.</p><small>문지후 · 정랑</small></article>
+    <article class="office reveal"><div class="seal">藝文<br>館</div><strong>예문관</strong><p>왕명 문서와 교서, 기록과 문한 업무를 맡아 글과 기록을 다루는 관청.</p><small>서문령 · 검열</small></article>
+  </div>
+  <div class="case">
+    <div class="case-main reveal"><span class="kicker">CURRENT CASE · 북령 군량 유실</span><h3>북령으로 향하던 군량 일부가 사라졌다.</h3><p>사건이 경화까지 번지면서 사헌부, 형조, 북령 군문과 관련자들이 각자의 이유로 움직이기 시작한다.</p></div>
+    <div class="case-opt reveal"><b>수사</b><p>직접 조사하거나 거리를 둘 수 있다.</p></div>
+    <div class="case-opt reveal"><b>생활</b><p>사건과 별개로 일하고 만나고 살아갈 수 있다.</p></div>
   </div>
 </section>
-`;
-  if(!html.includes('id="offices"')){
-    html = html.replace('<section class="section" id="case">', officesSection + '\n<section class="section" id="case">');
+
+<!-- ═════ 三 CAST ═════ -->
+<section class="section" id="cast">
+  <div class="sec-head reveal"><span class="sec-no">參</span><span class="kicker">CURRENT CAST · 6</span><h2>이번 생에서 만나는 사람들</h2></div>
+  <div class="cast">
+    <article class="person reveal">
+      <div class="p-portrait"><img src="../assets/sh/cast/portrait-1.png" alt="류서겸" loading="lazy"></div>
+      <div class="p-body" style="--banner:url('../assets/sh/cast/banner-1.png')">
+        <span class="p-no">01</span>
+        <div class="p-role">사헌부 지평</div>
+        <h3 class="p-name">류서겸<span>柳瑞謙</span></h3>
+        <div class="p-meta">29세 · 186cm</div>
+        <p class="p-desc">차분하고 신중한 사헌부 지평. 소문보다 직접 확인을 우선한다.</p>
+        <p class="p-quote">“말하지 않아도 되는 일이라면 묻지 않겠습니다. 다만 사라지지는 마십시오.”</p>
+        <div class="tags"><span>사헌부 지평</span><span>차분</span><span>신중</span><span>관찰형</span></div>
+      </div>
+    </article>
+    <article class="person reveal">
+      <div class="p-portrait"><img src="../assets/sh/cast/portrait-2.png" alt="위무진" loading="lazy"></div>
+      <div class="p-body" style="--banner:url('../assets/sh/cast/banner-2.png')">
+        <span class="p-no">02</span>
+        <div class="p-role">북령 군문 후계자 · 군관</div>
+        <h3 class="p-name">위무진<span>魏武鎭</span></h3>
+        <div class="p-meta">30세 · 189cm</div>
+        <p class="p-desc">돌려 말하는 걸 싫어하는 행동파. 현재 군량 사건으로 경화에 머문다.</p>
+        <p class="p-quote">“돌려 말하지 마십시오. 그래서 뭘 원하는 겁니까.”</p>
+        <div class="tags"><span>군문후계자</span><span>직설</span><span>행동파</span><span>책임감</span></div>
+      </div>
+    </article>
+    <article class="person reveal">
+      <div class="p-portrait"><img src="../assets/sh/cast/portrait-3.png" alt="문지후" loading="lazy"></div>
+      <div class="p-body" style="--banner:url('../assets/sh/cast/banner-3.png')">
+        <span class="p-no">03</span>
+        <div class="p-role">형조 정랑</div>
+        <h3 class="p-name">문지후<span>文志厚</span></h3>
+        <div class="p-meta">32세 · 184cm</div>
+        <p class="p-desc">현실적이고 사람을 잘 읽는 형조 관원. 무거운 분위기를 일상으로 돌려놓는 타입.</p>
+        <p class="p-quote">“그럴 줄 알았습니다. 그래서 밥은 드셨습니까?”</p>
+        <div class="tags"><span>형조</span><span>현실주의</span><span>유머</span><span>생활형</span></div>
+      </div>
+    </article>
+    <article class="person reveal">
+      <div class="p-portrait"><img src="../assets/sh/cast/portrait-4.png" alt="서문령" loading="lazy"></div>
+      <div class="p-body" style="--banner:url('../assets/sh/cast/banner-4.png')">
+        <span class="p-no">04</span>
+        <div class="p-role">예문관 검열</div>
+        <h3 class="p-name">서문령<span>徐文嶺</span></h3>
+        <div class="p-meta">31세 · 181cm</div>
+        <p class="p-desc">기록의 모순을 끝까지 파고드는 관료. 정확성에 집요하고 말투는 건조하다.</p>
+        <p class="p-quote">“이상하군요. 방금 말씀과 기록 중 하나는 틀렸다는 뜻인데.”</p>
+        <div class="tags"><span>예문관</span><span>기록집착</span><span>냉소</span><span>의심형</span></div>
+      </div>
+    </article>
+    <article class="person reveal">
+      <div class="p-portrait"><img src="../assets/sh/cast/portrait-5.png" alt="한소담" loading="lazy"></div>
+      <div class="p-body" style="--banner:url('../assets/sh/cast/banner-5.png')">
+        <span class="p-no">05</span>
+        <div class="p-role">청연당 주인</div>
+        <h3 class="p-name">한소담<span>韓昭潭</span></h3>
+        <div class="p-meta">27세 · 166cm</div>
+        <p class="p-desc">연화강 인근 약방을 운영한다. 빠르고 현실적이며 필요한 건 먼저 챙긴다.</p>
+        <p class="p-quote">“괜찮기는요. 얼굴이 그 모양인데. 일단 앉아요.”</p>
+        <div class="tags"><span>약방주인</span><span>생활력</span><span>솔직</span><span>따뜻함</span></div>
+      </div>
+    </article>
+    <article class="person reveal">
+      <div class="p-portrait"><img src="../assets/sh/cast/portrait-6.png" alt="신윤서" loading="lazy"></div>
+      <div class="p-body" style="--banner:url('../assets/sh/cast/banner-6.png')">
+        <span class="p-no">06</span>
+        <div class="p-role">승정원 주서</div>
+        <h3 class="p-name">신윤서<span>申允書</span></h3>
+        <div class="p-meta">28세 · 170cm</div>
+        <p class="p-desc">공무와 사감을 분리하는 원칙주의자. 조용하지만 정치적 흐름에는 민감하다.</p>
+        <p class="p-quote">“믿고 있습니다. 그러나 그 문서를 보여드릴 권한은 없습니다.”</p>
+        <div class="tags"><span>승정원</span><span>원칙주의</span><span>정적</span><span>정치감각</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═════ 四 PERSONA ═════ -->
+<section class="section" id="persona">
+  <div class="sec-head reveal"><span class="sec-no">肆</span><span class="kicker">PERSONA STARTERS</span><h2>페르소나 추천</h2></div>
+  <div class="personas">
+    <article class="persona reveal"><div class="persona-top"><span aria-hidden="true">📜</span><em>문서 · 수사</em></div><h3>기록을 만지는 사람</h3><p class="ex">대서소 필사자 · 서생 · 말단 서리</p><dl><div><dt>접점</dt><dd>류서겸 · 서문령 · 신윤서</dd></div><div><dt>추천</dt><dd>문서·수사 진입이 빠름</dd></div></dl></article>
+    <article class="persona reveal"><div class="persona-top"><span aria-hidden="true">🐎</span><em>군문 · 물류</em></div><h3>북령과 연결된 사람</h3><p class="ex">운송 마부 · 창고 관리 · 호위 · 북령 출신 상인</p><dl><div><dt>접점</dt><dd>위무진 · 문지후 · 류서겸</dd></div><div><dt>추천</dt><dd>군량 사건 진입이 자연스러움</dd></div></dl></article>
+    <article class="persona reveal"><div class="persona-top"><span aria-hidden="true">🏮</span><em>생활 · 경제</em></div><h3>경화에서 먹고사는 사람</h3><p class="ex">포목점 점원 · 포목상 · 객잔 일꾼 · 시장 상인</p><dl><div><dt>접점</dt><dd>한소담 · 문지후</dd></div><div><dt>추천</dt><dd>생활·경제 중심 플레이에 적합</dd></div></dl></article>
+    <article class="persona reveal"><div class="persona-top"><span aria-hidden="true">🌿</span><em>약방 · 돌봄</em></div><h3>약재와 사람을 다루는 사람</h3><p class="ex">의관 견습 · 약초꾼 · 약재 배달 · 산파 조수</p><dl><div><dt>접점</dt><dd>한소담 · 문지후</dd></div><div><dt>추천</dt><dd>생활·증언·돌봄 축과 잘 맞음</dd></div></dl></article>
+    <article class="persona reveal"><div class="persona-top"><span aria-hidden="true">🏛️</span><em>관료 · 정치</em></div><h3>관청 출입이 가능한 사람</h3><p class="ex">말단 관료 · 귀족가 방계 · 서리 · 관리 집안</p><dl><div><dt>접점</dt><dd>류서겸 · 서문령 · 신윤서 · 위무진</dd></div><div><dt>추천</dt><dd>정치·관료 관계극에 적합</dd></div></dl></article>
+    <article class="persona reveal"><div class="persona-top"><span aria-hidden="true">🧳</span><em>자유 진입</em></div><h3>아무것도 모르는 외지인</h3><p class="ex">여행객 · 외지 상인 · 장기 투숙객 · 떠돌이 기술자</p><dl><div><dt>접점</dt><dd>자유</dd></div><div><dt>추천</dt><dd>설정 부담이 가장 적음</dd></div></dl></article>
+  </div>
+  <p class="persona-note reveal">전부 예시일 뿐입니다. 성별·성격·가문·세부 직업은 자유롭게 바꿔도 됩니다.</p>
+</section>
+
+<!-- ═════ 五 COMMANDS ═════ -->
+<section class="section" id="commands">
+  <div class="sec-head reveal"><span class="sec-no">伍</span><span class="kicker">CHAT COMMANDS</span><h2>필요할 때, 한 줄로 확인.</h2></div>
+  <p class="lead reveal">채팅창에 그대로 입력해 현재 상태를 확인할 수 있습니다. 조회형 명령어는 장면을 진행하지 않고, 현재 공개된 정보만 보여줍니다.</p>
+  <div class="cmds reveal">
+    <div class="cmd"><code>/상태</code><p>현재 날짜·시간·날씨·장소, 거처·생업·잔액과 사건 상태를 확인합니다.</p></div>
+    <div class="cmd"><code>/관계</code><p>주요 인물과의 현재 공개 관계, 최근 접촉과 약속·갈등을 확인합니다.</p></div>
+    <div class="cmd"><code>/사건</code><p>지금까지 확인한 사건 정보와 현재 가설, 아직 풀리지 않은 의문을 정리합니다.</p></div>
+    <div class="cmd"><code>/기록</code><p>실제로 겪은 주요 사건과 확인된 기억·문서·증언을 다시 확인합니다.</p></div>
+    <div class="cmd"><code>/생활</code><p>거처·생업·잔액·최근 거래·생활 약속처럼 현재 생활 상태를 확인합니다.</p></div>
+    <div class="cmd"><code>/달력</code><p>오늘의 날짜·시간·날씨와 이미 공개된 일정, 실제로 잡힌 개인 약속을 확인합니다.</p></div>
+    <div class="cmd"><code>/미션</code><p>현재 공개된 미션과 진행 가능한 목표, 최근 완료 기록을 확인합니다.</p></div>
+    <div class="cmd"><code>/엔딩</code><p>실제로 달성해 기록된 엔딩만 확인합니다. 아직 없으면 빈 기록으로 표시됩니다.</p></div>
+    <div class="cmd"><code>/캐붕점검</code><p>지정 인물의 공개된 성격·말투·행동을 기준으로 현재 캐릭터성 이탈 여부를 점검합니다.<small>인물명 입력 · 예: /캐붕점검 류서겸</small></p></div>
+    <div class="cmd"><code>/오류수정</code><p>확정된 설정이나 현재 상태에서 발견한 오류만 점검하고 바로잡습니다.<small>수정할 내용 입력</small></p></div>
+  </div>
+  <p class="tip reveal"><b>TIP</b>명령어는 정보를 확인하는 용도입니다. 관계·사건·미션·엔딩은 실제 RP에서 한 선택과 행동에 따라 달라집니다.</p>
+</section>
+
+<!-- ═════ 六 PLACES ═════ -->
+<section class="section" id="places">
+  <div class="sec-head reveal"><span class="sec-no">陸</span><span class="kicker">WORLD & DAILY LIFE</span><h2>경화에서 살아가는 곳들</h2></div>
+  <div class="place-group">
+    <div class="place-head reveal"><h3>품삯 및 생활 장소</h3><span>8 PLACES</span></div>
+    <div class="places four">
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-01.png" alt="포목점" loading="lazy"></div><figcaption><small>비단·옷감 판매점</small><b>포목점</b><p>비단과 각종 옷감을 고르고 구입하는 포목점.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-02.png" alt="약방" loading="lazy"></div><figcaption><small>약재·한약 판매점</small><b>약방</b><p>말린 약재와 약재 도구를 갖추고 한약을 다루는 약방.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-03.png" alt="찻집" loading="lazy"></div><figcaption><small>찻집</small><b>찻집</b><p>차를 마시며 이야기를 나누거나 잠시 쉬어가는 곳.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-04.png" alt="서림헌" loading="lazy"></div><figcaption><small>서점·필방</small><b>서림헌</b><p>서책과 종이, 붓과 먹 등 필기 도구를 다루는 가게.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-05.png" alt="다과점" loading="lazy"></div><figcaption><small>떡·한과·다과 판매점</small><b>다과점</b><p>떡과 한과 등 전통 다과를 고르고 맛보는 가게.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-06.png" alt="주막" loading="lazy"></div><figcaption><small>음식·술 판매점</small><b>주막</b><p>길손과 장사꾼이 식사하고 술을 마시며 쉬는 곳.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-07.png" alt="객잔" loading="lazy"></div><figcaption><small>숙박·객실 운영 시설</small><b>객잔</b><p>여행객이 하룻밤 묵거나 일정 기간 머무는 숙소.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-08.png" alt="자수방" loading="lazy"></div><figcaption><small>자수·바느질 공방</small><b>자수방</b><p>옷감을 수놓고 바느질과 의복 수선을 맡기는 작업 공간.</p></figcaption></figure>
+    </div>
+  </div>
+  <div class="place-group">
+    <div class="place-head reveal"><h3>경화와 그 밖의 장소</h3><span>10 PLACES</span></div>
+    <div class="places">
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-09.png" alt="경화 도성" loading="lazy"></div><figcaption><small>수도·도성</small><b>경화 도성</b><p>연국 수도 경화의 성문과 거리, 관청이 모인 중심 구역.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-10.png" alt="경화 시장" loading="lazy"></div><figcaption><small>시장·상업 거리</small><b>경화 시장</b><p>상인과 주민이 모여 생필품과 물건을 거래하는 장터.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-11.png" alt="북령" loading="lazy"></div><figcaption><small>북방 변경·군사 지역</small><b>북령</b><p>눈 덮인 산과 군영이 자리한 북방의 변경 지역.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-12.png" alt="사헌부" loading="lazy"></div><figcaption><small>감찰 관청</small><b>사헌부</b><p>관리의 비리와 기강을 감찰하는 관청.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-13.png" alt="승정원" loading="lazy"></div><figcaption><small>왕명 출납 관청</small><b>승정원</b><p>왕명을 전달하고 왕과 관청 사이의 문서를 다루는 곳.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-14.png" alt="형조" loading="lazy"></div><figcaption><small>형벌·재판 관청</small><b>형조</b><p>법률과 형벌, 재판 관련 업무를 담당하는 관청.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-15.png" alt="예문관" loading="lazy"></div><figcaption><small>문서·문한 관청</small><b>예문관</b><p>왕명에 따른 글과 주요 문서, 기록을 다루는 관청.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-16.png" alt="청연당" loading="lazy"></div><figcaption><small>약재·생활 공간</small><b>청연당</b><p>약재와 작은 손길이 오가는 한소담의 생활 공간.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-17.png" alt="연화강" loading="lazy"></div><figcaption><small>강변</small><b>연화강</b><p>붉게 저무는 햇빛과 꽃길이 어우러지는 연화강 강변.</p></figcaption></figure>
+      <figure class="place reveal"><div class="ph"><img src="../assets/sh/places/place-18.png" alt="연화강 나루" loading="lazy"></div><figcaption><small>나루터·수운 교통</small><b>연화강 나루</b><p>배가 오가고 사람과 물자가 강을 건너는 나루터.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 七 ENDINGS ═════ -->
+<section class="section" id="endings">
+  <div class="sec-head reveal"><span class="sec-no">柒</span><span class="kicker">ENDING</span><h2>열 가지 결말.</h2></div>
+  <div class="ending-sum reveal">
+    <div class="ending-count"><b>10</b><span>ENDINGS</span></div>
+    <p>이 이야기에는 모두 열 가지 엔딩이 있습니다.<br>어떤 결말에 닿을지는 당신이 걸어온 길에 달려 있습니다.</p>
+  </div>
+</section>
+
+<!-- ═════ 八 PLAY ═════ -->
+<section class="section" id="play">
+  <div class="sec-head reveal"><span class="sec-no">捌</span><span class="kicker">PLAY STYLE</span><h2>어떻게 놀지는 자유.</h2></div>
+  <div class="plays">
+    <article class="play reveal"><h3>관계</h3><p>6인 모두 관계·로맨스 가능. 친구·동료·갈등·비연애도 가능.</p></article>
+    <article class="play reveal"><h3>생활</h3><p>일을 구하고 품삯을 받아 숙박·식사·이동에 사용할 수 있다.</p></article>
+    <article class="play reveal"><h3>사건</h3><p>조사에 참여하거나 거리를 둘 수 있다. 선택에 따라 접점이 달라진다.</p></article>
+    <article class="play reveal"><h3>시간</h3><p>날짜·시간·날씨·계절과 NPC 일정이 행동에 따라 흐른다.</p></article>
+    <article class="play reveal"><h3>자율 NPC</h3><p>등장하지 않는 동안에도 각자의 일과 일상이 이어진다.</p></article>
+    <article class="play reveal"><h3>USER 선택권</h3><p>감정·대사·행동·연애 결론을 AI가 대신 정하지 않는다.</p></article>
+  </div>
+  <div class="jobs reveal">
+    <b>생활형 시작 예시</b>
+    <div><span>포목점</span><span>서사·책방</span><span>객잔</span><span>마방</span><span>수방·유착장</span><span>대서소</span><span>운송·호위</span><span>약재·의료 보조</span></div>
+  </div>
+  <ul class="features reveal">
+    <li>성인 자유 페르소나</li>
+    <li>주요 NPC 6인 관계·로맨스 가능</li>
+    <li>정치·수사와 생활 플레이 병행</li>
+    <li>잔액·물가·숙박·교통·일거리 반영</li>
+    <li>시간·날씨·계절·NPC 일정 흐름</li>
+    <li>특정 관계·루트·엔딩 강제 없음</li>
+  </ul>
+</section>
+
+</main>
+
+<section class="closing" aria-label="맺음말">
+  <p class="reveal">꽃이 피는 계절에 만났다고 해서,<br><b>끝까지 같은 길을 걸어야 하는 것은 아니다.</b></p>
+  <div class="seal-big reveal">三生花</div>
+</section>
+
+<footer class="footer">《삼생화》 三生花 · KamiChat Public Introduction · <button type="button" id="replay">인트로 다시 보기</button></footer>
+
+<a class="to-top" href="#top" aria-label="맨 위로">↑</a>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body, gate = document.getElementById('gate');
+  var KEY = 'samsaenghwa-intro-seen';
+
+  function openPage(){
+    gate.classList.add('gone');
+    body.classList.remove('locked');
+    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+    setTimeout(function(){ gate.setAttribute('hidden',''); }, 1200);
+  }
+  function seen(){ try{ return sessionStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
+  if(seen() || location.hash){ gate.classList.add('gone'); gate.setAttribute('hidden',''); body.classList.remove('locked'); }
+  document.getElementById('enter').addEventListener('click', openPage);
+  document.getElementById('skip').addEventListener('click', openPage);
+  document.addEventListener('keydown', function(e){ if(!gate.hasAttribute('hidden') && (e.key==='Escape'||e.key==='Enter')) openPage(); });
+  document.getElementById('replay').addEventListener('click', function(){
+    try{ sessionStorage.removeItem(KEY); }catch(e){}
+    location.hash=''; location.reload();
+  });
+
+  // petals
+  if(!reduce){
+    var box = document.getElementById('petals'), n = innerWidth < 600 ? 10 : 18;
+    for(var i=0;i<n;i++){
+      var p = document.createElement('span'); p.className='petal';
+      var s = 0.6 + Math.random()*0.8;
+      p.style.left = (Math.random()*110)+'vw';
+      p.style.transform = 'scale('+s+')';
+      p.style.width = (9*s+4)+'px'; p.style.height = (7*s+3)+'px';
+      p.style.animationDuration = (11 + Math.random()*12)+'s';
+      p.style.animationDelay = (-Math.random()*20)+'s';
+      box.appendChild(p);
+    }
   }
 
-  html = html.replace('<button data-target="world">세계관</button>\n      <button data-target="cast">등장인물</button>',
-                      '<button data-target="world">세계관</button>\n      <button data-target="offices">관청</button>\n      <button data-target="cast">등장인물</button>');
-  html = html.replace('<button class="nav-btn" data-target="world">세계관</button>\n    <button class="nav-btn" data-target="case">현재 사건</button>',
-                      '<button class="nav-btn" data-target="world">세계관</button>\n    <button class="nav-btn" data-target="offices">관청</button>\n    <button class="nav-btn" data-target="case">현재 사건</button>');
-  html = html.replace("const sectionIds = ['intro','fragment','world','case','cast','persona','commands','play'];",
-                      "const sectionIds = ['intro','fragment','world','offices','case','cast','persona','commands','play'];");
+  // reveal
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var ro = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); ro.unobserve(e.target); } });
+    },{threshold:.08, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ ro.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('on'); }); }
 
-
-  // v5.1: 캐릭터 대사 블록 6인 통일
-  {
-    const doc = new DOMParser().parseFromString(html,'text/html');
-    const quoteByName = {
-      '류서겸':'“말하지 않아도 되는 일이라면 묻지 않겠습니다. 다만 사라지지는 마십시오.”',
-      '위무진':'“돌려 말하지 마십시오. 그래서 뭘 원하는 겁니까.”',
-      '문지후':'“그럴 줄 알았습니다. 그래서 밥은 드셨습니까?”',
-      '서문령':'“이상하군요. 방금 말씀과 기록 중 하나는 틀렸다는 뜻인데.”',
-      '한소담':'“괜찮기는요. 얼굴이 그 모양인데. 일단 앉아요.”',
-      '신윤서':'“믿고 있습니다. 그러나 그 문서를 보여드릴 권한은 없습니다.”'
-    };
-    doc.querySelectorAll('article.character-card').forEach(card=>{
-      const copy = card.querySelector('.character-copy');
-      const h3 = copy && copy.querySelector('h3');
-      if(!copy || !h3) return;
-      let name = '';
-      for(const node of h3.childNodes){
-        if(node.nodeType===Node.TEXT_NODE && node.textContent.trim()){
-          name = node.textContent.trim();
-          break;
-        }
-      }
-      const quote = quoteByName[name];
-      if(!quote) return;
-      copy.querySelectorAll('.sample-dialogue, .dialogue-examples, blockquote').forEach(el=>el.remove());
-      const box = doc.createElement('div');
-      box.className = 'sample-dialogue';
-      box.innerHTML = '<div class="dialogue-head"><span class="dialogue-kicker">DIALOGUE</span></div><p class="dialogue-quote">'+quote+'</p>';
-      const tags = copy.querySelector('.tags');
-      if(tags) tags.before(box); else copy.appendChild(box);
-    });
-    html = '<!doctype html>\n' + doc.documentElement.outerHTML;
+  // nav active state
+  var tabs = [].slice.call(document.querySelectorAll('.nav a.tab'));
+  var ids = tabs.map(function(t){ return t.getAttribute('href').slice(1); });
+  var nav = document.querySelector('.nav'), rail = document.querySelector('.nav-inner');
+  var topBtn = document.querySelector('.to-top'), current = '', ticking = false;
+  function sync(){
+    ticking = false;
+    var mark = nav.getBoundingClientRect().height + innerHeight*0.25, id = '';
+    ids.forEach(function(x){ var el=document.getElementById(x); if(el && el.getBoundingClientRect().top <= mark) id = x; });
+    if(id !== current){
+      current = id;
+      tabs.forEach(function(t){ var on = t.getAttribute('href') === '#'+id; t.classList.toggle('active', on); if(on){ t.setAttribute('aria-current','location'); if(rail.scrollWidth > rail.clientWidth) rail.scrollTo({left: t.offsetLeft - (rail.clientWidth - t.offsetWidth)/2, behavior:'smooth'}); } else t.removeAttribute('aria-current'); });
+    }
+    topBtn.classList.toggle('show', scrollY > 900);
   }
-
-
-  return html;
-}
-
-
-
-/* PLATFORM PAGE: original character imagery and text remain unchanged.
-   The same layout and scroll tracking are applied to Doomchit and Kamichat. */
-function extendSamsaenghwaPage(html, placesMarkup, platform) {
- const doc=new DOMParser().parseFromString(html,'text/html');
- const rawPlaces=new DOMParser().parseFromString(placesMarkup,'text/html');
- const isKami=platform==='kamichat';
- doc.title='삼생화 三生花 | '+(isKami?'카미챗':'둠칫')+' 상세 소개';
- const commands=doc.querySelector('#commands');
- if(isKami&&commands){
-   const walker=doc.createTreeWalker(commands,NodeFilter.SHOW_TEXT);
-   let node;while((node=walker.nextNode()))node.nodeValue=node.nodeValue.replace(/!([가-힣]+)/g,'/$1');
- }
-
- // KAMICHAT only: enforce slash notation on every rendered command card.
- // The original Doomchit page continues to use !commands.
- if(isKami){
-  const root=doc.getElementById('commands');
-  if(root){
-   root.querySelectorAll('code').forEach(el=>{
-    el.textContent=el.textContent.replace(/^\s*!/,'/');
-   });
-  }
- }
- const list=ENDING_RECORDS;
- const ep=doc.createElement('section');
- ep.id='endings';ep.className='section';
- ep.innerHTML='<div class="kicker">ENDING COLLECTION</div>'+
-   '<h2>세 번의 봄, 열 가지 결말.</h2>'+
-   '<p class="ending-intro">각자가 걸어온 길 끝에 서로 다른 결말이 남습니다. 엔딩 이름과 담당 인물을 소개하며, 달성 조건과 숨겨진 진상은 공개하지 않습니다.</p>'+
-   '<div class="ending-collection">'+list.map(([id,name,rank,npc])=>
-    '<article class="ending-card"><span class="ending-id">'+id+'</span><div class="ending-info">'+
-    '<div class="ending-title-row"><h3>'+name+'</h3><span class="ending-rank">'+rank+'</span></div>'+
-    '<p class="ending-owner">'+npc+'</p></div></article>').join('')+'</div>';
- const placeSection=doc.createElement('section');
- placeSection.id='places';placeSection.className='section';
- placeSection.innerHTML='<div class="kicker">WORLD & DAILY LIFE</div><h2>경화에서 살아가는 곳들</h2>';
- const placeWrap=doc.createElement('div');
- placeWrap.className='page-places';
- for(const [id,count] of [['places-work',8],['places-background',10]]){
-  const group=rawPlaces.getElementById(id);
-  if(!group||group.querySelectorAll('.place-card').length!==count)throw Error('장소 '+id+' 이미지 개수 불일치');
-  const part=doc.createElement('div');
-  part.className='page-places-group';
-  part.innerHTML=group.innerHTML;
-  part.querySelectorAll('.places-section-note').forEach(x=>x.remove());
-  placeWrap.appendChild(part);
- }
-
- // KAMICHAT only: retain corrected river card labels without changing Doomchit.
- if(isKami){
-  for(const card of placeWrap.querySelectorAll('.place-card')){
-   const h3=card.querySelector('h3');
-   if(!h3)continue;
-   const title=h3.textContent.trim().replace(/\s+/g,'');
-   if(title!=='연화강' && title!=='연화강·노을')continue;
-   h3.textContent='연화강';
-   const kind=card.querySelector('.place-kind');if(kind)kind.textContent='강변';
-   const img=card.querySelector('img');if(img)img.alt='연화강 전경';
-   const link=card.querySelector('a.place-image-link');
-   if(link){link.setAttribute('aria-label','연화강 이미지 원본 보기');link.setAttribute('download','연화강 전경.webp')}
-  }
- }
- placeSection.appendChild(placeWrap);
- const play=doc.getElementById('play');
- if(!play)throw Error('원본 플레이 섹션을 찾을 수 없습니다');
- play.before(placeSection,ep);
- // Add both new targets before the existing Play button, matching page order.
- for(const menu of doc.querySelectorAll('.sticky-nav,.mobile-dock')){
-  const playButton=menu.querySelector('button[data-target="play"]');
-  if(!playButton)continue;
-  for(const [id,label] of [['places','생활·장소'],['endings','엔딩 10종']]){
-   const btn=playButton.cloneNode(true);
-   btn.classList.remove('active');
-   btn.dataset.target=id;btn.textContent=label;
-   playButton.before(btn);
-  }
- }
- const jump=doc.querySelector('.jump-grid');
- if(jump){const before=jump.querySelector('button[data-target="play"]');if(before)for(const [id,label] of [['places','생활·장소'],['endings','엔딩 10종']]){const btn=before.cloneNode(true);btn.dataset.target=id;btn.textContent=label;before.before(btn)}}
- // Disable incomplete 7-section IntersectionObserver from the original.
- for(const node of doc.querySelectorAll('script')){
-  let txt=node.textContent||'';
-  if(!txt.includes('const sectionIds')||!txt.includes('const observer = new IntersectionObserver'))continue;
-  const revised=txt.replace(/const observer = new IntersectionObserver\([\s\S]*?sections\.forEach\(s => observer\.observe\(s\)\);/,
-     '/* Unified eleven-section scroll tracker replaces the old partial observer. */');
-  if(revised===txt)throw Error('메뉴 감지 코드가 교체되지 않았습니다');
-  node.textContent=revised;
- }
- const style=doc.createElement('style');
- style.id='samsaenghwa-unified-extension';
- style.textContent=UNIFIED_STYLE;
- doc.head.appendChild(style);
- const script=doc.createElement('script');
- script.id='samsaenghwa-unified-navigation';
- script.textContent=SCROLL_TRACKING_JS;
- doc.body.appendChild(script);
- return '<!doctype html>\n'+doc.documentElement.outerHTML;
-}
-const ENDING_RECORDS=[["E01","각자의 봄","COMMON","비연애 · 공동체 정착"],["E02","내가 고른 계절","COMMON","비연애 · 독립적인 새 출발"],["E03","북령으로 가는 길","RARE","위무진"],["E04","평범한 저녁의 약속","RARE","문지후"],["E05","기록 밖의 이름","RARE","서문령"],["E06","청연당의 여름","RARE","한소담"],["E07","남겨진 여백","RARE","신윤서"],["E08","꽃이 진 뒤에도","EPIC","류서겸"],["E09","두 번의 봄을 지나","EPIC","삼생 진실 · 연애 선택 무관"],["E10","삼생화","LEGENDARY","장기 누적 · 특정 연애 상대 없음"]];
-const UNIFIED_STYLE="\n/* Both sites keep the existing paper palette and portraits. */\n#places .page-places{max-width:1080px;margin:0 auto}\n#places .page-places-group{padding:24px 0 17px}\n#places .page-places-group+.page-places-group{padding-top:35px}\n#places .page-places-group .kicker{font:700 11px/1.5 Georgia,serif;letter-spacing:.16em;color:var(--rose,#af7886)}\n#places .places-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}\n#places .places-title-row h2{font-size:clamp(22px,3.2vw,29px);margin:12px 0 14px}\n#places .places-count{font:600 11px Arial,sans-serif;color:#a96577;border:1px solid #e5c8d0;background:#fff7f8;padding:6px 11px;border-radius:100px;white-space:nowrap}\n#places .places-intro{font-size:13px;line-height:1.8;color:#7d626c;margin:0 0 20px}\n#places .places-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}\n#places .place-card{min-width:0;overflow:hidden;border:1px solid var(--line,#e9d8da);border-radius:7px;background:#fff;box-shadow:0 8px 24px rgba(75,38,52,.045)}\n#places .place-image-link{display:block;aspect-ratio:4/5;overflow:hidden;background:#f2e7ea}\n#places .place-image-link img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}\n#places .place-image-link:hover img{transform:scale(1.035)}\n#places .place-body{padding:14px 15px 16px}\n#places .place-kind{font-size:11px;color:#b07989}\n#places .place-body h3{font-size:15px;line-height:1.5;color:#553941;margin:6px 0 8px}\n#places .place-body p{font-size:12px;line-height:1.7;color:#7b646d;margin:0}\n#endings .ending-intro{font-size:13px;color:#7f626e;line-height:1.8;margin:5px 0 22px}\n#endings .ending-collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n#endings .ending-card{display:flex;align-items:flex-start;gap:15px;min-width:0;padding:20px;border:1px solid var(--line,#e8d8dc);border-radius:5px;background:linear-gradient(135deg,#fff,#fff9f7)}\n#endings .ending-id{flex:0 0 35px;color:#b57989;font:700 12px Georgia,serif;margin-top:6px}\n#endings .ending-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}\n#endings .ending-title-row h3{font-size:16px;color:#563b43;margin:0}\n#endings .ending-rank{font:700 9px Arial,sans-serif;letter-spacing:.04em;color:#aa6e7e;border:1px solid #e6cbd0;border-radius:100px;padding:4px 8px;background:#fff9fa}\n#endings .ending-owner{font-size:12px;color:#8c6975;margin:7px 0 0}\n.sticky-nav .nav-btn.active,.mobile-dock .nav-btn.active{color:#fff!important;background:#a55c70!important;border-color:#a55c70!important}\n.sticky-nav .sticky-inner{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}\n.sticky-nav .sticky-inner::-webkit-scrollbar{display:none}\n.section#places,.section#endings{scroll-margin-top:74px}\n@media(max-width:850px){#places .places-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:680px){#endings .ending-collection{grid-template-columns:1fr}}\n@media(max-width:440px){#places .places-grid{gap:9px}#places .place-body{padding:10px}#places .place-body h3{font-size:13px}#places .place-body p{font-size:11px}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}";
-const SCROLL_TRACKING_JS="(function(){\n'use strict';\nconst menu=[...document.querySelectorAll('.sticky-nav .nav-btn,.mobile-dock .nav-btn')];\nconst nav=document.querySelector('.sticky-nav');\nconst targets=[...new Set(document.querySelectorAll('.sticky-nav .nav-btn'))].map(b=>b.dataset.target).filter(id=>document.getElementById(id));\nlet current='',frame=0,holdUntil=0;\nfunction choose(id,force){\n if(!id||(id===current&&!force))return;\n current=id;\n for(const button of menu){const yes=button.dataset.target===id;button.classList.toggle('active',yes);if(yes)button.setAttribute('aria-current','location');else button.removeAttribute('aria-current')}\n const btn=menu.find(b=>b.dataset.target===id&&b.closest('.sticky-nav'));\n const rail=btn?.parentElement;\n if(rail&&rail.scrollWidth>rail.clientWidth+8){\n  const left=btn.offsetLeft-(rail.clientWidth-btn.offsetWidth)/2;\n  rail.scrollTo({left:Math.max(0,left),behavior:'instant'});\n }\n}\nfunction sync(){\n frame=0;if(performance.now()<holdUntil)return;\n const marker=(nav?.getBoundingClientRect().height||60)+Math.min(110,innerHeight*.17);\n let id=targets[0];\n for(const target of targets){const el=document.getElementById(target);if(el&&el.getBoundingClientRect().top<=marker)id=target}\n if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)id=targets[targets.length-1];\n choose(id);\n}\nfunction request(){if(!frame)frame=requestAnimationFrame(sync)}\nfor(const btn of menu)btn.addEventListener('click',()=>{\n const id=btn.dataset.target;if(!targets.includes(id))return;\n choose(id,true);holdUntil=performance.now()+460;\n setTimeout(()=>{holdUntil=0;request()},580);\n});\naddEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});\naddEventListener('pageshow',request);\nif('ResizeObserver'in window){const ro=new ResizeObserver(request);if(nav)ro.observe(nav)}\ndocument.fonts?.ready.then(request);request();\n})();";
-
-Promise.all([
- Promise.all(files.map(f=>fetch(f,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("원본 파일: "+f);return r.text();}))),
- fetch("places.html",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("장소 이미지 파일");return r.text();})
-]).then(([pieces,locations])=>{
- const complete=extendSamsaenghwaPage(patchDetailPage(pieces.join("")),locations,"kamichat");
- const url=URL.createObjectURL(new Blob([complete],{type:"text/html"}));
- const frame=document.getElementById("page");
- frame.onload=()=>{document.getElementById("loading")?.remove()};
- frame.src=url;
-}).catch(err=>{document.getElementById("loading").textContent="페이지를 불러오지 못했습니다: "+err.message});
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(sync); } }, {passive:true});
+  addEventListener('resize', sync, {passive:true});
+  sync();
+})();
 </script>
 </body>
 </html>
