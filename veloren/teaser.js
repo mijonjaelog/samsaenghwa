@@ -4,7 +4,7 @@ var A='assets/dol/';
 var stage=document.getElementById('stage'),prog=document.getElementById('prog'),rate=document.getElementById('rate'),skipB=document.getElementById('skip'),sndB=document.getElementById('snd');
 
 /* 테마곡 「아이, 돌겠네!」 126 BPM. 장면 길이는 마디(bar) 단위로 맞춰 컷이 박자에 떨어지게 한다. */
-var BPM=126,BEAT=60/BPM,BAR=BEAT*4;
+var BPM=126,BEAT=60/BPM,BAR=BEAT*4,OFF=110,FADE_BAR=37;   /* 파형 분석: 첫 박 0.11s, 코러스 히트 24마디(45.82s)·클라이맥스 히트 32마디(61.06s), 37마디(70.6s)에서 브레이크다운 */
 var END_AT=null;               /* 엔딩 카드가 뜬 뒤 음악을 서서히 줄인다 */
 var music=new Audio(A+'theme.mp3');music.preload='auto';var muted=false;
 sndB.onclick=function(){muted=!muted;music.muted=muted;sndB.textContent=muted?'🔇 소리 꺼짐':'🔊 소리 켜짐'};
@@ -43,10 +43,10 @@ function sSigns(list,step){return function(){var h=list.map(function(x,i){var u=
 function sGrid(capTxt){return function(){var ids=['eden','taeha','jaehyuk','siwoo','dodam'];var h=ids.map(function(id,i){return '<div class="'+(id==='dodam'?'kid':'')+'" style="animation-delay:'+(i*.22)+'s"><img src="'+A+id+'-'+(id==='dodam'?'face':'promo')+'.jpg" alt=""><span>'+CAST[id][0]+'</span></div>'}).join('');show(fx(26)+'<div class="grid">'+h+'</div><div class="gridcap" style="animation-delay:1.3s">'+capTxt+'</div>')}}
 function sTitle(){return function(){show('<div class="dim" style="background:radial-gradient(circle at 50% 45%,#fff3c4,#ffd6ea 55%,#c9b6ff)"></div>'+fx(60)+'<div class="tt"><div class="logo">아이,<br>돌<small>(dol)</small>겠네!</div><div class="t3" style="color:#5a33a3;text-shadow:0 2px 0 #fff">VEL0REN × 도담 · 30일 육아 리얼리티</div></div><div class="flash"></div>')}}
 
-/* ── 예고 스크립트: [마디 수, 장면] — 인트로 4 / 1절 16 / 프리코러스 4 / 코러스 8 / 포스트 2 ── */
+/* ── 예고 스크립트: [마디 수, 장면] — 파형 기준 구간: 인트로 0~4(베이스 없음) / 벌스 4~16 / 빌드업 16~24 / 코러스 24~32 / 클라이맥스 32~37 ── */
 var T=[
- [3,sOpen()],
- [3,sQuestion('Q. 세 살 아이와 한 달,\n육아 자신 있으세요?','CAM 02 · 사전 인터뷰')],
+ [4,sOpen()],
+ [2,sQuestion('Q. 세 살 아이와 한 달,\n육아 자신 있으세요?','CAM 02 · 사전 인터뷰')],
  [1.5,sInterview('eden','eden-promo.jpg','계획은 다 세워 왔습니다. 시간표까지.','리더')],
  [1.5,sInterview('taeha','taeha-promo.jpg','애들이 저 좋아하는 편이에요. …아마도?','메인보컬')],
  [1.5,sInterview('jaehyuk','jaehyuk-promo.jpg','세 살? 그 정도는 껌이죠. 제가 또 애들 눈높이거든요.','메인래퍼')],
@@ -58,15 +58,15 @@ var T=[
  [1.5,sScene('taeha-scene.jpg','D+3 · 그림책','그림책 낭독 <em>17회차</em>','#e0894a','📖','CAM 01 · 거실')],
  [1.5,sScene('siwoo-scene.jpg','D+4 · 낮잠 시간','잠깐 쉬다가… <em>카메라에 걸림</em>','#2f7fc1','😳','CAM 05 · 소파')],
  [1.5,sBig(['서툴러도,','^매일이 처음이라'],'group-read.jpg','rgba(30,15,60,.5)')],
- [4.5,sMontage([['dodam-hide.jpg','장난감은 어디로?'],['dodam-snack.jpg','간식 타임'],['dodam-sticker.jpg','별 스티커 습격'],['group-blocks.jpg','블록 지뢰밭'],['dodam-crayon.jpg','크레파스 대작'],['dodam-doll.jpg','토끼 인형 재우기'],['dodam-sleepy.jpg','꾸벅…꾸벅…'],['dodam-park.jpg','바람개비 산책',2]],BAR/2)],
- [1.5,sGrid('네 명의 아이돌, 그리고 <span style="color:#ffd23f">한 명의 꼬마</span>')],
+ [4,sMontage([['dodam-hide.jpg','장난감은 어디로?'],['dodam-snack.jpg','간식 타임'],['dodam-sticker.jpg','별 스티커 습격'],['group-blocks.jpg','블록 지뢰밭'],['dodam-doll.jpg','토끼 인형 재우기'],['dodam-sleepy.jpg','꾸벅…꾸벅…'],['dodam-park.jpg','바람개비 산책',2]],BAR/2)],
+ [2,sGrid('네 명의 아이돌, 그리고 <span style="color:#ffd23f">한 명의 꼬마</span>')],
  [2,sSigns([['sign-eden.jpg','서이든'],['sign-taeha.jpg','윤태하'],['sign-jaehyuk.jpg','강재혁'],['sign-siwoo.jpg','한시우']],BAR/2)],
- [2,sBig(['~지금, 숙소에서','!촬영 중','^곧 만나요!'],'group-plush.jpg','rgba(30,15,60,.5)')]
+ [3,sBig(['~지금, 숙소에서','!촬영 중','^곧 만나요!'],'group-plush.jpg','rgba(30,15,60,.5)')]
 ];
 
 /* ── playback: 음악 시계 기준으로 장면을 넘긴다 ── */
 var raf=0,idx=0,starts=[],total=0,startWall=0,useMusic=true;
-(function(){var at=0;T.forEach(function(s){starts.push(at);at+=s[0]*BAR*1000});total=at})();
+(function(){var at=OFF;T.forEach(function(s){starts.push(at);at+=s[0]*BAR*1000});total=at})();
 var lastMT=-1,lastMW=0;
 function clock(){
  if(useMusic&&music.currentTime>0){
@@ -89,7 +89,7 @@ function fade(){if(music.paused)return;var v=music.volume-.04;if(v<=0){music.pau
 function endCard(fromSkip){
  clearInterval(tickIv); cancelAnimationFrame(raf);clear();skipB.style.display='none';prog.style.transition='none';prog.style.width='100%';
  if(fromSkip){try{music.currentTime=total/1000;if(music.paused&&!muted)music.play()}catch(e){}}
- later(fade,3500);
+ later(fade,Math.max(1500,OFF+FADE_BAR*BAR*1000-clock()));   /* 음악이 37마디에서 내려앉을 때 페이드 */
  show(bg('group-mat.jpg','kin','rgba(40,20,80,.45)',true)+fx(30)+'<div class="end"><div class="lg"><b>ON:U</b> TV ORIGINAL</div><h1>아이, 돌<small>(dol)</small>겠네!</h1><div class="ko">VEL0REN × 도담 · 30일 육아 리얼리티</div><div class="d">돌(dol)아버리기 일보 직전, 네 남자의 좌충우돌 육아일기</div><div class="st"><i></i>지금 숙소에서 촬영 중</div>'+
   '<div class="btns"><a class="go" href="index.html">프로그램 소개 보러 가기</a><button class="rp" id="replay">↻ 예고 다시 보기</button></div></div>');
  document.getElementById('replay').onclick=play;
@@ -112,7 +112,7 @@ skipB.onclick=function(){endCard(true)};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&!music.paused){music.pause();music.__r=true}else if(!document.hidden&&music.__r){music.__r=false;lastMW=Date.now();music.play()}});
 
 /* ── start screen: 이미지·음원 미리 불러오기 ── */
-var imgs=['dodam-snack','dodam-doll','sign-eden','sign-taeha','sign-jaehyuk','sign-siwoo','eden-promo','taeha-promo','jaehyuk-promo','siwoo-promo','dodam-camera','dodam-interview','eden-scene','jaehyuk-scene','taeha-scene','siwoo-scene','group-read','dodam-hide','group-mat','dodam-sticker','group-blocks','dodam-crayon','group-plush','dodam-sleepy','dodam-park','dodam-face','group-suits'].map(function(n){return n+'.jpg'});
+var imgs=['dodam-snack','dodam-doll','sign-eden','sign-taeha','sign-jaehyuk','sign-siwoo','eden-promo','taeha-promo','jaehyuk-promo','siwoo-promo','dodam-camera','dodam-interview','eden-scene','jaehyuk-scene','taeha-scene','siwoo-scene','group-read','dodam-hide','group-mat','dodam-sticker','group-blocks','group-plush','dodam-sleepy','dodam-park','dodam-face','group-suits'].map(function(n){return n+'.jpg'});
 var need=imgs.length+1,done=0,btn=document.getElementById('playBtn'),pbi=document.getElementById('pbi');
 btn.disabled=true;
 function one(){done++;pbi.style.width=(done/need*100)+'%';if(done>=need)ready()}
