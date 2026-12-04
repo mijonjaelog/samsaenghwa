@@ -39,6 +39,7 @@ function sBig(lines,src,dim){return function(){var h=lines.map(function(l,i){var
 function sKid(){return function(){show(bg('dodam-interview.jpg','kin','linear-gradient(180deg,rgba(0,0,0,.2),transparent 45%,rgba(0,0,0,.45))')+rec('CAM 03 · 첫 인터뷰')+who('dodam')+'<div class="emo" style="right:8%;top:30%">⭐</div><div class="emo" style="left:8%;top:44%;animation-delay:.3s">🧸</div>'+cap('“형아들이랑 <em>노올 거야!</em>”','#ff4f9a')+'<div class="wipe"></div>')}}
 function sScene(img,stamp,text,c,emo,cam,wide){return function(){show(bg(img,'kin','linear-gradient(180deg,rgba(0,0,0,.2),transparent 40%,rgba(0,0,0,.45))',wide)+rec(cam||'CAM 01 · 거실')+(stamp?'<div class="stamp">'+stamp+'</div>':'')+(emo?'<div class="emo" style="left:10%;top:28%">'+emo+'</div>':'')+cap(text,c)+'<div class="flash"></div>')}}
 function sMontage(list,step){return function(){var h=list.map(function(x,i){return '<div style="animation-delay:'+(i*step)+'s;--md:'+step+'s"><b style="background-image:url('+A+x[0]+')"></b><span class="mc">'+(x[1]||'')+'</span></div>'}).join('');show('<div class="mont">'+h+'</div>'+fx(14))}}
+function sSigns(list,step){return function(){var h=list.map(function(x,i){var u='url('+A+x[0]+')';return '<div class="sg" style="animation-delay:'+(i*step)+'s;--md:'+step+'s"><i style="background-image:'+u+'"></i><b style="background-image:'+u+'"></b><span class="mc">'+x[1]+'</span></div>'}).join('');show('<div class="mont">'+h+'</div>'+fx(14))}}
 function sGrid(capTxt){return function(){var ids=['eden','taeha','jaehyuk','siwoo','dodam'];var h=ids.map(function(id,i){return '<div class="'+(id==='dodam'?'kid':'')+'" style="animation-delay:'+(i*.22)+'s"><img src="'+A+id+'-'+(id==='dodam'?'face':'promo')+'.jpg" alt=""><span>'+CAST[id][0]+'</span></div>'}).join('');show(fx(26)+'<div class="grid">'+h+'</div><div class="gridcap" style="animation-delay:1.3s">'+capTxt+'</div>')}}
 function sTitle(){return function(){show('<div class="dim" style="background:radial-gradient(circle at 50% 45%,#fff3c4,#ffd6ea 55%,#c9b6ff)"></div>'+fx(60)+'<div class="tt"><div class="logo">아이,<br>돌<small>(dol)</small>겠네!</div><div class="t3" style="color:#5a33a3;text-shadow:0 2px 0 #fff">VEL0REN × 도담 · 30일 육아 리얼리티</div></div><div class="flash"></div>')}}
 
@@ -59,6 +60,7 @@ var T=[
  [1.5,sBig(['서툴러도,','^매일이 처음이라'],'group-read.jpg','rgba(30,15,60,.5)')],
  [4,sMontage([['dodam-hide.jpg','장난감은 어디로?'],['group-mat.jpg','4 대 1'],['dodam-sticker.jpg','별 스티커 습격'],['group-blocks.jpg','블록 지뢰밭'],['dodam-crayon.jpg','크레파스 대작'],['group-plush.jpg','인형 육아 중'],['dodam-sleepy.jpg','꾸벅…꾸벅…'],['dodam-park.jpg','바람개비 산책']],BAR/2)],
  [2,sGrid('네 명의 아이돌, 그리고 <span style="color:#ffd23f">한 명의 꼬마</span>')],
+ [2,sSigns([['sign-eden.jpg','서이든'],['sign-taeha.jpg','윤태하'],['sign-jaehyuk.jpg','강재혁'],['sign-siwoo.jpg','한시우']],BAR/2)],
  [2,sBig(['~지금, 숙소에서','!촬영 중','^곧 만나요!'],'group-plush.jpg','rgba(30,15,60,.5)')]
 ];
 
@@ -110,11 +112,11 @@ skipB.onclick=function(){endCard(true)};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&!music.paused){music.pause();music.__r=true}else if(!document.hidden&&music.__r){music.__r=false;lastMW=Date.now();music.play()}});
 
 /* ── start screen: 이미지·음원 미리 불러오기 ── */
-var imgs=['eden-promo','taeha-promo','jaehyuk-promo','siwoo-promo','dodam-camera','dodam-interview','eden-scene','jaehyuk-scene','taeha-scene','siwoo-scene','group-read','dodam-hide','group-mat','dodam-sticker','group-blocks','dodam-crayon','group-plush','dodam-sleepy','dodam-park','dodam-face','group-suits'].map(function(n){return n+'.jpg'});
+var imgs=['sign-eden','sign-taeha','sign-jaehyuk','sign-siwoo','eden-promo','taeha-promo','jaehyuk-promo','siwoo-promo','dodam-camera','dodam-interview','eden-scene','jaehyuk-scene','taeha-scene','siwoo-scene','group-read','dodam-hide','group-mat','dodam-sticker','group-blocks','dodam-crayon','group-plush','dodam-sleepy','dodam-park','dodam-face','group-suits'].map(function(n){return n+'.jpg'});
 var need=imgs.length+1,done=0,btn=document.getElementById('playBtn'),pbi=document.getElementById('pbi');
 btn.disabled=true;
 function one(){done++;pbi.style.width=(done/need*100)+'%';if(done>=need)ready()}
-imgs.forEach(function(s){var im=new Image();im.onload=im.onerror=one;im.src=A+s});
+imgs.forEach(function(s){var im=new Image();im.onload=im.onerror=one;im.src=A+s+'.jpg'});
 var mOnce=false;function mDone(){if(!mOnce){mOnce=true;one()}}
 music.addEventListener('canplaythrough',mDone);music.addEventListener('error',mDone);music.load();
 var isReady=false;function ready(){if(isReady)return;isReady=true;btn.disabled=false;btn.querySelector('span').textContent=btn.getAttribute('data-label')}

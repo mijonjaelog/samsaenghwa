@@ -121,3 +121,5 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:'Noto Sans
 .start .alt{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;color:#7a6c90;text-decoration:underline;text-underline-offset:3px}
 .start .pb{width:160px;height:4px;background:#eadcfc;border-radius:3px;overflow:hidden;margin:14px auto 0}.start .pb i{display:block;height:100%;width:0;background:var(--pk);transition:width .2s}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.mont .sg i{position:absolute;inset:-30px;background-size:cover;background-position:50% 50%;filter:blur(22px) brightness(.7)}
+.mont .sg b{background-size:contain;background-position:50% 42%;background-repeat:no-repeat}
