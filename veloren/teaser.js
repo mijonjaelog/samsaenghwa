@@ -19,7 +19,7 @@ var CAST={
 
 /* ── helpers ── */
 var timers=[];function later(fn,ms){timers.push(setTimeout(fn,ms))}
-function show(h){var d=document.createElement('div');d.className='scene';d.innerHTML=h;stage.innerHTML='';stage.appendChild(d);return d}
+function show(h){var d=document.createElement('div');d.className='scene';d.innerHTML=h;var old=[].slice.call(stage.children);stage.appendChild(d);setTimeout(function(){old.forEach(function(o){if(o.parentNode)o.parentNode.removeChild(o)})},450);return d}   /* 이전 장면 위로 겹쳐 페이드 → 검은 화면 깜빡임 없음 */
 function bg(src,mode,dim,wide){var u='url('+A+src+')';return (wide?'<div class="bgfill" style="background-image:'+u+'"></div>':'')+'<div class="bg '+(mode||'kin')+(wide?' wide':'')+'" style="background-image:'+u+'"></div><div class="dim" style="background:'+(dim||'rgba(0,0,0,.15)')+'"></div>'}
 var COLORS=['#ffd23f','#ff4f9a','#49b6ff','#39d6a0','#b794ff','#ff9f43'];
 function fx(n){var h='<div class="fx">';for(var i=0;i<n;i++){var w=6+Math.random()*8;h+='<i style="left:'+(Math.random()*100)+'%;width:'+w+'px;height:'+(w*.5)+'px;background:'+COLORS[i%COLORS.length]+';animation-duration:'+(3+Math.random()*4)+'s;animation-delay:-'+(Math.random()*6)+'s"></i>'}return h+'</div>'}
@@ -116,7 +116,7 @@ var imgs=['dodam-snack','dodam-doll','sign-eden','sign-taeha','sign-jaehyuk','si
 var need=imgs.length+1,done=0,btn=document.getElementById('playBtn'),pbi=document.getElementById('pbi');
 btn.disabled=true;
 function one(){done++;pbi.style.width=(done/need*100)+'%';if(done>=need)ready()}
-imgs.forEach(function(s){var im=new Image();im.onload=im.onerror=one;im.src=A+s+'.jpg'});
+imgs.forEach(function(s){var im=new Image();im.onload=im.onerror=one;im.src=A+s});
 var mOnce=false;function mDone(){if(!mOnce){mOnce=true;one()}}
 music.addEventListener('canplaythrough',mDone);music.addEventListener('error',mDone);music.load();
 var isReady=false;function ready(){if(isReady)return;isReady=true;btn.disabled=false;btn.querySelector('span').textContent=btn.getAttribute('data-label')}
