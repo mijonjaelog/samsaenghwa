@@ -58,7 +58,7 @@ var T=[
  [1.5,sScene('taeha-scene.jpg','D+3 · 그림책','그림책 낭독 <em>17회차</em>','#e0894a','📖','CAM 01 · 거실')],
  [1.5,sScene('siwoo-scene.jpg','D+4 · 낮잠 시간','잠깐 쉬다가… <em>카메라에 걸림</em>','#2f7fc1','😳','CAM 05 · 소파')],
  [1.5,sBig(['서툴러도,','^매일이 처음이라'],'group-read.jpg','rgba(30,15,60,.5)')],
- [4,sMontage([['dodam-hide.jpg','장난감은 어디로?'],['group-mat.jpg','4 대 1'],['dodam-sticker.jpg','별 스티커 습격'],['group-blocks.jpg','블록 지뢰밭'],['dodam-crayon.jpg','크레파스 대작'],['group-plush.jpg','인형 육아 중'],['dodam-sleepy.jpg','꾸벅…꾸벅…'],['dodam-park.jpg','바람개비 산책']],BAR/2)],
+ [4,sMontage([['dodam-hide.jpg','장난감은 어디로?'],['dodam-snack.jpg','간식 타임'],['dodam-sticker.jpg','별 스티커 습격'],['group-blocks.jpg','블록 지뢰밭'],['dodam-crayon.jpg','크레파스 대작'],['dodam-doll.jpg','토끼 인형 재우기'],['dodam-sleepy.jpg','꾸벅…꾸벅…'],['dodam-park.jpg','바람개비 산책']],BAR/2)],
  [2,sGrid('네 명의 아이돌, 그리고 <span style="color:#ffd23f">한 명의 꼬마</span>')],
  [2,sSigns([['sign-eden.jpg','서이든'],['sign-taeha.jpg','윤태하'],['sign-jaehyuk.jpg','강재혁'],['sign-siwoo.jpg','한시우']],BAR/2)],
  [2,sBig(['~지금, 숙소에서','!촬영 중','^곧 만나요!'],'group-plush.jpg','rgba(30,15,60,.5)')]
@@ -112,7 +112,7 @@ skipB.onclick=function(){endCard(true)};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&!music.paused){music.pause();music.__r=true}else if(!document.hidden&&music.__r){music.__r=false;lastMW=Date.now();music.play()}});
 
 /* ── start screen: 이미지·음원 미리 불러오기 ── */
-var imgs=['sign-eden','sign-taeha','sign-jaehyuk','sign-siwoo','eden-promo','taeha-promo','jaehyuk-promo','siwoo-promo','dodam-camera','dodam-interview','eden-scene','jaehyuk-scene','taeha-scene','siwoo-scene','group-read','dodam-hide','group-mat','dodam-sticker','group-blocks','dodam-crayon','group-plush','dodam-sleepy','dodam-park','dodam-face','group-suits'].map(function(n){return n+'.jpg'});
+var imgs=['dodam-snack','dodam-doll','sign-eden','sign-taeha','sign-jaehyuk','sign-siwoo','eden-promo','taeha-promo','jaehyuk-promo','siwoo-promo','dodam-camera','dodam-interview','eden-scene','jaehyuk-scene','taeha-scene','siwoo-scene','group-read','dodam-hide','group-mat','dodam-sticker','group-blocks','dodam-crayon','group-plush','dodam-sleepy','dodam-park','dodam-face','group-suits'].map(function(n){return n+'.jpg'});
 var need=imgs.length+1,done=0,btn=document.getElementById('playBtn'),pbi=document.getElementById('pbi');
 btn.disabled=true;
 function one(){done++;pbi.style.width=(done/need*100)+'%';if(done>=need)ready()}
