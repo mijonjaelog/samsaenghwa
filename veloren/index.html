@@ -1,211 +1,416 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>아이, 돌(dol)겠네! · VEL0REN</title>
+<title>아이, 돌(dol)겠네! · ON:U TV 오리지널 · VEL0REN</title>
+<meta name="description" content="아이돌 넷이면 애 하나쯤 거뜬할 줄 알았지? VEL0REN 4인과 세 살 도담이의 30일 육아 리얼리티 《아이, 돌(dol)겠네!》">
+<meta property="og:title" content="《아이, 돌(dol)겠네!》 · ON:U TV ORIGINAL">
+<meta property="og:description" content="돌(dol)아버리기 일보 직전! 네 남자의 좌충우돌 육아일기">
+<meta property="og:image" content="https://mijonjaelog.github.io/samsaenghwa/veloren/assets/dol/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f2fc;--card:#fff;--ink:#2a2634;--sub:#6b6178;--line:#e6dcf5;--pt:#7c4fd0;--pk:#ff4f9a;--chip:#efe6fb;--chipt:#5f399a;--box:#faf7ff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121c;--card:#1f1c2b;--ink:#efeaf8;--sub:#a79db8;--line:#34304a;--pt:#b794ff;--chip:#2e2745;--chipt:#d6c3ff;--box:#191625}}
-:root[data-theme="dark"]{--bg:#14121c;--card:#1f1c2b;--ink:#efeaf8;--sub:#a79db8;--line:#34304a;--pt:#b794ff;--chip:#2e2745;--chipt:#d6c3ff;--box:#191625}
-*{box-sizing:border-box}html{height:100%;scroll-padding-top:56px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:0 12px 40px}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1b1829;color:#fff;padding:9px 14px;font-size:12px;font-weight:800;border-radius:0 0 14px 14px}
-.live{display:flex;align-items:center;gap:6px;color:#ff8cc0;letter-spacing:1px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--pk);animation:bl 1.1s infinite}
+:root{--bg:#fff8ef;--card:#fff;--ink:#2a2634;--sub:#6b6178;--line:#efe3d6;--p:#7c4fd0;--pd:#5a33a3;--pk:#ff4f9a;--y:#ffd23f;--sky:#49b6ff;--mint:#39d6a0;--chip:#f3ecff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+.jua{font-family:'Jua',sans-serif;font-weight:400}
+/* top channel bar */
+.bar{position:sticky;top:0;z-index:30;background:#1d1530;color:#fff;padding:env(safe-area-inset-top,0) 0 0}
+.bar .in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px 14px}
+.logo{font-family:'Black Han Sans';font-size:19px;letter-spacing:.5px;text-decoration:none;white-space:nowrap}.logo b{color:var(--y);font-weight:400}
+.onair{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ff8cc0;white-space:nowrap}
+.onair i{width:8px;height:8px;border-radius:50%;background:#ff2d48;animation:bl 1.1s infinite}
 @keyframes bl{50%{opacity:.2}}
-.hero{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#3b2a63,#8a4fa8);min-height:420px;color:#fff}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,30,.15) 30%,rgba(15,10,30,.85))}
-.hin{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px}
-.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#d9c6ff}
-h1{margin:4px 0 6px;font-size:30px;line-height:1.15;font-weight:900}
-.cap{display:inline-block;background:rgba(0,0,0,.62);border-radius:8px;padding:7px 11px;font-size:14px;font-weight:800;min-height:34px;transition:opacity .3s}
-.tick{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;display:flex;gap:9px;align-items:center;overflow:hidden}
-.tick b{flex:none;background:var(--pk);color:#fff;border-radius:6px;padding:2px 7px;font-size:11px}
-.tick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}
-h2{font-size:18px;margin:26px 0 2px;color:var(--pt);font-weight:900}
-.hint{font-size:12px;color:var(--sub);margin:0 0 8px}
-.rail{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.still{flex:0 0 76%;min-width:250px;max-width:320px;scroll-snap-align:start;background:#242432;border-radius:18px;padding:7px}
-.still .im{height:310px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#37324f,#52406f);position:relative}
-.still img,.mc img{width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block}
-.still .lb{display:flex;justify-content:space-between;padding:8px 6px 3px;color:#fff;font-size:12px;font-weight:800}
-.still .lb i{font-style:normal;color:#ffb4db;font-size:10px}
-.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.mc .im{height:220px;background:linear-gradient(160deg,#d9cdee,#b9a4de)}
-.mc .tx{padding:12px}
-.nm{font-size:17px;font-weight:900}.nm small{font-size:13px;color:var(--sub);font-weight:600}
-.rl{font-size:13px;color:var(--sub);margin-bottom:6px}
-.tg{display:inline-block;padding:3px 8px;margin:2px 2px 2px 0;border-radius:20px;background:var(--chip);color:var(--chipt);font-size:11px}
-.cmd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-.btns{display:flex;flex-wrap:wrap;gap:7px}
-.btns button{font:inherit;font-size:13px;font-weight:900;border:0;border-radius:20px;padding:7px 13px;background:var(--chip);color:var(--chipt);cursor:pointer}
-.btns button.on{background:var(--pt);color:#fff}
-.desc{font-size:12.5px;color:var(--sub);margin:9px 0 0}
-.out{margin-top:10px;background:#1b1829;color:#eee;border-radius:12px;padding:12px;font-size:13px;min-height:84px;white-space:pre-line}
-.out em{color:#ffb4db;font-style:normal;font-size:11px;display:block;margin-bottom:4px}
-.ps{background:var(--box);border:1px solid var(--line);border-left:4px solid var(--pk);border-radius:12px;padding:11px 13px;margin:9px 0}
-.ps b{font-size:14px}.ps div{font-size:12.5px;color:var(--sub);margin-top:3px}
-.ft{text-align:center;font-size:11px;color:var(--sub);margin-top:28px}
-.gr{display:grid;grid-template-columns:64px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}.gr .tr{height:9px;background:var(--chip);border-radius:9px;overflow:hidden}.gr .fl{height:100%;width:50%;border-radius:9px;background:linear-gradient(90deg,var(--pt),var(--pk));transition:width 1.2s}.gr span:last-child{color:var(--sub);text-align:right}.lg div{display:flex;gap:8px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--line);animation:fi .5s}.lg div:last-child{border:0}.lg time{flex:none;color:var(--sub);font-variant-numeric:tabular-nums}.lg b{flex:none;font-size:10.5px;border-radius:6px;padding:1px 6px;background:var(--chip);color:var(--chipt);height:18px;line-height:18px}.lg b.f{background:var(--pk);color:#fff}@keyframes fi{from{opacity:0;transform:translateY(-6px)}}.dm{display:flex;gap:6px;margin-top:10px}.dm div{flex:1;text-align:center;background:var(--chip);color:var(--chipt);border-radius:10px;padding:6px 2px;font-size:11.5px;font-weight:800}.dm div.c{background:var(--pt);color:#fff}
+.nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:12.5px;font-weight:700;text-decoration:none;padding:6px 10px;border-radius:99px;color:#d9cdf0;white-space:nowrap}
+.nav a:hover{background:#33264f;color:#fff}
+.mini{flex:none;border:0;border-radius:99px;background:var(--y);color:#2a2634;font:inherit;font-size:12px;font-weight:900;padding:6px 11px;cursor:pointer;white-space:nowrap}
+/* hero = 방송 화면 */
+.tv{position:relative;margin:14px 0 0;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/10;max-height:78vh;width:100%;box-shadow:0 18px 40px rgba(60,30,110,.22);border:5px solid #1d1530}
+.tv .sl{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity 1s;transform:scale(1.02)}
+.tv .sl.on{opacity:1;animation:kb 7s ease-out both}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.tv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 55%,rgba(0,0,0,.62));pointer-events:none}
+.tv .bug{position:absolute;top:14px;left:16px;z-index:3;color:#fff;font-family:'Black Han Sans';font-size:20px;text-shadow:0 2px 8px rgba(0,0,0,.5)}.tv .bug b{color:var(--y);font-weight:400}
+.tv .rt{position:absolute;top:14px;right:16px;z-index:3;background:#16a34a;color:#fff;font-weight:900;font-size:12px;border:2px solid #fff;border-radius:6px;padding:2px 7px}
+.tv .rec{position:absolute;top:50px;left:16px;z-index:3;color:#fff;font:700 12px ui-monospace,Consolas,monospace;display:flex;gap:6px;align-items:center;text-shadow:0 1px 4px #000}
+.tv .rec:before{content:"";width:9px;height:9px;border-radius:50%;background:#ff2d48;animation:bl 1s infinite}
+.tv .tc{position:absolute;top:50px;right:16px;z-index:3;color:#fff;font:12px ui-monospace,Consolas,monospace;text-shadow:0 1px 4px #000}
+.tv .cam{position:absolute;bottom:14px;right:16px;z-index:3;color:#fff;font:11px ui-monospace,Consolas,monospace;opacity:.85}
+.tv .capt{position:absolute;left:0;right:0;bottom:64px;z-index:3;text-align:center;padding:0 16px;font-family:'Jua';font-size:clamp(20px,4.4vw,36px);line-height:1.3;color:#fff;transition:opacity .25s;
+ text-shadow:3px 0 0 var(--c,#7c4fd0),-3px 0 0 var(--c,#7c4fd0),0 3px 0 var(--c,#7c4fd0),0 -3px 0 var(--c,#7c4fd0),2px 2px 0 var(--c,#7c4fd0),-2px -2px 0 var(--c,#7c4fd0),2px -2px 0 var(--c,#7c4fd0),-2px 2px 0 var(--c,#7c4fd0),0 8px 14px rgba(0,0,0,.4)}
+.tv .capt em{font-style:normal;color:var(--y)}
+.tv .stamp{position:absolute;z-index:3;top:50px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--y);color:#2a2634;font-family:'Black Han Sans';font-size:14px;padding:4px 12px;border-radius:9px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tv .play{position:absolute;z-index:4;left:16px;bottom:14px;display:flex;align-items:center;gap:8px;text-decoration:none;background:rgba(255,255,255,.95);color:var(--pd);font-weight:900;font-size:14px;border-radius:99px;padding:9px 16px 9px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tv .play i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pk));display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px}
+@media (max-width:620px){.tv{aspect-ratio:4/5;border-width:4px}.tv .capt{bottom:66px}.tv .stamp{top:78px}.tv .cam{display:none}.tv .play{left:50%;transform:translateX(-50%);white-space:nowrap}}
+/* ticker */
+.ticker{display:flex;align-items:center;gap:10px;margin:10px 0 0;background:#1d1530;color:#fff;border-radius:14px;overflow:hidden;padding:8px 0 8px 10px}
+.ticker b{flex:none;background:var(--pk);border-radius:7px;padding:2px 8px;font-size:11.5px}
+.ticker .mv{overflow:hidden;flex:1;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker .mv span{display:inline-block;padding-left:100%;animation:mq 38s linear infinite;font-size:13px;color:#e9defc}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* title block */
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;margin:26px 0 0}
+.head h1{word-break:keep-all;margin:0;font-family:'Jua';font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.05;color:var(--p);text-shadow:0 4px 0 #fff,0 7px 0 rgba(124,79,208,.18)}
+.head h1 small{font-size:.5em;color:var(--pk)}
+.head .eye{font-weight:900;font-size:12px;letter-spacing:2px;color:var(--pk)}
+.head .hook{font-family:'Jua';font-size:clamp(18px,3vw,24px);margin:10px 0 4px}
+.head p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.meta span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700}
+.head .poster{border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 30px rgba(60,30,110,.18);transform:rotate(2deg)}
+@media (max-width:720px){.head{grid-template-columns:1fr}.head .poster{transform:none}}
+/* section titles */
+.sec{margin:46px 0 0}
+.sh{display:flex;align-items:flex-end;gap:10px;margin:0 0 12px}
+.sh h2{word-break:keep-all;margin:0;font-family:'Jua';font-weight:400;font-size:clamp(26px,4.6vw,34px);line-height:1.1}
+.sh .no{flex:none;white-space:nowrap;font-family:'Black Han Sans';font-size:13px;color:#fff;background:var(--p);border-radius:8px;padding:3px 8px;transform:rotate(-4deg)}
+.sh small{color:var(--sub);font-size:12.5px;margin-left:auto}
+@media (max-width:520px){.sh small{display:none}}
+.lead{color:var(--sub);font-size:14px;margin:-4px 0 14px}
+/* program intent */
+.intent{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.intent div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.intent b{display:block;font-family:'Jua';font-weight:400;font-size:20px;margin:4px 0 4px}
+.intent em{font-style:normal;font-size:26px}
+.intent p{margin:0;font-size:13px;color:var(--sub)}
+@media (max-width:720px){.intent{grid-template-columns:1fr}}
+/* cast */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:flex;align-items:center;gap:8px;font:inherit;font-weight:900;font-size:14px;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px 5px 5px;cursor:pointer;color:var(--ink)}
+.tabs button img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:center 10%}
+.tabs button.on{border-color:var(--c);background:var(--c);color:#fff}
+.prof{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;position:relative;overflow:hidden}
+.prof:before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--c)}
+.pic{position:relative;border-radius:18px;overflow:hidden;background:#eee;aspect-ratio:821/1100}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center 8%;transition:opacity .3s}
+.pic .lab{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);border-radius:99px;font-size:11.5px;font-weight:900;padding:3px 10px}
+.ward{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ward button{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:99px;padding:5px 11px;background:var(--chip);color:var(--pd);cursor:pointer}
+.ward button.on{background:var(--c);color:#fff}
+.info .pos{font-weight:900;font-size:12px;letter-spacing:1.5px;color:var(--c)}
+.info h3{margin:2px 0 0;font-family:'Black Han Sans';font-weight:400;font-size:clamp(32px,5vw,44px);line-height:1.1}
+.info h3 small{font-family:'Noto Sans KR';font-size:14px;color:var(--sub);font-weight:700;margin-left:6px}
+.info .quote{margin:12px 0;font-family:'Jua';font-size:clamp(19px,3vw,24px);line-height:1.35;color:#fff;background:var(--c);border-radius:16px 16px 16px 4px;padding:10px 14px;display:inline-block}
+.info dl{margin:10px 0 0;display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:13.5px}
+.info dt{font-weight:900;color:var(--c)}.info dd{margin:0;color:#3d3647}
+.tags{margin-top:10px}.tags span{display:inline-block;background:var(--chip);color:var(--pd);border-radius:99px;padding:3px 9px;margin:2px 3px 2px 0;font-size:11.5px;font-weight:700}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.extra figure{margin:0;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1}
+.extra img{width:100%;height:100%;object-fit:cover}
+.extra figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:11.5px;font-weight:700}
+@media (max-width:720px){.prof{grid-template-columns:1fr}}
+/* kid */
+.kid{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;align-items:center;background:linear-gradient(135deg,#ffe6f1,#fff3c4);border-radius:24px;padding:16px;border:3px dashed #ffb3d1}
+.kid .face{border-radius:50%;overflow:hidden;aspect-ratio:1;border:6px solid #fff;box-shadow:0 10px 24px rgba(255,79,154,.25)}
+.kid .face img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.kid h3{margin:0;font-family:'Jua';font-weight:400;font-size:clamp(34px,6vw,46px);color:var(--pk)}
+.kid h3 small{font-size:.45em;color:var(--sub);font-family:'Noto Sans KR';font-weight:700}
+.kid .badge{display:inline-block;background:var(--pk);color:#fff;font-weight:900;font-size:11px;letter-spacing:1.5px;border-radius:99px;padding:3px 10px}
+.kid ul{margin:8px 0 0;padding:0;list-style:none;font-size:13.5px}.kid li{padding:3px 0}
+@media (max-width:720px){.kid{grid-template-columns:1fr}.kid .face{max-width:220px;margin:0 auto}}
+/* CCTV gallery */
+.cctv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cctv figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:1;cursor:zoom-in}
+.cctv img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cctv figure:hover img{transform:scale(1.06)}
+.cctv .ch{position:absolute;top:6px;left:8px;color:#fff;font:700 10px ui-monospace,Consolas,monospace;text-shadow:0 1px 3px #000;display:flex;gap:5px;align-items:center}
+.cctv .ch:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff2d48;animation:bl 1s infinite}
+.cctv figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 7px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-family:'Jua';font-size:15px;line-height:1.25}
+@media (max-width:720px){.cctv{grid-template-columns:repeat(2,1fr)}}
+/* clips (도입부) */
+.clips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.clip{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.clip .th{position:relative;aspect-ratio:16/9;background:#000}
+.clip .th img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.clip .th>span{position:absolute;left:10px;top:10px;background:var(--pk);color:#fff;font-weight:900;font-size:11px;border-radius:6px;padding:2px 7px}
+.clip .th time{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font:700 11px ui-monospace,monospace;border-radius:5px;padding:2px 6px}
+.clip .bd{padding:12px 14px 14px}
+.clip h4{margin:0;font-family:'Jua';font-weight:400;font-size:21px}
+.clip p{margin:4px 0 8px;font-size:13px;color:var(--sub)}
+.clip .ps{font-size:12px;font-weight:700;color:var(--pd);background:var(--chip);border-radius:10px;padding:6px 9px}
+@media (max-width:720px){.clips{grid-template-columns:1fr}}
+/* 이미지 준비 중 자리 */
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:repeating-linear-gradient(45deg,#f3ecff 0 14px,#fff 14px 28px);border:3px dashed #c9b6ff;color:#7c4fd0;text-align:center;padding:12px}
+.ph b{font-family:"Jua";font-weight:400;font-size:22px}.ph span{font-size:12px;font-weight:700;color:#9a86c0}
+.ph.sq{aspect-ratio:1;border-radius:14px}
+.clips.one{grid-template-columns:1fr;max-width:640px}
+.clip .tagst{display:inline-block;background:var(--pk);color:#fff;font-weight:900;font-size:11px;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.clips.one .clip{border-left:6px solid var(--pk)}
+.clips.one .clip .bd{padding:16px 18px}
+/* remote (단축어/명령어) */
+.remote{display:grid;grid-template-columns:1fr 1.1fr;gap:14px}
+.keys h3{margin:0 0 6px;font-size:14px}
+.keys .grp{font-size:11.5px;font-weight:900;color:var(--sub);margin:10px 0 5px;letter-spacing:1px}
+.keys button{font:inherit;font-size:13px;font-weight:900;border:0;border-radius:12px;padding:8px 12px;margin:0 5px 6px 0;background:var(--card);border:2px solid var(--line);cursor:pointer;color:var(--ink)}
+.keys button.on{background:var(--p);border-color:var(--p);color:#fff}
+.keys button.cmd{font-family:ui-monospace,Consolas,monospace;background:#2a2634;color:#f3ecff;border-color:#2a2634}
+.keys button.cmd.on{background:var(--pk);border-color:var(--pk)}
+.screen{background:#1d1530;border-radius:20px;padding:12px;min-height:300px;color:#fff;display:flex;flex-direction:column}
+.screen .top{display:flex;justify-content:space-between;font:700 11px ui-monospace,Consolas,monospace;color:#b9acd6;margin-bottom:8px}
+.screen .card{flex:1;background:#fff;color:#2a2634;border-radius:14px;overflow:hidden;animation:pin .35s both}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+.screen .card .hd{padding:9px 13px;color:#fff;font-weight:900;font-size:14px}
+.screen .card pre{margin:0;padding:12px 14px;white-space:pre-wrap;font:13px/1.65 'Noto Sans KR',sans-serif}
+.screen .card .ft{padding:6px 13px;font-size:10.5px;color:#7a6c90;background:#f4effb}
+.screen .desc{font-size:12px;color:#d9cdf0;margin-top:8px}
+@media (max-width:720px){.remote{grid-template-columns:1fr}}
+/* widget preview */
+.wd{max-width:420px;background:#fdfbff;border:1px solid #e2d6f5;border-radius:18px;overflow:hidden;margin-top:12px}
+.wd .h{background:linear-gradient(135deg,#6b4aa8,#a688e0);color:#fff;padding:10px 14px}
+.wd .r{padding:8px 14px;border-top:1px solid #ece4f7;font-size:13px}
+.wd .r b{display:block;font-size:10px;letter-spacing:1.2px;color:#7550b3}
+/* OST */
+.ost{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,#2a1d48,#5a33a3);color:#fff;border-radius:24px;padding:16px}
+.ost .cv{width:150px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #1d1530;box-shadow:0 0 0 3px rgba(255,255,255,.2);animation:spin 12s linear infinite;animation-play-state:paused}
+.ost.playing .cv{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ost .cv img{width:100%;height:100%;object-fit:cover}
+.ost h3{margin:0;font-family:'Jua';font-weight:400;font-size:28px}
+.ost .by{font-size:12.5px;color:#d9cdf0}
+.ost .ctl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ost .pp{width:46px;height:46px;border-radius:50%;border:0;background:var(--y);color:#2a2634;font-size:18px;cursor:pointer;flex:none}
+.ost .trk{flex:1;height:6px;background:rgba(255,255,255,.2);border-radius:6px;cursor:pointer;position:relative}
+.ost .trk i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--y),var(--pk));border-radius:6px}
+.ost time{font:12px ui-monospace,monospace;color:#d9cdf0;flex:none}
+.ost .ly{margin-top:10px;font-family:'Jua';font-size:20px;min-height:30px;color:#fff3c4}
+.ost .part{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ff8cc0}
+@media (max-width:620px){.ost{grid-template-columns:1fr;text-align:center}.ost .cv{margin:0 auto;width:130px}}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.notes div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pk);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--sub)}
+.notes b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media (max-width:720px){.notes{grid-template-columns:1fr}}
+footer{margin:46px 0 0;padding:22px 0 calc(30px + env(safe-area-inset-bottom,0));text-align:center;font-size:11.5px;color:var(--sub)}
+footer .logo{color:var(--p);font-size:22px}
+/* lightbox */
+.lb-v{position:fixed;inset:0;z-index:60;background:rgba(20,12,40,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb-v.on{display:flex}.lb-v img{max-height:86vh;border-radius:14px}
+.lb-v p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-family:'Jua';font-size:20px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+ <a class="logo" href="#top"><b>ON:U</b> TV</a>
+ <span class="onair"><i></i>ON AIR</span>
+ <nav class="nav"><a href="#program">프로그램</a><a href="#cast">출연진</a><a href="#dodam">도담이</a><a href="#clips">예고 클립</a><a href="#remote">단축어</a><a href="#ost">OST</a></nav>
+ <button class="mini" id="mini">♪ 테마곡</button>
+</div></header>
 
-/* VEL0REN SOUNDTRACK — SoundCloud compact audio card */
-.sc-music{margin:12px 0 18px;padding:13px 14px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px rgba(90,60,140,.07)}
-.sc-music-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px}
-.sc-music-title{font-size:13px;font-weight:900;color:var(--ink)}
-.sc-music-label{font-size:10px;font-weight:800;color:var(--pt);letter-spacing:.07em}
-.sc-music-player{min-height:94px;border-radius:10px;overflow:hidden;background:var(--box)}
-.sc-music-player iframe{display:block;width:100%;height:166px;border:0}
-.sc-music-loading{padding:28px 12px;color:var(--sub);font-size:12px;text-align:center}
-.sc-music-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.sc-music-play{border:0;border-radius:20px;background:var(--pt);color:#fff;font:inherit;font-size:12px;font-weight:800;padding:8px 14px;cursor:pointer}
-.sc-music-link{font-size:12px;font-weight:700;color:var(--pt);text-decoration:none}
-.sc-music-hint{margin:8px 0 0;color:var(--sub);font-size:11px;line-height:1.5}
-</style></head><body>
-<div class="bar"><span class="live"><i class="dot"></i>ON AIR</span><span id="day">DAY 01 / 30</span><span id="clk">--:--:--</span></div>
-<div class="wrap">
-<div class="hero"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/show-cover.jpg" alt="메인 표지 방송 이미지" onerror="this.remove()">
-<div class="hin"><div class="eyebrow">VEL0REN ORIGINAL · 30 DAYS CHILDCARE REALITY</div>
-<h1>아이, 돌(dol)겠네!</h1>
-<div class="cap" id="cap">“아이돌 넷이면 애 하나쯤 거뜬할 줄 알았지?”</div></div></div>
-<div class="tick"><b>팬반응</b><span id="tk">실시간 시청자 반응을 불러오는 중…</span></div>
+<main class="wrap" id="top">
+ <!-- 방송 화면 -->
+ <section class="tv" id="tv" aria-label="방송 화면 미리보기">
+  <div class="bug"><b>ON:U</b> TV</div><div class="rt">ALL</div>
+  <div class="rec">REC</div><div class="tc" id="tc">00:00:00:00</div>
+  <div class="stamp" id="stamp">D+1</div>
+  <div class="capt" id="capt"></div>
+  <div class="cam" id="cam">CAM 01 · 거실</div>
+  <a class="play" href="teaser.html"><i>▶</i>1차 예고 보기 · 1분</a>
+ </section>
+ <div class="ticker"><b>실시간 톡</b><div class="mv"><span id="tick"></span></div></div>
 
-
-<!-- VEL0REN SOUNDTRACK: SoundCloud -->
-<section class="sc-music" aria-label="벨로렌 사운드트랙">
-  <div class="sc-music-head">
-    <span class="sc-music-title">🎧 VEL0REN SOUNDTRACK</span>
-    <span class="sc-music-label">♪ AUTO PLAY</span>
+ <!-- 타이틀 -->
+ <section class="head" id="program">
+  <div>
+   <div class="eye">ON:U TV ORIGINAL · 30 DAYS CHILDCARE REALITY</div>
+   <h1>아이, 돌<small>(dol)</small>겠네!</h1>
+   <div class="hook">“아이돌 넷이면 애 하나쯤 거뜬할 줄 알았지?”</div>
+   <p>4인조 보이그룹 <b>VEL0REN</b>이 한 달 동안 숙소에서 세 살 꼬마 <b>도담</b>이와 함께 산다. 무대 위에선 프로 아이돌, 숙소에선 서툰 육아 초보. 카메라가 켜진 순간도, 꺼진 뒤의 평범한 하루도 모두 이야기가 된다.</p>
+   <div class="meta"><span>📺 육아 리얼리티</span><span>🏠 벨로렌 숙소</span><span>🧸 만 3세 도담</span><span>🗓 30일</span><span>🟢 전체 이용가</span></div>
   </div>
-  <div class="sc-music-player" id="veloren-sc-player" aria-live="polite">
-    <div class="sc-music-loading">SoundCloud 음악을 불러오는 중…</div>
+  <div class="poster"><img src="assets/dol/cover.jpg" alt="아이, 돌(dol)겠네! 대표 이미지"></div>
+ </section>
+
+ <section class="sec">
+  <div class="sh"><span class="no">기획의도</span><h2>돌(dol)아버리기 일보 직전</h2></div>
+  <div class="intent">
+   <div><em>🎤</em><b>무대 밖의 아이돌</b><p>완벽한 엔딩 요정 대신, 블록을 밟고 밥숟가락 앞에서 당황하는 진짜 얼굴.</p></div>
+   <div><em>🧸</em><b>세 살의 시선</b><p>장난, 떼, 낮잠, 솔직한 한마디. 도담이는 연출이 아니라 함께 사는 한 사람이에요.</p></div>
+   <div><em>💬</em><b>당신의 자리</b><p>매니저, 스태프, 협업 아티스트, 팬, 혹은 지나가던 사람. 어떤 관계가 될지는 RP가 정해요.</p></div>
   </div>
-  <div class="sc-music-actions">
-    <button id="veloren-sc-play" class="sc-music-play" type="button">▶ 음악 재생</button>
-    <a class="sc-music-link" href="https://on.soundcloud.com/c4abNTHXR5TPojBQx4" target="_blank" rel="noopener noreferrer">SoundCloud에서 듣기 ↗</a>
+ </section>
+
+ <!-- 출연진 -->
+ <section class="sec" id="cast">
+  <div class="sh"><span class="no">CAST</span><h2>출연진</h2><small>탭을 눌러 멤버를 바꿔 보세요</small></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="prof" id="prof"></div>
+ </section>
+
+ <!-- 도담 -->
+ <section class="sec" id="dodam">
+  <div class="sh"><span class="no" style="background:var(--pk)">SPECIAL</span><h2>그리고, 도담이</h2></div>
+  <div class="kid">
+   <div class="face"><img src="assets/dol/dodam-face.jpg" alt="도담" loading="lazy"></div>
+   <div>
+    <span class="badge">특별 출연 · 만 3세</span>
+    <h3>도담 <small>애칭 도담이 · 담이</small></h3>
+    <ul>
+     <li>🧡 <b>외모</b> 피치 베이지 복슬머리, 호박빛 동글동글 눈</li>
+     <li>⭐ <b>특기</b> 장난감 숨기기, 형들 말투·춤 따라 하기, 별 스티커 붙이기</li>
+     <li>💬 <b>말버릇</b> “한 번 더!” “싫어, 더 놀래.” “하나만 같이 해.”</li>
+     <li>😴 <b>약점</b> 배고픔과 졸림이 겹치면 갑자기 떼쟁이 모드</li>
+     <li>🛡 보호자 동의를 받아 출연하며, 촬영은 아이의 안전과 휴식을 최우선으로 해요.</li>
+    </ul>
+   </div>
   </div>
-  <p class="sc-music-hint" id="veloren-sc-status">첫 방문이나 모바일에서는 브라우저가 자동재생을 차단할 수 있습니다. 그럴 때는 ▶ 음악 재생을 눌러주세요.</p>
-</section>
-<!-- /VEL0REN SOUNDTRACK -->
+  <div class="sh" style="margin-top:22px"><h2 style="font-size:24px">📹 도담이 관찰 카메라</h2><small>사진을 누르면 크게 볼 수 있어요</small></div>
+  <div class="cctv" id="cctv"></div>
+ </section>
 
-<h2>📺 ON AIR · 프로그램 스틸컷</h2><p class="hint">좌우로 밀어 5장의 방송 이미지를 확인하세요 ↔</p>
-<div class="rail">
-<div class="still"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/show-cover.jpg" alt="메인 표지" onerror="this.remove()"></div><div class="lb"><span>메인 표지</span><i>● ON AIR</i></div></div>
-<div class="still"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/show-eden.jpg" alt="서이든" onerror="this.remove()"></div><div class="lb"><span>서이든</span><i>● ON AIR</i></div></div>
-<div class="still"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/show-jaehyuk.jpg" alt="강재혁" onerror="this.remove()"></div><div class="lb"><span>강재혁</span><i>● ON AIR</i></div></div>
-<div class="still"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/show-taeha.jpg" alt="윤태하" onerror="this.remove()"></div><div class="lb"><span>윤태하</span><i>● ON AIR</i></div></div>
-<div class="still"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/show-siwoo.jpg" alt="한시우" onerror="this.remove()"></div><div class="lb"><span>한시우</span><i>● ON AIR</i></div></div>
-</div>
+ <!-- 예고 클립 = 도입부 -->
+ <section class="sec" id="clips">
+  <div class="sh"><span class="no">PREVIEW</span><h2>시작 장면</h2></div>
+  <p class="lead">카미챗에서 이야기가 시작되는 첫 장면이에요.</p>
+  <div class="clips one" id="cliplist"></div>
+ </section>
 
-<h2>🎤 VEL0REN · 멤버 소개</h2><p class="hint">네 남자, 아이 하나. 돌아버리기 일보 직전!</p>
-<div class="mem">
-<div class="mc"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/profile-eden.jpg" alt="서이든" onerror="this.remove()"></div><div class="tx"><div class="nm">서이든 <small>· 23세</small></div><div class="rl">리더 / 메인댄서</div><span class="tg">#냉철한리더</span><span class="tg">#절제된배려</span><span class="tg">#차콜블랙·회색눈</span></div></div>
-<div class="mc"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/profile-jaehyuk.jpg" alt="강재혁" onerror="this.remove()"></div><div class="tx"><div class="nm">강재혁 <small>· 22세</small></div><div class="rl">메인래퍼</div><span class="tg">#능글맞은장난</span><span class="tg">#빠른애드리브</span><span class="tg">#다크와인·올리브브라운</span></div></div>
-<div class="mc"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/profile-taeha.jpg" alt="윤태하" onerror="this.remove()"></div><div class="tx"><div class="nm">윤태하 <small>· 22세</small></div><div class="rl">메인보컬</div><span class="tg">#다정한미소</span><span class="tg">#부드러운화법</span><span class="tg">#짧은애쉬브라운·헤이즐</span></div></div>
-<div class="mc"><div class="im"><img src="https://raw.githubusercontent.com/mijonjaelog/samsaenghwa/main/veloren/assets/profile-siwoo.jpg" alt="한시우" onerror="this.remove()"></div><div class="tx"><div class="nm">한시우 <small>· 20세</small></div><div class="rl">퍼포먼스</div><span class="tg">#조용한관찰</span><span class="tg">#은근한배려</span><span class="tg">#소프트블랙·다크브라운</span></div></div>
-</div>
+ <!-- 단축어/명령어 -->
+ <section class="sec" id="remote">
+  <div class="sh"><span class="no">REMOTE</span><h2>단축어 · 명령어</h2></div>
+  <p class="lead"><b>단축어</b>는 버튼으로 불러 보는 조회 카드예요. 본편이 잠깐 멈추고 결과만 카드로 나오며, 시간·관계·위젯은 바뀌지 않아요. <b>명령어</b>는 채팅에 직접 입력해 장면을 실제로 움직여요.</p>
+  <div class="remote">
+   <div class="keys" id="keys"></div>
+   <div class="screen"><div class="top"><span id="scrT">단축어</span><span>● 미리보기</span></div><div class="card" id="scr"></div><div class="desc" id="scrD"></div></div>
+  </div>
+  <div class="sh" style="margin-top:22px"><h2 style="font-size:24px">📊 상태 위젯</h2><small>매 턴 자동 갱신</small></div>
+  <div class="wd">
+   <div class="h"><div style="font-size:10px;letter-spacing:1.8px;opacity:.9">VEL0REN · 30 DAYS CHILDCARE</div><b style="font-size:17px">아이, 돌(dol)겠네!</b><div style="font-size:12px">미정 · 오후 <span style="float:right;font-size:10px;font-weight:900;background:#ff5f7e;border-radius:99px;padding:2px 8px">● REC</span></div></div>
+   <div class="r"><b>현장</b>📍 공원 산책로 · 🌤 맑음 · 🎥 ON · 👥 서이든 · 윤태하 · 강재혁 · 한시우 · 도담</div>
+   <div class="r" style="background:#fff7ee"><b style="color:#d27a3c">🧸 도담이</b>신남 · 별 스티커 나눠 주는 중</div>
+   <div class="r"><b>👕 복장</b>강재혁 후드 집업(소매에 별 스티커 3개)</div>
+   <div class="r" style="background:#f6f1fd"><b>💭 속마음</b><i>강재혁: 스티커북 된 거 은근 좋음</i></div>
+  </div>
+ </section>
 
-<h2>🎮 명령어 안내</h2><p class="hint">버튼을 눌러 명령어가 어떤 화면을 보여주는지 미리 확인하세요 (예시 화면)</p>
-<div class="cmd"><div class="btns" id="bt"></div><p class="desc" id="ds"></p><div class="out" id="ou"></div></div>
+ <!-- OST -->
+ <section class="sec" id="ost">
+  <div class="sh"><span class="no">OST</span><h2>테마곡</h2></div>
+  <div class="ost" id="ostbox">
+   <div class="cv"><img src="assets/dol/cover.jpg" alt="" loading="lazy"></div>
+   <div>
+    <div class="part" id="part">TITLE SONG</div>
+    <h3>아이, 돌(dol)겠네!</h3>
+    <div class="by">VEL0REN · 126 BPM 팝 펑크 · 3:00</div>
+    <div class="ctl"><button class="pp" id="pp" aria-label="재생">▶</button><div class="trk" id="trk"><i id="bar"></i></div><time id="tm">0:00</time></div>
+   </div>
+  </div>
+ </section>
 
-<h2>🗓 DAY 스케줄</h2><p class="hint">날짜를 눌러 그날의 돌봄 담당을 확인하세요 (예시 화면)</p>
-<div class="cmd"><div class="btns" id="dy"></div><div class="out" id="dyo"></div><div class="dm" id="dm"></div></div>
-<h2>👶 도담 상태</h2><p class="hint">!아이상태 화면 미리보기 · 실시간으로 변해요 (예시)</p>
-<div class="cmd" id="gs"></div>
-<h2>🔴 실시간 방송 로그</h2><p class="hint">현장·자막·팬반응이 한 화면에 흘러가요 (예시)</p>
-<div class="cmd"><div class="lg" id="lg"></div></div>
-<h2>🎭 페르소나 자유 · 단일 인트로</h2>
-<p class="hint">산책 한 번 나왔다가 — 직업에 관계없이 같은 공원 산책길에서 이야기를 시작합니다.</p>
-<div class="ps"><b>매니저 · 촬영 스태프 · 게스트 · 동료 연예인 · 프로듀서 · 팬 · 일반인</b><div>업계인은 담당 업무·협업 일정으로, 팬·일반인은 희망 시 제작진의 공식 산책 동행 참여 및 재초청으로 다음 만남을 이어 갈 수 있어요.</div><div>※ 시민 참여는 제작진 승인과 촬영 동의 후 진행됩니다. 숙소 출입이나 사적 연락처 제공은 자동으로 이루어지지 않습니다.</div></div>
-<div class="ft">VEL0REN ORIGINAL · 아이, 돌(dol)겠네!</div>
-</div>
+ <!-- 안내 -->
+ <section class="sec">
+  <div class="sh"><span class="no">GUIDE</span><h2>시청 안내</h2></div>
+  <div class="notes">
+   <div><b>🎭 페르소나 자유</b>매니저·스태프·연예인·프로듀서·팬·일반인 모두 가능. 벨로렌을 알아보는지도 직접 정해요.</div>
+   <div><b>👔 매니저 분기</b>유저가 벨로렌 전담 매니저면 메인매니저 NPC 차민우는 등장하지 않아요.</div>
+   <div><b>🔁 다시 만나는 법</b>업계인은 업무 일정으로, 팬·일반인은 제작진의 공식 ‘산책 동행’ 참여 신청으로 재회해요. 숙소 출입·사적 연락처는 자동으로 주어지지 않아요.</div>
+   <div><b>🌱 자유 RP</b>정해진 호감 단계·필수 이벤트·연애 루트는 없어요. 아이를 관계 강제 장치로 쓰지 않아요.</div>
+  </div>
+ </section>
+</main>
+<footer><div class="logo"><b style="color:var(--pk)">ON:U</b> TV</div>ON:U TV ORIGINAL · 《아이, 돌(dol)겠네!》 · 가상 프로그램 소개 페이지</footer>
+<div class="lb-v" id="lbv"><img id="lbi" alt=""><p id="lbp"></p></div>
+<audio id="aud" src="assets/dol/theme.mp3" preload="none"></audio>
+
 <script>
 (function(){
-var caps=["“아이돌 넷이면 애 하나쯤 거뜬할 줄 알았지?”","돌(dol)아버리기 일보 직전!","네 남자의 좌충우돌 육아일기","[자막] 30일 동안 아이는 누가 보죠?"];
-var tks=["서이든 리더님 표정 관리 실패 ㅋㅋㅋ","강재혁 또 애드리브 치다가 혼남","윤태하 목소리 듣고 아이가 조용해짐…","한시우 말없이 챙기는 거 봤어?","오늘 촬영 분량 미쳤다 본방사수"];
-var cmds=[
-["!스케줄","일정·날짜·돌봄 담당 조회","오늘의 일정 · DAY 01\n돌봄 담당과 촬영 일정을 확인합니다."],
-["!촬영상태","촬영 여부, 장소, 실제 현장 인물 조회","현재 촬영 여부 · 장소 · 현장 인물을 보여줍니다."],
-["!방송피드","공개된 방송·예고·공식 게시물만 표시","공개된 방송, 예고, 공식 게시물만 표시됩니다."],
-["!팬반응","실시간 시청자 댓글·팬덤 커뮤니티·일반 커뮤니티 반응","시청자 댓글 · 팬덤 커뮤니티 · 일반 커뮤니티 반응을 모아 보여줍니다."],
-["!아이상태","도담의 현재상태 확인","도담의 현재 상태를 확인합니다."]];
-var bt=document.getElementById('bt'),ds=document.getElementById('ds'),ou=document.getElementById('ou');
-function pick(i){[].forEach.call(bt.children,function(b,j){b.className=i===j?'on':''});ds.textContent=cmds[i][1];ou.innerHTML='<em>예시 화면</em>';ou.appendChild(document.createTextNode(cmds[i][2]))}
-cmds.forEach(function(c,i){var b=document.createElement('button');b.textContent=c[0];b.onclick=function(){pick(i)};bt.appendChild(b)});pick(0);
-var ci=0,ti=0,cap=document.getElementById('cap'),tk=document.getElementById('tk');
-function tkn(){tk.textContent=tks[ti%tks.length];ti++}tkn();
-setInterval(function(){cap.style.opacity=0;setTimeout(function(){ci=(ci+1)%caps.length;cap.textContent=caps[ci];cap.style.opacity=1},300)},3800);
-setInterval(tkn,3000);
-function clk(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};document.getElementById('clk').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
-clk();setInterval(clk,1000);
-var M=['서이든','강재혁','윤태하','한시우'],dy=document.getElementById('dy'),dyo=document.getElementById('dyo'),dm=document.getElementById('dm');
-M.forEach(function(n){var d=document.createElement('div');d.textContent=n;dm.appendChild(d)});
-function day(i){[].forEach.call(dy.children,function(b,j){b.className=i===j?'on':''});[].forEach.call(dm.children,function(d,j){d.className=j===i%4?'c':''});document.getElementById('day').textContent='DAY '+(i<9?'0':'')+(i+1)+' / 30';dyo.innerHTML='<em>!스케줄 · 예시</em>';dyo.appendChild(document.createTextNode('DAY '+(i+1)+'\n돌봄 담당 · '+M[i%4]+'\n보조 · '+M[(i+1)%4]))}
-for(var k=0;k<7;k++)(function(i){var b=document.createElement('button');b.textContent='DAY '+(i+1);b.onclick=function(){day(i)};dy.appendChild(b)})(k);day(0);
-var G=[['기분',70],['배고픔',40],['졸림',30],['낯가림',55]],gs=document.getElementById('gs');
-G.forEach(function(g,i){var r=document.createElement('div');r.className='gr';r.innerHTML='<span>'+g[0]+'</span><div class="tr"><div class="fl" id="g'+i+'"></div></div><span id="v'+i+'"></span>';gs.appendChild(r)});
-function gu(){G.forEach(function(g,i){g[1]=Math.max(5,Math.min(98,g[1]+Math.round((Math.random()-.5)*26)));document.getElementById('g'+i).style.width=g[1]+'%';document.getElementById('v'+i).textContent=g[1]})}gu();setInterval(gu,3200);
-var L=[['현장','서이든이 분유 온도를 세 번째 확인 중'],['자막','리더의 눈빛이 흔들린다'],['팬반응','강재혁 또 애드리브 치다 혼남 ㅋㅋ'],['현장','윤태하의 자장가에 도담이 잠잠해짐'],['자막','조용히 담요를 덮어주는 한시우'],['팬반응','한시우 말없이 챙기는 거 봤어?'],['현장','네 명이 동시에 기저귀 앞에서 멈춤'],['팬반응','이 방송 본방사수 각이다']],li=0,lg=document.getElementById('lg');
-function ln(){var l=L[li++%L.length],d=document.createElement('div'),t=new Date(),p=function(n){return(n<10?'0':'')+n};d.innerHTML='<time>'+p(t.getHours())+':'+p(t.getMinutes())+':'+p(t.getSeconds())+'</time><b'+(l[0]==='현장'?' class="f"':'')+'>'+l[0]+'</b><span></span>';d.lastChild.textContent=l[1];lg.insertBefore(d,lg.firstChild);while(lg.children.length>6)lg.removeChild(lg.lastChild)}
-ln();ln();setInterval(ln,3500);
-})();
-</script>
+var A='assets/dol/';
+function $(i){return document.getElementById(i)}
 
-<script>
-/* VEL0REN SoundCloud short-link resolver, embed, autoplay request, and click fallback */
-(function(){
-  'use strict';
-  const shareURL='https://on.soundcloud.com/c4abNTHXR5TPojBQx4';
-  const box=document.getElementById('veloren-sc-player');
-  const play=document.getElementById('veloren-sc-play');
-  const status=document.getElementById('veloren-sc-status');
-  let frame=null;
-  function directLink(){window.open(shareURL,'_blank','noopener,noreferrer');}
-  function openPlayer(){
-    if(frame){
-      if(window.SC&&typeof window.SC.Widget==='function'){
-        try{window.SC.Widget(frame).play();return;}catch(e){}
-      }
-      const u=new URL(frame.src);u.searchParams.set('auto_play','true');frame.src=u.toString();return;
-    }
-    directLink();
-  }
-  play.addEventListener('click',openPlayer);
-  const params=new URLSearchParams({
-    format:'json',url:shareURL,maxheight:'166',auto_play:'true',color:'b794ff',
-    show_comments:'false'
-  });
-  fetch('https://soundcloud.com/oembed?'+params.toString(),{mode:'cors'})
-    .then(function(response){if(!response.ok)throw new Error('oEmbed '+response.status);return response.json();})
-    .then(function(data){
-      const holder=document.createElement('div');
-      holder.innerHTML=data.html||'';
-      const source=holder.querySelector('iframe');
-      if(!source||!source.src)throw new Error('SoundCloud iframe missing');
-      const u=new URL(source.src);
-      if(u.hostname!=='w.soundcloud.com')throw new Error('Unrecognized SoundCloud host');
-      u.searchParams.set('auto_play','true');
-      u.searchParams.set('show_artwork','true');
-      u.searchParams.set('show_comments','false');
-      u.searchParams.set('show_user','true');
-      u.searchParams.set('show_reposts','false');
-      u.searchParams.set('show_teaser','false');
-      u.searchParams.set('color','#b794ff');
-      frame=document.createElement('iframe');
-      frame.id='veloren-sc-iframe';
-      frame.src=u.toString();frame.title=data.title||'VEL0REN SoundCloud 사운드트랙';
-      frame.allow='autoplay; encrypted-media';frame.setAttribute('scrolling','no');
-      frame.setAttribute('loading','eager');
-      box.replaceChildren(frame);
-      status.textContent='자동재생을 시도합니다. 브라우저에서 소리 재생을 차단하면 ▶ 음악 재생 또는 플레이어의 재생 버튼을 눌러주세요.';
-    })
-    .catch(function(error){
-      box.innerHTML='<div class="sc-music-loading">웹 플레이어를 불러오지 못했습니다. 아래 SoundCloud 링크에서 음악을 들어주세요.</div>';
-      status.textContent='SoundCloud 짧은 링크의 플레이어 변환에 실패했습니다. SoundCloud에서 듣기를 이용할 수 있습니다.';
-      play.textContent='▶ SoundCloud 열기';
-    });
+/* ── 방송 화면 슬라이드 ── */
+var SL=[
+ ['group-mat.jpg','4 대 1, <em>오늘도 완패</em>','#7c4fd0','D+1','CAM 01 · 거실'],
+ ['dodam-hide.jpg','장난감 <em>어디 갔게?</em>','#ff4f9a','D+2','CAM 03 · 놀이방'],
+ ['eden-scene.jpg','리더의 계획표 <em>3분 만에 붕괴</em>','#6b4aa8','D+3','CAM 01 · 거실'],
+ ['jaehyuk-scene.jpg','메인래퍼, <em>숟가락 비행기 출동</em>','#b03a5b','D+4','CAM 04 · 주방'],
+ ['group-read.jpg','그림책 낭독, <em>벌써 17번째</em>','#e0894a','D+5','CAM 01 · 거실'],
+ ['dodam-park.jpg','바람개비 따라 <em>산책 출발!</em>','#39a06a','D+6','CAM 06 · 공원'],
+ ['siwoo-scene.jpg','막내, 쉬다가 <em>카메라에 걸림</em>','#2f7fc1','D+7','CAM 05 · 소파'],
+ ['group-plush.jpg','오늘도 <em>무사히 퇴근</em>…할 수 있을까?','#7c4fd0','D+8','CAM 02 · 현관']
+];
+var tv=$('tv'),slides=SL.map(function(s,i){var d=document.createElement('div');d.className='sl'+(i?'':' on');d.style.backgroundImage='url('+A+s[0]+')';tv.insertBefore(d,tv.firstChild);return d});
+var cur=0;function setCap(i){var s=SL[i],c=$('capt');c.style.opacity=0;setTimeout(function(){c.innerHTML=s[1];c.style.setProperty('--c',s[2]);$('stamp').textContent=s[3];$('cam').textContent=s[4];c.style.opacity=1},250)}
+setCap(0);
+setInterval(function(){slides[cur].classList.remove('on');cur=(cur+1)%SL.length;slides[cur].classList.add('on');setCap(cur)},4200);
+var t0=Date.now();setInterval(function(){var t=Date.now()-t0+32400000,f=Math.floor(t/40)%25,s=Math.floor(t/1000),p=function(n){return('0'+n).slice(-2)};$('tc').textContent=p(Math.floor(s/3600)%24)+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+':'+p(f)},40);
+
+/* ── 실시간 톡 ── */
+$('tick').textContent=['이든이 시간표 붙여 놓는 거 봤냐ㅋㅋㅋ','재혁이 소매 스티커북 됨','태하 그림책 목소리 연기 미쳤다','시우 막내미 폭발하는 중','도담이 웃음소리 계속 들림ㅋㅋ','네 명 다 육아 초보인 거 너무 웃김','오늘 MVP 도담이','이든 블록 밟고 표정 관리 실패','재혁 “제 커리어가 세 살한테 밀리는 겁니까?”','시우랑 도담이 그림 대결 보고 싶다'].join('   ·   ');
+
+/* ── 출연진 ── */
+var CAST=[
+ {id:'eden',n:'서이든',age:'23세',pos:'LEADER',c:'#6b4aa8',q:'계획은 다 세워 왔습니다. 시간표까지.',info:[['포지션','리더 · 186cm'],['육아 담당','안전·루틴. 모서리와 작은 블록부터 치운다'],['평소','짧고 단정한 말투, 카메라 꺼지면 더 조용함'],['약점','계획이 무너지면 혼자 수습하려 함']],tags:['#냉철한리더','#행동으로챙김','#예능허당'],scene:'블록 지뢰밭 사수 작전',rest:'담요 개는 리더'},
+ {id:'taeha',n:'윤태하',age:'22세',pos:'MAIN VOCAL',c:'#e0894a',q:'애들이 저 좋아하는 편이에요. …아마도?',info:[['포지션','메인보컬 · 183cm'],['육아 담당','달래기. 눈높이 맞추고 감정에 이름 붙여 주기'],['평소','부드럽고 반응 빠름, 당황하면 말이 빨라짐'],['약점','괜찮은 척 웃으며 피곤함을 숨김']],tags:['#햇살','#그림책성우','#중재자'],scene:'그림책 1인 4역',rest:'오늘의 그림책 담당'},
+ {id:'jaehyuk',n:'강재혁',age:'22세',pos:'MAIN RAPPER',c:'#b03a5b',q:'세 살? 그 정도는 껌이죠.',info:[['포지션','메인래퍼 · 184cm'],['육아 담당','놀이. 흉내·랩·몸놀이로 웃기기'],['평소','능글맞은 애드리브, 위험한 순간엔 즉시 진지'],['약점','밥 먹이기 앞에서 자주 버퍼링']],tags:['#예능캐','#스티커북','#반전진지'],scene:'숟가락 비행기 출동',rest:'공룡 인형과 한 팀'},
+ {id:'siwoo',n:'한시우',age:'20세',pos:'PERFORMANCE',c:'#2f7fc1',q:'……열심히 하겠습니다.',info:[['포지션','퍼포먼스 · 막내 · 181cm'],['육아 담당','관찰. 필요한 걸 말없이 먼저 건넴'],['평소','낮고 조용한 단답, 가끔 툭 던지는 농담'],['약점','시끄러우면 금방 방전, 소파에서 충전']],tags:['#조용한막내','#그림대결','#말없이챙김'],scene:'쉬는 척하다 딱 걸림',rest:'토끼 인형 지킴이'}
+];
+var WARD=['main','home','out','promo'],wardT=0;
+var tabs=$('tabs');
+CAST.forEach(function(m,i){var b=document.createElement('button');b.style.setProperty('--c',m.c);b.innerHTML='<img src="'+A+m.id+'-face.jpg" alt="">'+m.n;b.onclick=function(){pick(i)};tabs.appendChild(b)});
+function pick(i){var m=CAST[i];[].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',i===j)});var p=$('prof');p.style.setProperty('--c',m.c);
+ p.innerHTML='<div><div class="pic"><img id="pimg" src="'+A+m.id+'-main.jpg" alt="'+m.n+'"></div></div>'+
+ '<div class="info"><div class="pos">VEL0REN · '+m.pos+'</div><h3>'+m.n+'<small>'+m.age+'</small></h3><div class="quote">“'+m.q+'”</div><dl>'+m.info.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('')+'</dl><div class="tags">'+m.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+
+ '<div class="extra"><figure><img src="'+A+m.id+'-scene.jpg" alt="" loading="lazy"><figcaption>📹 '+m.scene+'</figcaption></figure><figure><img src="'+A+m.id+'-poster.jpg" alt="" loading="lazy"><figcaption>🧸 '+m.rest+'</figcaption></figure></div></div>';
+ /* 멤버 사진: 촬영복·일상복·외출·홍보 컷이 글자 없이 천천히 바뀐다 */
+ clearInterval(wardT);var w=0;wardT=setInterval(function(){var im=$('pimg');if(!im)return;w=(w+1)%WARD.length;im.style.opacity=0;setTimeout(function(){im.src=A+m.id+'-'+WARD[w]+'.jpg';im.style.opacity=1},300)},3500);
+}
+pick(0);
+
+/* ── 도담이 관찰 카메라 ── */
+var KID=[['sticker','별 스티커 습격 사건','놀이방'],['hide','장난감? 몰라요~','거실'],['block','알록달록 탑 쌓기','놀이방'],['crayon','크레파스 대작 완성','거실'],['snack','과일 간식 시간','주방'],['book','그림책에 푹','거실'],['doll','인형 재우는 중','침실'],['sleepy','꾸벅… 꾸벅…','소파'],['camera','어? 카메라다!','현관'],['interview','첫 인터뷰','인터뷰룸'],['park','바람개비 산책','공원'],['tidy','정리하다가 딴짓','놀이방']];
+$('cctv').innerHTML=KID.map(function(k,i){return '<figure data-src="'+A+'dodam-'+k[0]+'.jpg" data-cap="'+k[1]+'"><img src="'+A+'dodam-'+k[0]+'.jpg" alt="'+k[1]+'" loading="lazy"><span class="ch">CAM '+('0'+(i+1)).slice(-2)+' · '+k[2]+'</span><figcaption>'+k[1]+'</figcaption></figure>'}).join('');
+[].forEach.call(document.querySelectorAll('#cctv figure'),function(f){f.onclick=function(){$('lbi').src=f.getAttribute('data-src');$('lbp').textContent=f.getAttribute('data-cap');$('lbv').classList.add('on')}});
+$('lbv').onclick=function(){this.classList.remove('on')};
+
+/* ── 예고 클립 ── */
+/* 시작 장면은 이미지 없이 글만 보여 준다 */
+var CLIPS=[
+ ['','START','공룡 이름 하나 때문에','주말 오후, 쇼핑몰 키즈 팝업. 도담이 체험용 공룡 인형을 품에 꼭 안고 놓아주지 않는다. 이유는 단 하나, 아직 이름이 없어서. 재혁의 “공룡이”는 단칼에 퇴짜. 그러다 도담이 나를 올려다본다. “공룡 이름 같이 지어 줄래요?”','🎭 누구나 드나드는 공개 팝업 · 촬영 카메라 OFF · 어떤 페르소나든 OK']
+];
+$('cliplist').innerHTML=CLIPS.map(function(c){return '<article class="clip">'+(c[0]?'<div class="th"><img src="'+A+c[0]+'" alt="" loading="lazy"><span>'+c[1]+'</span></div>':'')+'<div class="bd">'+(c[0]?'':'<span class="tagst">'+c[1]+'</span>')+'<h4>'+c[2]+'</h4><p>'+c[3]+'</p><div class="ps">'+c[4]+'</div></div></article>'}).join('');
+
+/* ── 리모컨: 단축어/명령어 미리보기 ── */
+var K=[
+ ['메모 카드','스케줄','#6b4aa8','📅 VEL0REN · SCHEDULE','🗓 날짜 │ 미정 (오후)\n🎤 공식 일정 │ 공원 야외 촬영 준비 중\n🧸 아이 돌봄 │ 멤버 4인 함께\n📝 메모 │ 없음','확정된 일정과 돌봄 담당만 보여 줘요.'],
+ ['메모 카드','촬영상태','#a8324e','🎬 REALITY CAM ● REC','📹 촬영 │ OFF (준비 중)\n📍 장소 │ 공원 산책로\n👥 현장 │ 서이든 · 윤태하 · 강재혁 · 한시우 · 도담\n📺 공개 │ 미정','카메라가 켜져 있는지, 누가 현장에 있는지 확인해요.'],
+ ['메모 카드','아이상태','#e0894a','🧸 DODAM CARE','💛 기분 │ 장난기 가득\n🪁 행동 │ 별 스티커를 나눠 주는 중\n🌡 컨디션 │ 미정\n🍚 식사 │ 미정\n😴 수면 │ 미정\n📍 위치 │ 공원 산책로\n👤 돌봄 │ 멤버 4인 함께','도담이의 기분·식사·낮잠·돌봄 담당을 확인해요.'],
+ ['메모 카드','현장메모','#7a6a4f','📝 FIELD NOTE','📍 장소 │ 공원 산책로\n👥 인물 │ 벨로렌 4인 · 도담\n🔎 메모\n- 도담이 바람개비를 놓쳤다\n- 재혁 소매에 별 스티커 세 개','내가 직접 보고 들은 사실만 정리해요.'],
+ ['TV 화면','방송피드','#3a3150','📺 OFFICIAL FEED','🎬 공개 콘텐츠 │ 1회 예고편 공개\n🎙️ 패널 코멘트\n💬 아니 이든 씨 표정 좀 보세요ㅋㅋ\n💬 태하 씨는 옆에서 너무 침착한데요?\n💬 도담이 웃는 거 봐요. 저러면 다 녹죠.','이미 공개된 방송·예고·공식 게시물을 보여 줘요.'],
+ ['TV 화면','패널코멘트','#3a3150','🎙️ STUDIO','💬 잠깐만요, 재혁 씨가 저렇게 웃는 건 처음 봐요!\n💬 시우 씨는 벌써 도담이한테 마음을 뺏긴 것 같은데요?ㅋㅋ\n💬 아니 저 상황에서 이든 씨 표정이 더 웃겨요ㅋㅋ','스튜디오 패널의 리액션 3줄.'],
+ ['폰 앱','팬반응','#8a4dc4','📱 dol-talk · LIVE / FANDOM / COMMUNITY','📍실시간 시청자 댓글\n💬 재혁이 방금 표정 본 사람ㅋㅋ\n\n💜 팬덤 커뮤니티\n📝 오늘 라이브 웃긴 장면 모음.zip\n\n🌐 일반 커뮤니티\n💬 팬은 아닌데 저 장면은 웃겼음ㅋㅋ','실시간 댓글 + 팬덤 + 일반 커뮤니티를 한 번에.'],
+ ['폰 앱','커뮤니티','#8a4dc4','📱 dol-talk · FANDOM / COMMUNITY','💜 팬덤 커뮤니티\n📝 오늘 영상 킬포 공유합니다ㅋㅋ\n💬 태하 마지막 리액션 진짜 웃겨\n\n🌐 일반 커뮤니티\n📝 벨로렌 새 영상 알고리즘에 떴는데 볼 만함','팬덤과 일반 커뮤니티를 나란히 비교해요.'],
+ ['폰 앱','팬덤커뮤니티','#b0469a','📱 dol-talk · FANDOM','📝 오늘 영상 누가 이든 표정 좀 캡처해줘ㅋㅋ\n💬 재혁 웃음 터진 순간이 킬포였음\n📝 시우랑 태하 합이 이렇게 좋았나\n💬 나 지금 세 번째 돌려보는 중ㅠㅠ','팬들의 덕질 톤 반응만.'],
+ ['폰 앱','일반커뮤니티','#4a6fa5','📱 dol-talk · COMMUNITY','📝 벨로렌 영상 추천 떠서 처음 봤음\n💬 나도 팬은 아닌데 꽤 재밌더라\n📝 저 그룹 예능 출연한 적 있나?\n💬 그건 모르겠고 오늘 클립은 웃김ㅋㅋ','비팬·대중의 담백한 반응만.'],
+ ['명령어','/촬영ON','#ff4f9a','⌨️ 채팅 입력 예시','*(스태프에게 손짓한다)* /촬영ON\n\n→ 제작진이 카메라를 켜고, 멤버들이 방송 모드로 바뀌어요.\n→ 위젯에 ● REC 표시. (촬영 현장에서만)','장면이 실제로 바뀌는 명령어예요.'],
+ ['명령어','/촬영OFF','#ff4f9a','⌨️ 채팅 입력 예시','"수고하셨습니다!" /촬영OFF\n\n→ 컷! 카메라가 꺼지고 멤버들의 편한 모습이 나와요.\n→ 꺼진 뒤의 일은 방송되지 않아요.','장면이 실제로 바뀌는 명령어예요.'],
+ ['명령어','/시간경과','#ff4f9a','⌨️ 채팅 입력 예시','/시간경과 저녁 7시\n\n→ 그 사이 일상은 2~3줄로 요약하고, 내 캐릭터가 반응할 수 있는 지점에서 다시 시작해요.','시간을 건너뛰어요. 안 적으면 1~3시간.'],
+ ['명령어','/제작진미션','#ff4f9a','⌨️ 채팅 입력 예시','/제작진미션\n\n→ 🎬 오늘의 미션: 도담이와 블록 탑 10층 쌓기!\n→ 할지 말지는 자유, 결과도 정해져 있지 않아요.','제작진이 가벼운 육아 미션 카드를 건네요.'],
+ ['명령어','/도담이','#ff4f9a','⌨️ 채팅 입력 예시','"담이 졸린가?" /도담이\n\n→ 🧸 도담이 │ 졸림 · 눈 비비는 중 · 간식 먹음 · 거실 · 윤태하','본편을 멈추지 않고 도담이 상태 한 줄을 붙여요.']
+];
+var keys=$('keys'),grp='';
+K.forEach(function(k,i){if(k[0]!==grp){grp=k[0];var g=document.createElement('div');g.className='grp';g.textContent=(grp==='명령어'?'⌨️ 채팅 명령어':grp==='TV 화면'?'📺 단축어 · TV 화면':grp==='폰 앱'?'📱 단축어 · 폰 앱':'📒 단축어 · 메모 카드');keys.appendChild(g)}
+ var b=document.createElement('button');b.textContent=k[1];if(k[0]==='명령어')b.className='cmd';b.onclick=function(){sel(i)};keys.appendChild(b)});
+function sel(i){var k=K[i];[].forEach.call(keys.querySelectorAll('button'),function(b,j){b.classList.toggle('on',j===i)});$('scrT').textContent=k[0]==='명령어'?'채팅 명령어':'단축어 · '+k[0];
+ var c=$('scr');c.style.animation='none';void c.offsetWidth;c.style.animation='';
+ c.innerHTML='<div class="hd" style="background:'+k[2]+'">'+k[3]+'</div><pre></pre><div class="ft">'+(k[0]==='명령어'?'본편 진행 · 장면이 실제로 바뀌어요':'조회 전용 · 본편 일시정지 · 다음 입력에서 재개')+'</div>';c.querySelector('pre').textContent=k[4];$('scrD').textContent=k[5]}
+sel(2);
+
+/* ── OST 플레이어 ── */
+var au=$('aud'),pp=$('pp'),box=$('ostbox');
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function toggle(){if(au.paused){au.play()}else{au.pause()}}
+pp.onclick=toggle;$('mini').onclick=toggle;
+au.onplay=function(){pp.textContent='❚❚';box.classList.add('playing');$('mini').textContent='❚❚ 재생 중'};
+au.onpause=function(){pp.textContent='▶';box.classList.remove('playing');$('mini').textContent='♪ 테마곡'};
+au.ontimeupdate=function(){var t=au.currentTime;$('bar').style.width=(t/(au.duration||180)*100)+'%';$('tm').textContent=fmt(t);};
+$('trk').onclick=function(e){var r=this.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*(au.duration||180);if(au.paused)au.play()};
 })();
 </script>
-</body></html>
+</body>
+</html>
