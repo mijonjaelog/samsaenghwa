@@ -2,7 +2,7 @@
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:'Noto Sans KR',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 :root{--p:#7c4fd0;--pk:#ff4f9a;--y:#ffd23f;--sky:#49b6ff;--mint:#39d6a0;--cream:#fff8ef}
 .stage{position:fixed;inset:0;overflow:hidden;background:#000}
-.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;animation:fin .3s ease-out both}
+.scene{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;animation:fin .3s ease-out both}
 @keyframes fin{from{opacity:0}}
 /* backgrounds */
 .bg{position:absolute;inset:0;background-size:cover;background-position:50% 14%;transform-origin:50% 25%}
@@ -123,3 +123,5 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:'Noto Sans
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 .mont .sg i{position:absolute;inset:-30px;background-size:cover;background-position:50% 50%;filter:blur(22px) brightness(.7)}
 .mont .sg b{background-size:contain;background-position:50% 42%;background-repeat:no-repeat}
+.mont div.first{animation-name:mfirst}
+@keyframes mfirst{from{opacity:1;transform:scale(1.03)}to{opacity:1;transform:scale(1.09)}}
