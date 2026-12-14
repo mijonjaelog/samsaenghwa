@@ -75,4 +75,8 @@ python server.py
 - HTML만 열었을 때 연결한 로컬 MP3/WAV 파일은 새로고침하면 다시 선택해야 합니다. 서버에 가져온 파일은 `local_library`에 보관됩니다. 링크만 보관한 항목은 브라우저 저장소를 쓰므로 기록을 삭제하면 사라질 수 있습니다.
 
 ## GitHub Pages 안내
+**브라우저 AI 분리(서버 없이):** 로컬 서버가 없으면 HTDemucs(ONNX Runtime Web, `demucs-web`)로 브라우저 안에서 바로 4트랙(보컬/드럼/베이스/그 외) 분리합니다. 최초 1회 AI 모델(약 170MB)을 Hugging Face에서 내려받아 브라우저 캐시에 저장합니다. 크롬/엣지(WebGPU)에서 가장 빠르며, 6트랙 분리는 로컬 서버가 필요합니다.
+
+이 페이지는 삼생화 소개페이지와 별개로 관리하며, 소개페이지에서 링크하지 않고 검색 노출도 차단(noindex)합니다.
+
 GitHub Pages에서는 정적 HTML만 실행됩니다. SoundCloud 음원 가져오기와 AI 스템 분리는 Python 서버가 필요하며 GitHub Pages에서 직접 실행되지 않습니다. 전체 로컬 서버 프로젝트는 ChatGPT에서 제공된 STEM CLUB V4 프로젝트 ZIP을 사용하세요.
