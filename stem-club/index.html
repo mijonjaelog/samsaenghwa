@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>STEM CLUB V4 — Suno + SoundCloud · 구간·스템 믹싱</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c12;--panel:#15151f;--panel2:#1c1b29;--line:#34313f;--text:#f6f2f7;--muted:#aaa7b8;--coral:#f59c91;--violet:#b9a8ff;--lime:#bad9a1;--amber:#e8c28b;--blue:#91c4dd;font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 72% -12%,#29203b 0%,transparent 45%),var(--bg);color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.46}input,select{color:var(--text);background:#262430;border:1px solid #484452;border-radius:10px;padding:10px 12px}input[type=file]{max-width:100%;font-size:13px}input[type=range]{accent-color:var(--coral);padding:0;cursor:pointer}.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}.side{border-right:1px solid #2c2938;background:#111018;padding:30px 18px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em;font-size:22px;padding:0 10px}.brand-mark{width:35px;height:35px;background:var(--coral);border-radius:10px;color:#221a28;display:grid;place-items:center;font-size:19px}.brand small{display:block;font-size:9px;letter-spacing:.19em;color:var(--muted);font-weight:600;margin-top:2px}.navgroup h5{color:#807b90;letter-spacing:.15em;font-size:10px;padding:0 12px}.nav{border:0;width:100%;display:flex;align-items:center;gap:12px;color:#b7b1c2;background:transparent;padding:13px;border-radius:10px;text-align:left;font-size:13px}.nav.active,.nav:hover{background:#2d2539;color:#fff}.nav .emoji{font-size:17px}.sidefoot{margin-top:auto;background:#201d2a;border:1px solid #353042;padding:15px;border-radius:13px;font-size:12px;color:#c5bdce;line-height:1.8}.sidefoot strong{color:#eee}.workspace{padding:38px clamp(18px,4vw,64px) 65px;max-width:1660px;width:100%;min-width:0;margin:auto}.toprow{display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{color:var(--coral);font-size:10px;letter-spacing:.23em;font-weight:800}.page-title{font-size:clamp(32px,4vw,54px);letter-spacing:-.06em;line-height:1.2;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.7}.primary,.secondary,.quiet,.round{border-radius:11px;border:1px solid #55465b;padding:11px 17px;font-weight:700;font-size:12px;color:#f9f7ff;background:#25202f;white-space:nowrap}.primary{background:var(--coral);border-color:var(--coral);color:#23181b}.primary:hover{background:#ffb3a9}.secondary:hover,.quiet:hover{border-color:var(--violet)}.quiet{background:transparent;border-color:#3a3544}.round{border-radius:50%;height:44px;width:44px;padding:0;display:grid;place-items:center;font-size:19px}.sectionhead{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:36px 0 17px}.sectionhead h2{font-size:17px;margin:0;letter-spacing:-.03em}.badge{border:1px solid #4d4556;color:#bcb6cd;padding:4px 8px;border-radius:50px;font-size:10px;font-weight:700}.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:15px}.album{background:#181720;border:1px solid #363241;border-radius:14px;text-align:left;padding:11px;transition:.18s;min-width:0}.album:hover,.album.active{border-color:var(--coral);transform:translateY(-2px)}.art{width:100%;aspect-ratio:1.2;border-radius:9px;display:flex;align-items:end;justify-content:start;padding:18px;position:relative;overflow:hidden;background:linear-gradient(135deg,#a65b74,#533b70 50%,#1d253a)}.art:before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 75% 37%,#ffffff46,transparent 21%),linear-gradient(29deg,transparent 24%,#fff2 25%,transparent 32%,transparent 55%,#fff2 56%,transparent 62%);transform:rotate(-16deg)}.art b{z-index:1;font-size:clamp(24px,3vw,40px);line-height:.9;letter-spacing:-.07em;max-width:100%;overflow-wrap:anywhere;text-shadow:0 3px 12px #0007}.art .art-badge{position:absolute;right:10px;top:10px;background:#13111eaa;padding:5px 7px;border-radius:5px;font-size:9px;font-weight:700;color:#fff;letter-spacing:.12em}.art.small{width:68px;min-width:68px;aspect-ratio:1;border-radius:11px;padding:10px}.art.small b{font-size:15px}.art[data-palette="1"]{background:linear-gradient(135deg,#755a96,#294568 70%,#1a2647)}.art[data-palette="2"]{background:linear-gradient(135deg,#a97864,#723b66 65%,#20233e)}.art[data-palette="3"]{background:linear-gradient(135deg,#3c848d,#434f80 67%,#222036)}.art[data-palette="4"]{background:linear-gradient(135deg,#a5875e,#7b5a85 68%,#2d254b)}.album h3{font-size:14px;letter-spacing:-.03em;margin:13px 2px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.album p{font-size:11px;color:#9893a6;margin:4px 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.album .tiny{margin:10px 2px 0;font-size:10px;color:var(--coral)}.studio{background:linear-gradient(135deg,#1a1924,#15151c);border:1px solid #3a3545;border-radius:19px;margin-top:22px;padding:clamp(16px,3vw,28px)}.track-head{display:flex;gap:21px;align-items:center}.track-head .art{width:114px;min-width:114px;aspect-ratio:1;border-radius:14px;padding:13px}.track-head .art b{font-size:26px}.track-title{font-size:clamp(22px,2.7vw,36px);margin:4px 0;letter-spacing:-.06em;line-height:1.12;overflow-wrap:anywhere}.track-title-area{flex:1;min-width:0}.track-meta{color:#a9a3b5;font-size:12px;margin:7px 0}.track-settings{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.tag{font-size:10px;color:#c8bdd7;border:1px solid #403b4c;padding:5px 8px;border-radius:7px}.transport{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:27px 0 12px}.transportleft,.transportright{display:flex;gap:8px;align-items:center}.play{border:none;background:#f59c91;color:#161017;height:50px;width:50px;font-size:20px;border-radius:50%;display:grid;place-items:center}.play:hover{background:#ffd3c5}.clock{color:#dad4e2;font-size:12px;letter-spacing:.02em;font-variant-numeric:tabular-nums}.seekrow{display:grid;grid-template-columns:1fr;gap:7px;margin-bottom:11px}.wavebox{height:83px;background:#201f2c;border-radius:10px;border:1px solid #353144;position:relative;overflow:hidden;cursor:pointer}.wavebox canvas{width:100%;height:100%;display:block}.seek{width:100%;height:5px;appearance:none;background:#40394a;border-radius:10px;cursor:pointer}.seek::-webkit-slider-thumb{appearance:none;height:13px;width:13px;border:2px solid #fff;border-radius:50%;background:var(--coral)}.presetrow{display:flex;gap:7px;flex-wrap:wrap;margin:21px 0 15px}.preset{background:#211e2b;border:1px solid #4d4558;border-radius:9px;color:#b6adc7;font-size:11px;font-weight:750;padding:9px 13px}.preset.active{color:#1c1522;background:#e6c1bf;border-color:#e6c1bf}.section-mini{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}.section-mini h3{font-size:13px;margin:0}.stemrow{display:grid;grid-template-columns:30px minmax(95px,175px) minmax(110px,1fr) auto auto auto;gap:11px;align-items:center;background:#211e2a;border:1px solid #363142;padding:13px 14px;margin:9px 0;border-radius:10px}.stemrow.off{opacity:.55}.stem-icon{height:28px;width:28px;border-radius:8px;display:grid;place-items:center;background:#34303a;font-size:15px}.stemname{font-weight:800;font-size:12px}.stemdesc{font-size:10px;color:#8e899d;margin-top:3px}.stemrow input[type=range]{width:100%;min-width:0}.mixpct{font-size:11px;color:#a9a4ba;min-width:32px;text-align:right;font-variant-numeric:tabular-nums}.pill{border:1px solid #554d5d;background:#282432;border-radius:7px;color:#b9b1c2;font-size:11px;font-weight:900;height:31px;min-width:35px;padding:0 8px}.pill.mute.active{background:#e9ad87;color:#2b1e20;border-color:#e9ad87}.pill.solo.active{background:#b9a8ff;color:#1d1633;border-color:#b9a8ff}.stemactions{display:flex;gap:5px}.fnrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:19px;border-top:1px solid #393345;padding-top:19px}.notice{font-size:11px;color:#aba2bb;line-height:1.6;max-width:560px}.empty{padding:32px;border:1px dashed #423c4e;color:#b7afc4;text-align:center;border-radius:12px}.bottommsg{font-size:11px;color:#746f86;margin-top:27px}.modalback{display:none;align-items:center;justify-content:center;position:fixed;inset:0;z-index:20;background:#050408dd;padding:15px;overflow-y:auto}.modalback.open{display:flex}.modal{background:#1a1823;border:1px solid #534b61;border-radius:17px;padding:25px;width:min(590px,100%);max-height:95vh;overflow:auto;box-shadow:0 40px 110px #000a}.modaltop{display:flex;justify-content:space-between;align-items:center}.modaltop h2{margin:0;font-size:19px}.close{background:transparent;border:0;color:#cfc6d9;font-size:26px}.tabbar{display:flex;gap:8px;margin:20px 0}.tabbar button{font-size:12px;background:#2c2835;color:#aca2b8;border:1px solid #403b49;border-radius:8px;padding:9px 13px}.tabbar button.active{background:#ecaeac;color:#201821;border-color:#ecaeac}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:7px;min-width:0}.field.full{grid-column:1/-1}.field label{font-weight:700;font-size:11px;color:#cfc5da}.field input,.field select{width:100%;min-width:0}.help{font-size:11px;line-height:1.65;color:#a69eb3;margin:4px 0}.callout{padding:12px;border:1px solid #4e465d;background:#292434;border-radius:9px;font-size:11px;color:#c5b7d5;line-height:1.7;margin:12px 0}.progress{display:none;margin-top:15px;padding:16px;border:1px solid #625267;background:#292231;border-radius:11px;font-size:12px;line-height:1.7}.progress.show{display:block}.progress strong{color:#f4c6b3}.formbottom{margin-top:18px;display:flex;gap:8px;justify-content:end}.hidden{display:none!important}.toast{z-index:100;position:fixed;right:20px;bottom:20px;max-width:440px;background:#292338;border:1px solid #8a7690;box-shadow:0 15px 30px #0007;padding:13px 17px;border-radius:11px;font-size:12px;color:#fff;transform:translateY(30px);opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}@media(max-width:940px){.layout{grid-template-columns:1fr}.side{position:relative;height:auto;padding:16px;display:block;border-right:0;border-bottom:1px solid #383243}.side .navgroup,.sidefoot{display:none}.workspace{padding:24px 17px}.toprow{align-items:flex-start}.track-head .art{width:92px;min-width:92px}.stemrow{grid-template-columns:27px 120px minmax(60px,1fr) auto auto auto;gap:7px;padding:11px 8px}}@media(max-width:600px){.toprow{flex-direction:column;align-items:stretch}.toprow .primary{align-self:flex-start}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.track-head{gap:12px}.track-head .art{width:72px;min-width:72px}.track-head .art b{font-size:19px}.stemrow{grid-template-columns:28px minmax(80px,1fr) minmax(0,1.15fr) auto;gap:8px}.stemrow .mixpct{display:none}.stemrow .stemactions{grid-column:3/-1;justify-content:flex-end}.pill{min-width:30px}.fields{grid-template-columns:1fr}.field.full{grid-column:1}.modal{padding:17px}}
+
+/* V2: editable region / stem multi-selection / dedicated transport */
+.region-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:13px 0 7px}
+.region-actions button{padding:9px 12px}
+.region-panel{margin:10px 0 0;background:#242130;border:1px solid #464056;border-radius:12px;padding:13px 15px}
+.region-panel .sub{font-size:11px}
+.region-inputs{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.region-inputs label{display:flex;flex-direction:column;gap:6px;color:#c5bbd2;font-size:11px;font-weight:700}
+.region-inputs input{width:115px;max-width:100%;font-variant-numeric:tabular-nums;text-align:center;padding:9px}
+.region-info{font-size:11px;color:#ecb3aa;font-weight:750;padding:9px 2px}
+.region-hint{margin:4px 0 0;font-size:11px;line-height:1.6;color:#b0a6c4}
+.wavebox{height:116px;touch-action:none;user-select:none;overflow:hidden}
+.wavebox .region-overlay{position:absolute;top:0;bottom:0;left:0;width:100%;background:#f59c9123;border-left:3px solid #f5a098;border-right:3px solid #f5a098;z-index:2;pointer-events:none}
+.wavebox .region-overlay:before,.wavebox .region-overlay:after{content:'';position:absolute;top:calc(50% - 15px);height:30px;width:6px;background:#ffc0b4;border-radius:4px}
+.wavebox .region-overlay:before{left:-4px}.wavebox .region-overlay:after{right:-4px}
+.wavebox .playhead-overlay{position:absolute;top:0;bottom:0;width:2px;left:0;background:#fff;z-index:3;box-shadow:0 0 8px #fff9;pointer-events:none}
+.wavebox .region-unselected{position:absolute;top:0;bottom:0;background:#08081180;z-index:1;pointer-events:none}
+.wavebox #regionDimBefore{left:0}.wavebox #regionDimAfter{right:0}
+.stemrow{grid-template-columns:30px 26px minmax(100px,175px) minmax(105px,1fr) auto auto auto}
+.stemrow .layer-check{height:19px;width:19px;accent-color:var(--coral);cursor:pointer;padding:0}
+.stemrow.off{opacity:.62}.stemrow .stemname{color:#ede7f5}
+.mixsummary{font-size:12px;color:#edc0b8;font-weight:700;line-height:1.5}
+.stemselect-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.stemselect-tools button{padding:7px 10px;font-size:11px}
+.stemselect-tools .badge{white-space:nowrap}
+.previewbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;border:1px solid #5a4963;padding:12px 13px;border-radius:12px;background:#292130}
+.previewbar .preview-actions{display:flex;flex-wrap:wrap;gap:8px}
+.previewbar strong{font-size:12px;color:#f4d5d2}
+.previewbar p{margin:4px 0 0;font-size:11px;color:#afa5bd}
+.previewbar button{padding:9px 11px}
+#stopButton{min-width:43px}.fnrow{align-items:center}
+#mixExport{font-size:12px}.source-controls{padding:13px;border:1px solid #4d465b;background:#262130;border-radius:12px;margin-top:12px}
+.source-controls audio{width:100%;height:42px;margin:9px 0}
+.source-controls .fields{margin:7px 0}.source-controls .callout{margin-top:7px}
+.source-controls .tiny{font-size:11px;color:#dbb5bc;line-height:1.6}
+.demo-label{font-size:10px;letter-spacing:.05em;color:#b9a8ff}
+@media(max-width:850px){.stemrow{grid-template-columns:24px 20px minmax(96px,1fr) 1fr auto;gap:8px;padding:10px}.stemrow .stemactions{grid-column:4/5}.stemrow [data-export]{grid-column:5/6;grid-row:1/2}.stemrow .mixpct{grid-column:4/5;grid-row:2/3;text-align:left}.stemrow input[type=range]{grid-column:3/4;grid-row:2/3}.stemrow .stem-icon{grid-row:1/3}.stemrow .layer-check{grid-row:1/3}}
+@media(max-width:530px){.region-inputs input{width:98px}.stemrow{grid-template-columns:23px 20px minmax(80px,1fr) auto auto}.stemrow input[type=range]{grid-column:3/5}.stemrow .mixpct{grid-column:5/6}.stemrow .stemactions{grid-column:4/5;grid-row:1/2}.stemrow [data-export]{grid-column:5/6;grid-row:1/2}.layout{display:block}.side{position:relative;height:auto;min-height:0;gap:12px;padding:18px;border-right:0;border-bottom:1px solid #2c2938}.navgroup{display:none}.sidefoot{margin:0}.workspace{padding:22px 14px}.wavebox{height:100px}}
+
+/* V4 sources: SoundCloud and Suno */
+.tabbar{flex-wrap:wrap}.tabbar button{white-space:normal}
+.sc-strip{display:flex;gap:13px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:15px 0 0;padding:15px;border:1px solid #736080;background:linear-gradient(120deg,#30233d,#22222e);border-radius:12px}
+.sc-strip strong{color:#f7d3c5;font-size:12px}.sc-strip p{margin:4px 0;color:#c6b5d0;font-size:11px;line-height:1.5}
+.sc-strip .sc-split-controls{display:flex;gap:8px;flex-wrap:wrap}.sc-strip select{max-width:260px;font-size:12px}
+#scSplitStatus{font-size:11px;color:#e4c4dc;max-width:100%;overflow-wrap:anywhere}
+#scUrl{width:100%}#scLinkPreview{min-height:0}#scLinkPreview iframe{width:100%;height:128px;border:none;border-radius:10px}
+.sc-confirm{display:flex;align-items:flex-start;gap:8px;margin:11px 0;font-size:12px;color:#c2b8cb;line-height:1.65}
+.sc-confirm input{width:18px;height:18px;margin-top:3px;accent-color:var(--coral);flex-shrink:0}
+@media(max-width:560px){.sc-strip .sc-split-controls{width:100%}.sc-strip select,.sc-strip button{width:100%}}
+/* V4 Suno import & link shelf */
+#sunoUrl,#sunoFile{width:100%}
+#sunoPreview iframe{width:100%;height:160px;border:0;border-radius:11px;background:#121018}
+.suno-guide{background:#292335;border:1px solid #554568;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;color:#dbcbec;margin:11px 0}
+.suno-guide strong{color:#ffd8c9}
+#sourceUrlLink{display:inline-block;color:#eac3f4;font-size:12px;text-decoration:underline;text-underline-offset:3px;margin-top:7px}
+#sunoAudioPreview{width:100%;margin-top:9px;height:41px}
+</style>
+</head><body>
+<div class="layout"><aside class="side"><div class="brand"><div class="brand-mark">♫</div><div>STEM CLUB<small>UNFOLD THE SOUND</small></div></div><div class="navgroup"><h5>YOUR WORKSPACE</h5><button class="nav active" id="navLibrary"><span class="emoji">▦</span>내 음악 라이브러리</button><button class="nav" id="navAdd"><span class="emoji">⊕</span>음원 분리하기</button><button class="nav" id="navReset"><span class="emoji">↺</span>믹스 초기화</button></div><div class="sidefoot"><strong>🎧 음악을 한 겹씩</strong><br>한 곡 안에 숨은 소리를 따로 듣고, 다시 섞고, 나만의 믹스로 저장하세요.<br><span id="serverStatus">● 서버 연결 확인 중</span></div></aside>
+<main class="workspace"><div class="toprow"><div><div class="eyebrow">AN INTERACTIVE MUSIC LAB</div><h1 class="page-title">음악을, 뜯어 듣다.</h1><div class="sub">앨범의 한 트랙을 보컬·드럼·베이스·악기별로 분해해 듣는 나만의 리스닝 룸.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="quickSuno">✦ Suno 링크</button><button class="secondary" id="quickSoundCloud">☁ SoundCloud 링크</button><button class="primary" id="addButton">＋ 곡 추가하기</button></div></div>
+<div class="sectionhead"><h2>분리한 곡 <span class="badge" id="trackCount">0 TRACKS</span></h2><span class="sub">클릭해 믹서 열기</span></div><div class="library" id="library"></div>
+<section class="studio" id="studio"><div class="track-head"><div class="art" id="currentArt" data-palette="0"><b id="artLabel">CLUB</b><span class="art-badge">STEMS</span></div><div class="track-title-area"><div class="eyebrow">NOW EXPLORING</div><h2 class="track-title" id="trackTitle">트랙 선택</h2><p class="track-meta" id="trackArtist">앨범에서 곡을 선택해 주세요.</p><a class="hidden" id="sourceUrlLink" target="_blank" rel="noopener noreferrer">원곡 링크 열기</a><div class="track-settings"><span class="tag" id="trackMode">4 STEMS</span><span class="tag" id="trackDuration">00:15</span><span class="tag" id="trackOrigin">LOCAL MIX</span></div></div><button class="quiet" title="이 곡의 믹스 초기화" id="trackReset">↺ 초기화</button></div>
+<div class="transport"><div class="transportleft"><button class="play" id="playButton" title="재생/일시정지">▶</button><button class="round quiet" id="restartButton" title="선택 구간 처음으로">↶</button><button class="round quiet" id="stopButton" title="정지 · 선택 구간 시작으로">■</button><span class="clock"><span id="nowTime">00:00</span> / <span id="endTime">00:15</span></span></div><div class="transportright"><label class="sub" for="loopCheck"><input type="checkbox" id="loopCheck" checked style="width:auto;vertical-align:middle"> 반복</label><button class="secondary" id="mixExport">↓ 선택 구간 믹스 WAV</button></div></div>
+<div class="seekrow"><div class="wavebox" id="waveBox" title="드래그해 구간 선택 · 구간 양쪽 끝 드래그해 조절 · 클릭해 재생 위치 이동"><canvas id="waveCanvas"></canvas><div id="regionDimBefore" class="region-unselected"></div><div id="regionDimAfter" class="region-unselected"></div><div class="region-overlay" id="regionOverlay"></div><div class="playhead-overlay" id="playheadOverlay"></div></div><input class="seek" id="seek" aria-label="재생 위치" type="range" min="0" max="15" step="0.01" value="0"></div>
+<div class="region-panel"><div class="region-inputs"><label>선택 시작<input id="regionStart" type="text" inputmode="decimal" value="00:00.00" aria-label="구간 시작 시간"></label><label>선택 끝<input id="regionEnd" type="text" inputmode="decimal" value="00:15.00" aria-label="구간 끝 시간"></label><div id="regionLength" class="region-info">15.00초</div></div><div class="region-actions"><button class="quiet" id="setIn">현재 위치 → 시작</button><button class="quiet" id="setOut">현재 위치 → 끝</button><button class="quiet" id="selectWhole">전체 구간</button><button class="quiet" id="previewRegion">▶ 선택 구간 재생</button></div><p class="region-hint">파형을 드래그해 구간을 지정하세요. 양쪽 경계를 움직여 미세 조정하거나 시작·끝 시간을 직접 입력할 수 있습니다. 선택한 구간이 반복과 WAV 출력에 동일하게 적용됩니다.</p></div>
+<div class="sc-strip hidden" id="scSplitBar"><div><strong>◈ 가져온 원곡의 악기 분리</strong><p>파형에서 원하는 구간을 선택한 뒤 AI로 분리하세요. 완료되면 보컬·드럼·베이스 등을 다중 선택해 믹스할 수 있습니다.</p><span id="scSplitStatus" role="status"></span></div><div class="sc-split-controls"><select id="scSplitNumber" aria-label="분리할 스템 수"><option value="4">4트랙 · 보컬 / 드럼 / 베이스 / 기타</option><option value="6">6트랙 · 기타 / 피아노 추가</option></select><button class="primary" id="scSplitButton">선택 구간 AI 악기 분리</button></div></div>
+<div class="presetrow"><button class="preset active" data-preset="all">전체 믹스</button><button class="preset" data-preset="vocal">보컬만</button><button class="preset" data-preset="instrumental">반주만</button><button class="preset" data-preset="original">원본</button></div>
+<div class="section-mini"><h3>악기 다중선택 <span class="badge" id="stemCount">4 LAYERS</span></h3><span class="stemselect-tools"><button class="quiet" id="selectAllStems">모두 선택</button><button class="quiet" id="selectNoStems">모두 해제</button><span class="sub">✓ = 믹스에 포함 · M = 음소거 · S = Solo</span></span></div><div id="stemRows"></div>
+<div class="previewbar"><div><strong id="previewSummary">4개 악기 선택</strong><p>체크한 악기가 동시에 재생됩니다. 재생 중에도 체크·음량을 바꿔 바로 비교할 수 있습니다.</p></div><div class="preview-actions"><button class="primary" id="mixPreview">▶ 선택 조합 미리 듣기</button><button class="secondary" id="exportSelected">↓ 선택 악기 개별 WAV</button></div></div><div class="fnrow"><div class="notice" id="trackNotice">여러 스템을 동시에 재생해도 시간이 일치합니다. 악기별 음량은 각각 조절할 수 있습니다.</div><button class="secondary" id="downloadStems">↓ 전체 스템 개별 WAV</button></div></section>
+<p class="bottommsg">Suno 공유 링크는 미리듣기·라이브러리 정리용입니다. Suno 음원을 편집하려면 Suno에서 정식으로 다운로드한 MP3/WAV 파일을 연결하세요. SoundCloud 링크 가져오기와 AI 악기 분리는 로컬 서버가 필요합니다.</p></main></div>
+<div class="modalback" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modaltop"><h2 id="modalTitle">곡 추가하기</h2><button class="close" id="closeModal" aria-label="닫기">×</button></div><div class="tabbar"><button data-tab="auto" class="active">AI로 음원 분리</button><button data-tab="manual">분리된 스템 가져오기</button><button data-tab="original">원곡만 구간 편집</button><button data-tab="soundcloud">☁ SoundCloud 링크</button><button data-tab="suno">✦ Suno 링크</button></div>
+<div class="fields"><div class="field"><label for="newTitle">곡 제목</label><input id="newTitle" placeholder="예: SHADOW STEP"/></div><div class="field"><label for="newArtist">아티스트</label><input id="newArtist" placeholder="예: VEL0REN"/></div><div class="field full"><label for="newAlbum">앨범명</label><input id="newAlbum" placeholder="예: BOUNDARY: ECHOES OF ZERO"/></div></div>
+<div id="autoPanel"><div class="field full" style="margin-top:15px"><label for="audioFile">원본 음원 (MP3 / WAV / FLAC / M4A)</label><input type="file" id="audioFile" accept="audio/*,.flac,.m4a,.aiff"/></div><div class="source-controls"><div class="section-mini"><h3>원곡에서 AI로 분리할 구간 지정</h3><span class="demo-label">구간 선택 · 자유 길이</span></div><audio id="sourcePreview" controls preload="metadata"></audio><div class="fields"><div class="field"><label for="startAt">시작 시간 (초 또는 MM:SS)</label><input id="startAt" type="text" value="0" placeholder="예: 01:12"/></div><div class="field"><label for="endAt">끝 시간 (초 또는 MM:SS)</label><input id="endAt" type="text" value="30" placeholder="예: 01:42"/></div><div class="field"><label for="stemNumber">분리 트랙</label><select id="stemNumber"><option value="4">4트랙 · 보컬 / 드럼 / 베이스 / 기타 악기</option><option value="6">6트랙 · 기타 / 피아노 추가 (실험적)</option></select></div><div class="field"><label>구간 길이</label><div class="region-info" id="sourceRangeLabel">30초</div></div></div><div class="region-actions"><button type="button" class="quiet" id="sourceSetIn">현재 재생 위치 → 시작</button><button type="button" class="quiet" id="sourceSetOut">현재 재생 위치 → 끝</button><button type="button" class="quiet" id="sourcePreviewSelection">▶ 지정 구간 미리 듣기</button></div><p class="tiny">원곡을 미리 들으며 구간을 지정할 수 있습니다. 선택한 구간을 AI로 분리한 뒤, 메인 믹서에서 더 짧은 구간을 다시 자유롭게 선택하고 여러 악기를 조합할 수 있습니다.</p></div><div class="callout"><b>실제 AI 분리:</b> 로컬 Python 서버 + FFmpeg + Demucs 필요. 분리 구간은 1~480초입니다(긴 음원은 PC 성능에 따라 처리 시간이 크게 늘어납니다). HTML만 실행할 경우 원본 파일을 자동 분리할 수 없습니다.</div></div>
+<div id="manualPanel" class="hidden"><div class="callout">이미 분리된 스템 파일들을 넣으면 서버 없이도 즉시 재생·솔로·음량 조절·WAV 믹스 저장이 가능합니다. 파일들은 현재 탭에서만 유지됩니다.</div><div id="stemInputs" class="fields"></div></div>
+<div id="originalPanel" class="hidden"><div class="callout">분리 서버 없이 MP3/WAV 등 원곡 파일 하나만 열고 구간을 선택해 WAV로 저장할 수 있습니다. 원곡만 열면 악기별 선택은 불가능합니다.</div><div class="field"><label for="originalFile">원곡 파일</label><input type="file" id="originalFile" accept="audio/*,.flac,.m4a,.aiff"></div></div><div id="scPanel" class="hidden"><div class="callout"><b>SoundCloud 링크 가져오기</b><br>본인의 공개 트랙 링크나 전체 비공개 공유 링크를 붙여넣으세요. 로컬 서버가 접근 가능한 음원을 가져온 뒤 파형에서 구간 선택·반복·WAV 저장이 가능합니다. 악기별 믹싱은 가져온 후 AI 분리를 실행해야 합니다. 브라우저 단독 HTML에서는 링크로 음원을 추출할 수 없습니다.</div>
+<div class="field full"><label for="scUrl">SoundCloud 노래 링크</label><input id="scUrl" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://soundcloud.com/artist/my-track 또는 https://on.soundcloud.com/..."/></div>
+<div class="region-actions" style="margin-top:9px"><button class="quiet" type="button" id="scPreviewButton">♫ SoundCloud 미리듣기</button><a id="scOpenLink" class="quiet hidden" style="text-decoration:none;font-size:12px;padding:10px;display:inline-block" target="_blank" rel="noopener noreferrer">원본 페이지 열기</a></div>
+<div id="scLinkPreview" style="margin-top:9px"></div>
+<label class="sc-confirm"><input id="scOwned" type="checkbox"/><span>이 곡은 직접 만든 곡이거나 다운로드·편집 권한이 있는 음악입니다. 이 컴퓨터의 로컬 서버로 가져오는 데 동의합니다.</span></label>
+<p class="help">필요: 로컬 서버 + FFmpeg + yt-dlp. 공개/유효한 비공개 공유 링크만 지원하며, 지역·로그인·DRM 제한이나 SoundCloud 변경으로 실패할 수 있습니다. 가능한 경우 원본 WAV/MP3 파일을 직접 가져오는 방법이 가장 안정적입니다.</p>
+</div>
+<div id="sunoPanel" class="hidden">
+<div class="callout"><b>Suno 링크로 곡 등록</b><br>직접 만든 Suno 곡의 공유 링크를 붙여넣고 미리듣거나 라이브러리에 보관할 수 있습니다. <b>파형·WAV 추출·악기 분리는 Suno에서 정식 다운로드한 원본 오디오 파일을 연결한 경우에만 가능합니다.</b> 공유 링크만으로 원본 오디오 다운로드는 지원하지 않습니다.</div>
+<div class="field full"><label for="sunoUrl">Suno 곡 공유 링크</label><input id="sunoUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://suno.com/song/... 또는 https://suno.com/s/..."/></div>
+<div class="region-actions" style="margin-top:10px"><button type="button" class="quiet" id="sunoPreviewButton">♫ Suno 링크 미리듣기</button><a id="sunoOpenLink" class="quiet hidden" style="text-decoration:none;font-size:12px;padding:10px;display:inline-block" target="_blank" rel="noopener noreferrer">Suno 곡 페이지 열기</a></div>
+<div id="sunoPreview" style="margin-top:10px"></div>
+<div class="suno-guide"><strong>링크만 입력</strong> → 곡 북마크로 보관(미리듣기 가능).<br><strong>MP3/WAV도 첨부</strong> → 파형 구간 선택·루프·믹스 WAV 저장 가능. AI 악기 분리까지 하려면 프로젝트의 로컬 서버를 실행하세요.</div>
+<div class="field full"><label for="sunoFile">Suno에서 내려받은 내 곡 MP3/WAV (선택)</label><input type="file" id="sunoFile" accept="audio/*,.wav,.mp3,.flac,.m4a,.aac,.ogg,.aiff,.opus"/><audio id="sunoAudioPreview" controls class="hidden"></audio></div>
+<label class="sc-confirm"><input type="checkbox" id="sunoOwned"/><span>내가 만든 곡 또는 편집 권한을 가진 곡입니다. Suno에서 다운로드한 오디오만 편집합니다.</span></label>
+<p class="help">Suno에서 Library → 곡의 ⋯ → Download → MP3/WAV로 저장하세요. WAV 지원 여부와 다운로드 한도는 요금제·서비스 정책에 따라 다릅니다. <b>로그인/다운로드 제한을 우회하지 않습니다.</b></p>
+</div>
+<div id="jobProgress" class="progress"></div><div class="formbottom"><button class="secondary" id="cancelModal">닫기</button><button class="primary" id="submitNew">곡 가져오기</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const STEM_META={vocals:{label:'보컬 / 리드',desc:'멜로디·목소리',icon:'◈',color:'#f59c91'},drums:{label:'드럼',desc:'킥·스네어·하이햇',icon:'◉',color:'#e8c28b'},bass:{label:'베이스',desc:'저음·리듬',icon:'≋',color:'#91c4dd'},guitar:{label:'기타',desc:'현악기',icon:'♬',color:'#bad9a1'},piano:{label:'피아노',desc:'건반',icon:'♩',color:'#c5a8ec'},other:{label:'그 외 악기',desc:'신스·패드·효과',icon:'✦',color:'#b9a8ff'}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let tracks=[],active=null,ctx=null,playing=false,startCtxTime=0,startingPosition=0,position=0,duration=15,sources={},gains={},buffers={},preset='all',gainMap={},muted=new Set(),solo=new Set(),remoteAvailable=false,scAvailable=false,raf=null,pollInterval=null;
+const SUNO_BOOKMARKS_KEY='stem_club_v4_suno_bookmarks';
+function savedSunoBookmarks(){try {return JSON.parse(localStorage.getItem(SUNO_BOOKMARKS_KEY)||'[]').filter(x=>x.mode==='suno_link'&&validSunoUrl(x.source_url)).slice(0,300)}catch(e){return []}}
+function persistSunoBookmarks(){try {localStorage.setItem(SUNO_BOOKMARKS_KEY,JSON.stringify(tracks.filter(t=>t.mode==='suno_link').map(t=>({id:t.id,mode:'suno_link',title:t.title,artist:t.artist,album:t.album,source_url:t.source_url,stems:[]}))))}catch(e){toast('북마크 저장소를 사용할 수 없습니다. 이 창에서는 계속 사용할 수 있습니다.')}}
+function discardSunoBookmark(url){const before=tracks.length;tracks=tracks.filter(t=>!(t.mode==='suno_link'&&t.source_url===url));if(tracks.length!==before)persistSunoBookmarks()}
+
+const toast=(msg)=>{const n=$('#toast');n.textContent=msg;n.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>n.classList.remove('show'),4000)};
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const palette=s=>[...String(s||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%5;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getCtx=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+function demoBuffers(){
+ const c=getCtx(),sr=c.sampleRate,len=Math.floor(sr*15),names=['vocals','drums','bass','other'];let map={};
+ names.forEach(n=>map[n]=c.createBuffer(1,len,sr));const a=Object.fromEntries(names.map(n=>[n,map[n].getChannelData(0)]));
+ const beat=60/112,notes=[220,246.94,261.63,329.63,293.66,261.63,246.94,196],bass=[55,55,65.41,65.41,73.42,73.42,65.41,55];let rnd=1234567;
+ for(let i=0;i<len;i++){
+   const t=i/sr,b=t/beat,bi=Math.floor(b),within=t%beat,bar=Math.floor(b/4),h= t%(beat/2),bi8=Math.floor(t/(beat/2));
+   let d=0;const kick=within; if(bi%4===0||bi%4===2){d+=.39*Math.exp(-kick*21)*Math.sin(2*Math.PI*(68*kick+42*kick*kick))}if(bi%4===1||bi%4===3){rnd=(1664525*rnd+1013904223)>>>0;d+=((rnd/4294967295)*2-1)*.13*Math.exp(-kick*34)}
+   if(h<.055){rnd=(1664525*rnd+1013904223)>>>0;d+=((rnd/4294967295)*2-1)*.065*Math.exp(-h*66)}a.drums[i]=d;
+   const freq=bass[bar%bass.length],env=Math.min(1,within*75)*Math.exp(-within*3.7);a.bass[i]=.19*env*(Math.sin(2*Math.PI*freq*t)+.25*Math.sin(2*Math.PI*freq*2*t));
+   const sub=Math.floor(b*2)%notes.length,m=notes[sub],p=(t%(beat/2)),atten=Math.exp(-p*5.4);a.vocals[i]=.12*atten*(Math.sin(2*Math.PI*m*t)+.28*Math.sin(2*Math.PI*m*2.01*t));
+   const chord=[130.81,164.81,196];const pp=(t%(beat*4));a.other[i]=chord.reduce((s,f,j)=>s+.021*Math.sin(2*Math.PI*f*t+j*1.3)*(.7+.3*Math.sin(2*Math.PI*.21*t)),0)+.014*Math.sin(2*Math.PI*392*t)*Math.exp(-pp*.9);
+ }
+ return map;
+}
+function renderLibrary(){
+ $('#trackCount').textContent=tracks.length+' TRACKS';
+ $('#library').innerHTML=tracks.map(t=>`<button class="album ${active?.id===t.id?'active':''}" data-open="${esc(t.id)}"><div class="art" data-palette="${palette(t.title)}"><span class="art-badge">${t.mode==='demo'?'DEMO':t.mode==='soundcloud'?'SOUNDCLOUD':t.mode==='suno'?'SUNO':t.mode==='suno_local'?'SUNO FILE':t.mode==='suno_link'?'SUNO LINK':t.stems.length+' STEMS'}</span><b>${esc((t.title||'MUSIC').slice(0,20))}</b></div><h3>${esc(t.title)}</h3><p>${esc(t.artist)} · ${esc(t.album)}</p><div class="tiny">${t.stems.length}개의 분리 레이어 · ${t.mode==='demo'?'체험용':t.mode==='remote'?'AI 분리':t.mode==='soundcloud'?'SoundCloud 링크':t.mode==='suno'?'Suno 파일':t.mode==='suno_local'?'Suno 파일(이 창)':t.mode==='suno_link'?'Suno 링크 북마크':'직접 가져옴'}</div></button>`).join('');
+ $$('[data-open]').forEach(b=>b.onclick=()=>openTrack(tracks.find(t=>t.id===b.dataset.open)));
+}
+async function initHealth(){
+ try{const r=await fetch('/api/health',{signal:AbortSignal.timeout(1600)});const j=await r.json();remoteAvailable=Boolean(j.ok);scAvailable=Boolean(j.soundcloud);$('#serverStatus').textContent=remoteAvailable?(scAvailable?'● AI + SoundCloud 링크 서버 연결됨':'● AI 서버 연결됨 · SoundCloud 도구 확인 필요'):'● AI 서버 연결 안 됨';if(remoteAvailable)await refreshLibrary()}
+ catch(e){remoteAvailable=false;scAvailable=false;$('#serverStatus').textContent='● HTML 모드 · Suno 파일 로컬 편집 가능 / 서버 미연결'}
+}
+async function refreshLibrary(){
+ if(!remoteAvailable)return;try{const data=await (await fetch('/api/library')).json();let newTracks=(data.tracks||[]).filter(d=>d.status==='ready').map(d=>({id:d.id,title:d.title,artist:d.artist,album:d.album,mode:d.source_type==='soundcloud'?'soundcloud':d.source_type==='suno'?'suno':'remote',stems:d.stems,urls:d.urls,seconds:d.seconds,created:d.created,source_url:d.source_url||''}));
+ tracks=tracks.filter(x=>!['remote','soundcloud','suno'].includes(x.mode)).concat(newTracks);renderLibrary()}catch(e){toast('라이브러리를 불러올 수 없습니다.')}
+}
+function getLoadedDuration(map){return Math.min(...Object.values(map).map(b=>b.duration))}
+let selectionStart=0,selectionEnd=15,selectedStems=new Set(),wavePeaks=[],waveDrag=null,loadGeneration=0;
+const precise=s=>{s=Math.max(0,Number(s)||0);const m=Math.floor(s/60),ss=(s-m*60).toFixed(2).padStart(5,'0');return String(m).padStart(2,'0')+':'+ss};
+function parseTime(str){let v=String(str).trim();if(!v)return NaN;const p=v.split(':');if(p.length>3||p.some(x=>x.trim()===''||!/^\d+(?:\.\d+)?$/.test(x.trim())))return NaN;return p.reduce((sum,t)=>sum*60+Number(t),0)}
+const safeKey=s=>String(s).replace(/[^\w\u3131-\uD79D-]/g,'_');
+function selectedSpan(){return Math.max(0,selectionEnd-selectionStart)}
+function chooseRange(start,end,{move=false}={}){
+ if(!Number.isFinite(start)||!Number.isFinite(end))return toast('시작과 끝 시간을 확인해 주세요.');
+ const minSpan=Math.min(.08,Math.max(.015,duration/4));
+ start=Math.max(0,Math.min(start,duration-minSpan));end=Math.max(start+minSpan,Math.min(end,duration));
+ selectionStart=start;selectionEnd=end;
+ if(move||position<start||position>=end)position=start;
+ const was=playing;if(was)pausePlayback();
+ updateTimes();updateRangeLabels();updateWaveMarkers();if(was)startPlayback();
+}
+function updateRangeLabels(){
+ $('#regionStart').value=precise(selectionStart);$('#regionEnd').value=precise(selectionEnd);$('#regionLength').textContent=selectedSpan().toFixed(2)+'초 선택';
+}
+function updateWaveMarkers(){
+ const d=Math.max(duration,.001),l=100*selectionStart/d,r=100*selectionEnd/d;
+ $('#regionOverlay').style.left=l+'%';$('#regionOverlay').style.width=Math.max(0,r-l)+'%';
+ $('#regionDimBefore').style.width=l+'%';$('#regionDimAfter').style.width=(100-r)+'%';
+ $('#playheadOverlay').style.left=(100*position/d)+'%';
+}
+function stopNodes(){
+ if(raf!==null)cancelAnimationFrame(raf);raf=null;
+ for(const source of Object.values(sources)){try{source.stop(0)}catch(e){}try{source.disconnect()}catch(e){}}
+ for(const gain of Object.values(gains)){try{gain.disconnect()}catch(e){}}
+ sources={};gains={};playing=false;$('#playButton').textContent='▶';$('#mixPreview').textContent='▶ 선택 조합 미리 듣기';
+}
+function pausePlayback(){if(playing)position=currentPosition();stopNodes();updateTimes();updateWaveMarkers()}
+function stopPlayback(){stopNodes();position=selectionStart;updateTimes();updateWaveMarkers()}
+function currentPosition(){return playing?Math.min(duration,startingPosition+Math.max(0,ctx.currentTime-startCtxTime)):position}
+async function startPlayback(){
+ if(!active||!Object.keys(buffers).length)return toast('먼저 곡을 불러와 주세요.');
+ const c=getCtx();await c.resume();if(playing)return;
+ if(position<selectionStart||position>=selectionEnd-.01)position=selectionStart;
+ if(preset!=='original'&&active.stems.length>0&&!active.stems.some(n=>actualGain(n)>0))return toast('미리 들을 악기를 하나 이상 선택해 주세요.');
+ const start=position;startingPosition=start;startCtxTime=c.currentTime+.04;
+ try{
+  for(const n of (active.stems.length? [...active.stems,'original']:['original'])){
+   const b=buffers[n],vol=actualGain(n);if(!b||!vol)continue;
+   const safeLength=Math.min(selectionEnd-start,b.duration-start);
+   if(safeLength<=0)continue;
+   const src=c.createBufferSource(),gain=c.createGain();src.buffer=b;gain.gain.value=vol;src.connect(gain);gain.connect(c.destination);
+   src.start(startCtxTime,start,safeLength);sources[n]=src;gains[n]=gain;
+  }
+  playing=true;$('#playButton').textContent='Ⅱ';$('#mixPreview').textContent='Ⅱ 일시정지';tick();
+ }catch(e){pausePlayback();toast('재생 실패: '+e.message)}
+}
+function tick(){if(!playing)return;position=currentPosition();
+ if(position>=selectionEnd-.012){if($('#loopCheck').checked){stopNodes();position=selectionStart;updateTimes();updateWaveMarkers();startPlayback();return}stopPlayback();return}
+ updateTimes();updateWaveMarkers();raf=requestAnimationFrame(tick);
+}
+function updateTimes(){$('#nowTime').textContent=precise(position);$('#seek').value=Math.max(0,Math.min(position,duration))}
+function seekTo(p){p=Math.max(0,Math.min(duration-.001,Number(p)||0));const was=playing;if(was)pausePlayback();position=p;updateTimes();updateWaveMarkers();if(was)startPlayback()}
+function actualGain(n){
+ if(!active)return 0;
+ if(n==='original')return (preset==='original'||active.stems.length===0)?1:0;
+ if(preset==='original')return 0;
+ if(!selectedStems.has(n)||muted.has(n)||solo.size&&!solo.has(n))return 0;
+ return gainMap[n]??1;
+}
+function updateGains(){if(!ctx)return;for(const [n,g] of Object.entries(gains))g.gain.setTargetAtTime(actualGain(n),ctx.currentTime,.018)}
+function previewSummary(){
+ const included=active?.stems?.filter(n=>actualGain(n)>0)||[];
+ const label=included.map(n=>STEM_META[n]?.label.split(' / ')[0]||n).join(' + ');
+ $('#previewSummary').textContent=(preset==='original'||active?.stems.length===0)?'원본 구간 미리 듣기':included.length?(included.length+'개 동시 재생 · '+label):'재생할 악기가 선택되지 않았습니다';
+}
+function renderStems(){
+ if(!active)return;
+ if(!active.stems.length){$('#stemRows').innerHTML='<div class="empty">현재는 원곡만 불러왔습니다. 악기별 선택은 분리한 스템을 추가하면 사용할 수 있습니다.</div>';previewSummary();return}
+ $('#stemRows').innerHTML=active.stems.map(n=>{let m=STEM_META[n]||STEM_META.other;return `<div class="stemrow ${selectedStems.has(n)?'':'off'}" data-row="${esc(n)}"><div class="stem-icon" style="color:${m.color}">${m.icon}</div><input class="layer-check" data-select="${esc(n)}" type="checkbox" ${selectedStems.has(n)?'checked':''} aria-label="${m.label} 믹스에 포함"><div><div class="stemname">${m.label}</div><div class="stemdesc">${m.desc}</div></div><input aria-label="${m.label} 음량" data-vol="${esc(n)}" type="range" min="0" max="1.5" step="0.01" value="${gainMap[n]??1}"><div class="mixpct" data-percent="${esc(n)}">${Math.round((gainMap[n]??1)*100)}%</div><div class="stemactions"><button class="pill mute ${muted.has(n)?'active':''}" title="음소거" data-mute="${esc(n)}">M</button><button class="pill solo ${solo.has(n)?'active':''}" title="단독 청취(Solo)" data-solo="${esc(n)}">S</button></div><button class="pill" title="이 악기의 선택 구간 WAV 다운로드" data-export="${esc(n)}">↓</button></div>`}).join('');
+ $$('[data-select]').forEach(el=>el.onchange=()=>{const n=el.dataset.select;el.checked?selectedStems.add(n):selectedStems.delete(n);solo.clear();preset='custom';renderStems();renderPreset();updateLiveMix()});
+ $$('[data-vol]').forEach(el=>el.oninput=()=>{gainMap[el.dataset.vol]=+el.value;let txt=$(`[data-percent="${el.dataset.vol}"]`);if(txt)txt.textContent=Math.round(el.value*100)+'%';preset='custom';renderPreset();updateLiveMix()});
+ $$('[data-mute]').forEach(el=>el.onclick=()=>{let n=el.dataset.mute;muted.has(n)?muted.delete(n):muted.add(n);preset='custom';renderStems();renderPreset();updateLiveMix()});
+ $$('[data-solo]').forEach(el=>el.onclick=()=>{let n=el.dataset.solo;solo.has(n)?solo.delete(n):solo.add(n);selectedStems.add(n);preset='custom';renderStems();renderPreset();updateLiveMix()});
+ $$('[data-export]').forEach(el=>el.onclick=()=>downloadStem(el.dataset.export));
+ previewSummary();
+}
+function updateLiveMix(){
+ previewSummary();
+ if(preset==='original'||active?.stems.length===0){updateGains();return}
+ // Already-created WebAudio sources can become audible as selections change.
+ // If a source wasn't started because it was unselected, restart playback at the same time.
+ if(playing){let p=currentPosition();pausePlayback();position=p;startPlayback()}
+ else updateGains();
+}
+function renderPreset(){$$('.preset').forEach(b=>b.classList.toggle('active',b.dataset.preset===preset))}
+function applyPreset(mode){if(!active)return;
+ const was=playing;if(was)pausePlayback();preset=mode;solo.clear();muted.clear();gainMap=Object.fromEntries(active.stems.map(n=>[n,1]));
+ if(mode==='vocal')selectedStems=new Set(active.stems.filter(n=>n==='vocals'));
+ else if(mode==='instrumental')selectedStems=new Set(active.stems.filter(n=>n!=='vocals'));
+ else if(mode==='all')selectedStems=new Set(active.stems);
+ renderStems();renderPreset();if(was)startPlayback();
+}
+function computePeaks(){
+ let b=buffers.original||buffers[active?.stems?.[0]];if(!b){wavePeaks=[];return}
+ const a=b.getChannelData(0),count=700,step=Math.max(1,Math.floor(a.length/count)),peak=[];
+ for(let i=0;i<count;i++){let mx=0,from=i*step,to=Math.min(a.length,(i+1)*step),skip=Math.max(1,Math.floor(step/65));for(let j=from;j<to;j+=skip)mx=Math.max(mx,Math.abs(a[j]));peak.push(mx)}
+ wavePeaks=peak;
+}
+function drawWave(){
+ const can=$('#waveCanvas'),box=$('#waveBox'),w=Math.max(1,box.clientWidth),h=Math.max(1,box.clientHeight),dpr=Math.min(3,window.devicePixelRatio||1);
+ can.width=Math.floor(w*dpr);can.height=Math.floor(h*dpr);const g=can.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#211e2b';g.fillRect(0,0,w,h);
+ if(wavePeaks.length){for(let i=0;i<wavePeaks.length;i++){const v=Math.max(.04,Math.min(1,wavePeaks[i]*2.35)),bh=v*(h-17);g.fillStyle='#85728e';g.fillRect(i*w/wavePeaks.length,(h-bh)/2,Math.max(.9,w/wavePeaks.length-0.4),bh)}}
+ updateWaveMarkers();
+}
+function encodeWav(buffer){const dataLen=buffer.length*buffer.numberOfChannels*2,ab=new ArrayBuffer(44+dataLen),view=new DataView(ab),str=(p,s)=>{for(let i=0;i<s.length;i++)view.setUint8(p+i,s.charCodeAt(i))};let p=0;str(p,'RIFF');p+=4;view.setUint32(p,36+dataLen,true);p+=4;str(p,'WAVEfmt ');p+=8;view.setUint32(p,16,true);p+=4;view.setUint16(p,1,true);p+=2;view.setUint16(p,buffer.numberOfChannels,true);p+=2;view.setUint32(p,buffer.sampleRate,true);p+=4;view.setUint32(p,buffer.sampleRate*buffer.numberOfChannels*2,true);p+=4;view.setUint16(p,buffer.numberOfChannels*2,true);p+=2;view.setUint16(p,16,true);p+=2;str(p,'data');p+=4;view.setUint32(p,dataLen,true);p+=4;for(let i=0;i<buffer.length;i++)for(let ch=0;ch<buffer.numberOfChannels;ch++){let s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));view.setInt16(p,s<0?s*32768:s*32767,true);p+=2}return new Blob([ab],{type:'audio/wav'})}
+function downloadBlob(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name.replace(/[\\/<>:"|?*]/g,'_');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function downloadableName(suffix){return `${active.title}_${precise(selectionStart).replace(':','m')}_${precise(selectionEnd).replace(':','m')}_${suffix}.wav`}
+async function offlineExport(names,filename,volumes){
+ if(!active||!buffers.original)return toast('먼저 음원을 불러와 주세요.');
+ const len=selectedSpan(),sampleRate=getCtx().sampleRate;if(len<=0)return toast('내보낼 구간을 선택해 주세요.');
+ const frames=Math.ceil(sampleRate*len);if(frames>480*96000)return toast('너무 긴 구간입니다. 짧게 선택해 주세요.');
+ const eligible=names.filter(n=>buffers[n]&&(volumes[n]??0)>0);if(!eligible.length)return toast('내보낼 악기를 하나 이상 선택해 주세요.');
+ const offline=new OfflineAudioContext(2,frames,sampleRate);
+ for(const n of eligible){let b=buffers[n],src=offline.createBufferSource(),gain=offline.createGain();src.buffer=b;gain.gain.value=volumes[n];src.connect(gain);gain.connect(offline.destination);src.start(0,selectionStart,Math.max(0,Math.min(len,b.duration-selectionStart)))}
+ const b=await offline.startRendering();downloadBlob(encodeWav(b),filename);
+}
+async function exportMix(){
+ if(!active)return;const button=$('#mixExport');button.disabled=true;try{
+  const keys=active.stems.length? [...active.stems,'original']:['original'];await offlineExport(keys,downloadableName('MIX_SUNO_V6'),Object.fromEntries(keys.map(n=>[n,actualGain(n)])));toast('선택한 시간 + 악기 조합을 WAV로 저장했습니다.');
+ }catch(e){toast('WAV 저장 실패: '+e.message)}finally{button.disabled=false}
+}
+async function downloadStem(n){if(!buffers[n])return;try{await offlineExport([n],downloadableName(safeKey(n)),{[n]:1})}catch(e){toast('개별 WAV 저장 실패: '+e.message)}}
+async function downloadMany(onlySelected){
+ if(!active)return;const keys=active.stems.filter(n=>!onlySelected||actualGain(n)>0);if(!keys.length)return toast('다운로드할 스템을 체크해 주세요.');
+ for(const key of keys)await downloadStem(key);
+ toast(keys.length+'개 악기의 선택 구간 WAV를 저장했습니다. 브라우저에서 복수 다운로드를 허용해 주세요.');
+}
+async function openTrack(track){
+ if(!track)return;const myLoad=++loadGeneration;stopNodes();active=track;position=0;solo.clear();muted.clear();preset='all';selectedStems=new Set(track.stems);gainMap=Object.fromEntries(track.stems.map(n=>[n,1]));
+ $('#trackTitle').textContent=track.title;$('#trackArtist').textContent=track.artist+' · '+track.album;$('#artLabel').textContent=track.title.slice(0,15);$('#currentArt').dataset.palette=palette(track.title);
+ const srcLink=$('#sourceUrlLink');
+ if(validSunoUrl(track.source_url||'')||validSoundCloudUrl(track.source_url||'')){srcLink.href=track.source_url;srcLink.textContent=track.source_url.includes('suno.com')?'Suno 원곡 페이지 열기':'SoundCloud 원곡 페이지 열기';srcLink.classList.remove('hidden')}
+ else {srcLink.removeAttribute('href');srcLink.classList.add('hidden')}
+ $('#trackMode').textContent=track.mode==='suno_link'?'LINK ONLY':track.stems.length?track.stems.length+' STEMS':'ORIGINAL ONLY';$('#trackOrigin').textContent=track.mode==='demo'?'ORIGINAL DEMO':track.mode==='soundcloud'?'SOUNDCLOUD':track.mode==='suno'?'SUNO':track.mode==='suno_local'?'SUNO LOCAL':track.mode==='suno_link'?'SUNO LINK':track.mode==='remote'?'AI SEPARATED':track.mode==='manual'?'IMPORTED STEMS':'ORIGINAL FILE';
+ document.querySelector('[data-preset="original"]').textContent=track.mode==='manual'?'스템 합본(참고)':'원본';$('#trackNotice').textContent=track.mode==='demo'?'체험용 자체 합성 데모입니다. 실제 아티스트의 곡이 아닙니다.':track.mode==='soundcloud'?'SoundCloud 음원을 가져왔습니다. 파형에서 구간을 고른 다음 [선택 구간 AI 악기 분리]를 누르면 악기별로 재생·믹싱할 수 있습니다.':track.mode==='suno'?'Suno 원곡을 저장했습니다. 구간 선택·루프·WAV 추출을 하거나 [선택 구간 AI 악기 분리]를 사용하세요.':track.mode==='suno_local'?'Suno에서 받은 원곡을 임시로 열었습니다. 구간·믹스 WAV 추출은 바로 가능하며, 서버가 있으면 AI 분리도 가능합니다. 창을 닫으면 파일은 다시 선택해야 합니다.':track.mode==='suno_link'?'Suno 곡 링크가 보관되었습니다. 실제 오디오 편집은 Suno에서 다운로드한 MP3/WAV를 연결해야 가능합니다. 아래 파일 연결 버튼을 누르세요.':track.mode==='original'?'원곡 파일만 가져왔습니다. AI 분리는 로컬 서버를 실행하고 음원을 분리해야 합니다.':'여러 악기를 동시에 체크해 듣거나, 일부만 골라 WAV로 저장할 수 있습니다.';
+ $('#scSplitBar').classList.toggle('hidden',!(['soundcloud','suno','suno_local'].includes(track.mode)&&track.stems.length===0));$('#scSplitStatus').textContent='';$('#scSplitButton').disabled=false;$('#stemCount').textContent=track.stems.length+' LAYERS';$('#stemRows').innerHTML='<div class="empty">오디오를 불러오는 중입니다…</div>';buffers={};renderLibrary();
+ if(track.mode==='suno_link'){
+  duration=0;selectionStart=0;selectionEnd=0;position=0;$('#trackDuration').textContent='--:--';$('#endTime').textContent='--:--';$('#mixExport').disabled=true;$('#exportSelected').disabled=true;$('#downloadStems').disabled=true;$('#selectAllStems').disabled=true;$('#selectNoStems').disabled=true;$('#playButton').disabled=true;$('#scSplitBar').classList.add('hidden');$('#stemRows').innerHTML='<div class="empty">Suno 공유 링크만 저장되었습니다.<br>원본 MP3/WAV를 연결하면 파형·구간 선택·WAV 저장을 사용할 수 있습니다.<br><button type="button" class="secondary" id="attachSunoAudio" style="margin-top:10px">＋ Suno 원본 파일 연결</button></div>';
+  $('#attachSunoAudio').onclick=()=>{showModal();switchTab('suno');$('#sunoUrl').value=track.source_url;$('#newTitle').value=track.title;$('#newArtist').value=track.artist;$('#newAlbum').value=track.album};
+  updateTimes();updateRangeLabels();drawWave();return;
+ }
+ $('#playButton').disabled=false;
+ try{
+  let loaded={};const c=getCtx();
+  if(track.mode==='demo'){
+   loaded=demoBuffers();const count=Math.ceil(15*c.sampleRate);let orig=c.createBuffer(1,count,c.sampleRate),out=orig.getChannelData(0);for(const n of track.stems){let samples=loaded[n].getChannelData(0);for(let i=0;i<Math.min(out.length,samples.length);i++)out[i]+=samples[i]}loaded.original=orig;
+  }else if(track.mode==='manual'){
+   for(const [n,f] of Object.entries(track.files))loaded[n]=await c.decodeAudioData(await f.arrayBuffer());
+   // The original reference here is only an approximate mix of already-separated stems.
+   const dur=Math.min(...track.stems.map(n=>loaded[n].duration)),frames=Math.max(1,Math.floor(dur*c.sampleRate));let orig=c.createBuffer(1,frames,c.sampleRate),out=orig.getChannelData(0);
+   for(const n of track.stems){const b=loaded[n],data=b.getChannelData(0);for(let i=0;i<frames&&i<data.length;i++)out[i]+=data[i]/Math.max(1,track.stems.length)}loaded.original=orig;
+  }else if(track.mode==='original'||track.mode==='suno_local'){
+   loaded.original=await c.decodeAudioData(await track.file.arrayBuffer());
+  }else{
+   for(const [n,url] of Object.entries(track.urls)){const r=await fetch(url);if(!r.ok)throw Error(n+' 파일을 찾지 못했습니다');loaded[n]=await c.decodeAudioData(await r.arrayBuffer())}
+  }
+  if(myLoad!==loadGeneration)return;
+  buffers=loaded;const usable=track.stems.length?track.stems.map(n=>loaded[n]):[loaded.original];duration=Math.min(...usable.map(b=>b.duration));
+  if(!Number.isFinite(duration)||duration<=0)throw Error('파일 길이를 확인할 수 없습니다.');
+  selectionStart=0;selectionEnd=duration;position=0;$('#trackDuration').textContent=fmt(duration);$('#endTime').textContent=fmt(duration);$('#seek').max=String(duration);$('#seek').value='0';
+  $('#mixExport').disabled=false;$('#exportSelected').disabled=track.stems.length===0;$('#downloadStems').disabled=track.stems.length===0;$('#selectAllStems').disabled=track.stems.length===0;$('#selectNoStems').disabled=track.stems.length===0;
+  computePeaks();updateRangeLabels();updateTimes();renderStems();renderPreset();drawWave();
+ }catch(e){if(myLoad!==loadGeneration)return;buffers={};$('#stemRows').innerHTML='<div class="empty">오디오 로딩 실패: '+esc(e.message)+'</div>';toast('오디오를 열 수 없습니다: '+e.message)}
+}
+function setupWaveSelection(){
+ const box=$('#waveBox');const xAt=e=>Math.max(0,Math.min(duration,(e.clientX-box.getBoundingClientRect().left)/box.getBoundingClientRect().width*duration));
+ box.addEventListener('pointerdown',e=>{if(!active||!duration||!buffers.original)return;const at=xAt(e),dist=12*duration/Math.max(box.clientWidth,1);let mode=Math.abs(at-selectionStart)<dist?'start':Math.abs(at-selectionEnd)<dist?'end':'new';waveDrag={pointer:e.pointerId,mode,origin:at,beginStart:selectionStart,beginEnd:selectionEnd,moved:false};box.setPointerCapture(e.pointerId);e.preventDefault()});
+ box.addEventListener('pointermove',e=>{let dr=waveDrag;if(!dr||dr.pointer!==e.pointerId)return;let at=xAt(e),min=Math.min(.08,Math.max(.015,duration/4));if(Math.abs(at-dr.origin)>duration*4/Math.max(box.clientWidth,1))dr.moved=true;
+  if(dr.mode==='new'){let lo=Math.min(at,dr.origin),hi=Math.max(at,dr.origin);if(hi-lo>=min){selectionStart=lo;selectionEnd=hi}}
+  else if(dr.mode==='start'){selectionStart=Math.min(selectionEnd-min,Math.max(0,at))}
+  else{selectionEnd=Math.max(selectionStart+min,Math.min(duration,at))}
+  updateRangeLabels();updateWaveMarkers();
+ });
+ box.addEventListener('pointerup',e=>{let dr=waveDrag;if(!dr||dr.pointer!==e.pointerId)return;waveDrag=null;let at=xAt(e);if(!dr.moved&&dr.mode==='new'){selectionStart=dr.beginStart;selectionEnd=dr.beginEnd;seekTo(at)}else{chooseRange(selectionStart,selectionEnd,{move:false})}});
+ box.addEventListener('pointercancel',()=>{if(waveDrag){chooseRange(waveDrag.beginStart,waveDrag.beginEnd);waveDrag=null}});
+}
+
+let sourceObjectURL=null,sourceAudioDuration=0,sourcePreviewLoop=false;
+function showModal(){pausePlayback();$('#modal').classList.add('open');$('#jobProgress').classList.remove('show');$('#submitNew').disabled=false;switchTab('auto')}
+function hideModal(){$('#sourcePreview').pause();$('#modal').classList.remove('open')}
+function switchTab(tab){$$('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('#autoPanel').classList.toggle('hidden',tab!=='auto');$('#manualPanel').classList.toggle('hidden',tab!=='manual');$('#originalPanel').classList.toggle('hidden',tab!=='original');$('#scPanel').classList.toggle('hidden',tab!=='soundcloud');$('#sunoPanel').classList.toggle('hidden',tab!=='suno');$('#submitNew').textContent=tab==='auto'?'AI 분리 시작':tab==='manual'?'분리 스템 가져오기':tab==='soundcloud'?'SoundCloud 곡 가져오기':tab==='suno'?'Suno 곡 등록·파일 연결':'원곡 파일 열기'}
+function sourceRange(){return {start:parseTime($('#startAt').value),end:parseTime($('#endAt').value)}}
+function updateSourceRangeLabel(){let{start,end}=sourceRange();$('#sourceRangeLabel').textContent=Number.isFinite(start)&&Number.isFinite(end)&&end>start?(end-start).toFixed(2)+'초':'구간 확인 필요'}
+function installSourcePreview(){
+ $('#audioFile').onchange=()=>{let f=$('#audioFile').files?.[0];const a=$('#sourcePreview');a.pause();if(sourceObjectURL)URL.revokeObjectURL(sourceObjectURL);sourceObjectURL=f?URL.createObjectURL(f):null;sourceAudioDuration=0;a.removeAttribute('src');a.load();if(sourceObjectURL)a.src=sourceObjectURL};
+ $('#sourcePreview').onloadedmetadata=()=>{const dur=$('#sourcePreview').duration;sourceAudioDuration=Number.isFinite(dur)?dur:0;$('#startAt').value='0';$('#endAt').value=String(Math.min(60,sourceAudioDuration||60));updateSourceRangeLabel()};
+ $('#sourcePreview').ontimeupdate=()=>{let{end}=sourceRange();if(sourcePreviewLoop&&Number.isFinite(end)&&$('#sourcePreview').currentTime>=end-.03){$('#sourcePreview').pause();sourcePreviewLoop=false;$('#sourcePreviewSelection').textContent='▶ 지정 구간 미리 듣기'}};
+ $('#sourcePreviewSelection').onclick=async()=>{let{start,end}=sourceRange(),audio=$('#sourcePreview');if(!audio.src)return toast('먼저 원곡을 선택해 주세요.');if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return toast('시작·끝 시간을 확인해 주세요.');
+  if(sourcePreviewLoop&&!audio.paused){audio.pause();sourcePreviewLoop=false;$('#sourcePreviewSelection').textContent='▶ 지정 구간 미리 듣기';return}
+  audio.currentTime=Math.max(0,start);sourcePreviewLoop=true;try{await audio.play();$('#sourcePreviewSelection').textContent='Ⅱ 미리 듣기 일시정지'}catch(e){toast('브라우저 오디오 재생에 실패했습니다: '+e.message)}
+ };
+ $('#sourceSetIn').onclick=()=>{$('#startAt').value=precise($('#sourcePreview').currentTime);updateSourceRangeLabel()};
+ $('#sourceSetOut').onclick=()=>{$('#endAt').value=precise($('#sourcePreview').currentTime);updateSourceRangeLabel()};
+ $('#startAt').oninput=updateSourceRangeLabel;$('#endAt').oninput=updateSourceRangeLabel;
+}
+async function addTrack(){
+ const tab=$('[data-tab].active').dataset.tab,title=$('#newTitle').value.trim()||'UNTITLED',artist=$('#newArtist').value.trim()||'내 음악',album=$('#newAlbum').value.trim()||'MY ALBUM';
+ if(tab==='manual'){
+  const files={};$$('[data-stem-file]').forEach(input=>{if(input.files.length)files[input.dataset.stemFile]=input.files[0]});let stems=Object.keys(files);if(!stems.length)return toast('최소 하나의 스템 파일을 선택해 주세요.');
+  let t={id:'manual-'+Date.now(),title,artist,album,mode:'manual',stems,files};tracks.unshift(t);renderLibrary();hideModal();await openTrack(t);toast('분리된 스템을 불러왔습니다. 체크박스로 여러 악기를 동시에 선택해 보세요.');return;
+ }
+ if(tab==='original'){
+  const file=$('#originalFile').files[0];if(!file)return toast('원곡 파일을 선택해 주세요.');const t={id:'original-'+Date.now(),title,artist,album,mode:'original',stems:[],file};tracks.unshift(t);renderLibrary();hideModal();await openTrack(t);toast('원곡 구간 편집을 시작합니다.');return;
+ }
+ if(tab==='soundcloud')return importSoundCloud(title,artist,album);
+ if(tab==='suno')return importSuno(title,artist,album);
+ if(!remoteAvailable)return toast('AI 자동 분리는 로컬 서버가 필요합니다. 전체 프로젝트 ZIP의 README를 참고하세요.');
+ const file=$('#audioFile').files[0];if(!file)return toast('원곡 음원을 선택해 주세요.');const{start,end}=sourceRange(),seconds=end-start;
+ if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||seconds<1||seconds>480||sourceAudioDuration>0&&end>sourceAudioDuration+.15)return toast('유효한 구간을 선택해 주세요 (1~480초).');
+ const fd=new FormData();for(const[k,v]of Object.entries({title,artist,album,start:String(start),seconds:String(seconds),tracks:$('#stemNumber').value}))fd.set(k,v);fd.set('file',file);
+ const out=$('#jobProgress');out.classList.add('show');out.textContent=`원곡에서 ${precise(start)} ~ ${precise(end)} 구간을 업로드하고 있습니다.`;$('#submitNew').disabled=true;
+ try{const r=await fetch('/api/split',{method:'POST',body:fd});const j=await r.json();if(!r.ok)throw Error(j.detail||'요청 실패');out.textContent='AI가 선택한 구간의 악기별 소리를 분리하고 있습니다.';await pollJob(j.id)}catch(e){out.textContent='오류: '+e.message;toast('AI 분리 실패: '+e.message)}finally{$('#submitNew').disabled=false}
+}
+async function pollJob(id){
+ for(let i=0;i<2400;i++){
+  await new Promise(r=>setTimeout(r,1500));if(!$('#modal').classList.contains('open'))return;
+  try{let r=await fetch('/api/jobs/'+encodeURIComponent(id));let j=await r.json();$('#jobProgress').innerHTML='<strong>'+esc(j.status==='processing'?'AI 분리 중':j.status==='downloading'?'SoundCloud 가져오는 중':j.status==='ready'?'완료':'준비 중')+'</strong><div>'+esc(j.message||'')+'</div>';
+   if(j.status==='ready'){await refreshLibrary();hideModal();await openTrack(tracks.find(t=>t.id===id));toast(j.source_type==='soundcloud'?'SoundCloud 곡을 가져왔습니다. 파형에서 구간을 선택하세요.':j.source_type==='suno'?'Suno 원곡을 가져왔습니다. 선택 구간 편집과 AI 분리를 사용할 수 있습니다.':'스템을 불러왔습니다. 구간 선택과 악기 다중선택을 사용할 수 있습니다.');return}
+   if(j.status==='error')throw Error(j.message||'분리 실패');}catch(e){$('#jobProgress').textContent='오류: '+e.message;toast('분리 중 오류: '+e.message);return}
+ }
+ $('#jobProgress').textContent='진행 중입니다. 로컬 서버와 processing.log를 확인해 주세요.';
+}
+function validSoundCloudUrl(raw){
+ try{const u=new URL(String(raw).trim());return u.protocol==='https:'&&['soundcloud.com','www.soundcloud.com','m.soundcloud.com','on.soundcloud.com'].includes(u.hostname)&&u.pathname.length>1&&!u.username&&!u.password}
+ catch(e){return false}
+}
+function previewSoundCloud(){
+ const url=$('#scUrl').value.trim();if(!validSoundCloudUrl(url))return toast('SoundCloud https 링크를 입력하세요.');
+ $('#scOpenLink').href=url;$('#scOpenLink').classList.remove('hidden');
+ const iframe=document.createElement('iframe');iframe.title='SoundCloud 공식 미리듣기';iframe.loading='lazy';iframe.allow='autoplay';iframe.referrerPolicy='no-referrer';iframe.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(url)+'&color=%23f59c91&auto_play=false&hide_related=true&show_comments=false';
+ $('#scLinkPreview').replaceChildren(iframe);
+}
+async function importSoundCloud(title,artist,album){
+ const url=$('#scUrl').value.trim();if(!validSoundCloudUrl(url))return toast('SoundCloud 곡 링크를 확인해 주세요 (https://soundcloud.com/...).');
+ if(!$('#scOwned').checked)return toast('본인 제작 또는 이용 권한 확인에 동의해 주세요.');
+ if(!remoteAvailable)return toast('HTML 파일 단독으로는 링크 음원을 가져올 수 없습니다. ZIP의 로컬 서버를 실행해 주세요.');
+ if(!scAvailable)return toast('SoundCloud 가져오기에 yt-dlp와 FFmpeg가 필요합니다. pip install -r requirements.txt를 실행하세요.');
+ const out=$('#jobProgress');out.classList.add('show');out.textContent='SoundCloud에서 원곡을 가져오도록 로컬 서버에 요청했습니다.';$('#submitNew').disabled=true;
+ try{const res=await fetch('/api/soundcloud/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,title:$('#newTitle').value.trim(),artist:$('#newArtist').value.trim(),album:$('#newAlbum').value.trim(),confirmed:true})});
+  const body=await res.json();if(!res.ok)throw Error(body.detail||'SoundCloud 링크 요청 실패');await pollJob(body.id);
+ }catch(e){out.textContent='오류: '+e.message;toast('SoundCloud 가져오기 실패: '+e.message)}finally{$('#submitNew').disabled=false}
+}
+
+// Suno's share page is not an authorized audio-file download endpoint. Links can
+// be bookmarked/previewed. To edit audio, pair the link with the creator's exported file.
+function validSunoUrl(raw){
+ try{
+  const u=new URL(String(raw).trim());
+  if(u.protocol!=='https:'||!['suno.com','www.suno.com'].includes(u.hostname)||u.username||u.password||u.port)return false;
+  const parts=u.pathname.split('/').filter(Boolean);
+  return parts.length===2&&['song','s','hook'].includes(parts[0])&&/^[A-Za-z0-9_-]{5,100}$/.test(parts[1]);
+ }catch(e){return false}
+}
+function previewSuno(){
+ const url=$('#sunoUrl').value.trim();if(!validSunoUrl(url))return toast('Suno 곡 링크를 입력하세요 (suno.com/song/... 또는 /s/...).');
+ $('#sunoOpenLink').href=url;$('#sunoOpenLink').classList.remove('hidden');
+ const el=$('#sunoPreview');el.replaceChildren();
+ const u=new URL(url),m=u.pathname.match(/^\/(?:song|hook)\/([0-9a-fA-F-]{36})\/?$/);
+ if(m){const frame=document.createElement('iframe');frame.src='https://suno.com/embed/'+m[1];frame.title='Suno 공식 곡 미리듣기';frame.loading='lazy';frame.allow='autoplay; encrypted-media';frame.referrerPolicy='no-referrer';el.appendChild(frame)}
+ else {const msg=document.createElement('p');msg.className='help';msg.textContent='단축 공유 링크는 플레이어 식별이 어려울 수 있습니다. 「Suno 곡 페이지 열기」에서 미리 들어보세요.';el.appendChild(msg)}
+}
+let sunoPreviewObjectURL=null;
+function previewLocalSunoFile(){
+ const file=$('#sunoFile').files[0],el=$('#sunoAudioPreview');el.pause();el.classList.toggle('hidden',!file);
+ if(sunoPreviewObjectURL)URL.revokeObjectURL(sunoPreviewObjectURL);
+ sunoPreviewObjectURL=file?URL.createObjectURL(file):null;
+ if(sunoPreviewObjectURL)el.src=sunoPreviewObjectURL;else el.removeAttribute('src');
+}
+async function importSuno(title,artist,album){
+ const url=$('#sunoUrl').value.trim();if(!validSunoUrl(url))return toast('Suno 공유 링크 형식을 확인해 주세요.');
+ if(!$('#sunoOwned').checked)return toast('본인 제작 또는 편집 권한 확인에 체크해 주세요.');
+ const file=$('#sunoFile').files[0];
+ if(!file){
+  discardSunoBookmark(url);
+  const t={id:'suno-link-'+Date.now(),mode:'suno_link',title,artist,album,source_url:url,stems:[]};tracks.unshift(t);persistSunoBookmarks();renderLibrary();hideModal();await openTrack(t);toast('Suno 곡 링크를 보관했습니다. 파일을 연결하면 편집할 수 있습니다.');return;
+ }
+ const allowed=['wav','mp3','flac','m4a','aac','ogg','aiff','aif','opus'];
+ const ext=file.name.split('.').pop().toLowerCase();if(!allowed.includes(ext))return toast('MP3, WAV, FLAC, M4A 등 오디오 파일을 선택해 주세요.');
+ if(file.size>300*1024*1024)return toast('300MB 이하의 오디오 파일을 선택해 주세요.');
+ if(!remoteAvailable){
+  discardSunoBookmark(url);
+  const t={id:'suno-local-'+Date.now(),mode:'suno_local',title,artist,album,source_url:url,stems:[],file};tracks.unshift(t);renderLibrary();hideModal();await openTrack(t);toast('Suno 원곡을 불러왔습니다. 오디오 편집 가능 / AI 분리는 로컬 서버 실행 후 가능합니다.');return;
+ }
+ const out=$('#jobProgress');out.classList.add('show');out.textContent='Suno에서 내려받은 원곡을 로컬 서버에 보관하고 있습니다.';$('#submitNew').disabled=true;
+ try{
+  const data=new FormData();data.set('file',file);data.set('url',url);data.set('title',title);data.set('artist',artist);data.set('album',album);data.set('confirmed','true');
+  const response=await fetch('/api/suno/import',{method:'POST',body:data});const job=await response.json();
+  if(!response.ok)throw Error(job.detail||'Suno 파일 가져오기에 실패했습니다.');
+  discardSunoBookmark(url);await refreshLibrary();hideModal();const t=tracks.find(t=>t.id===job.id);if(t)await openTrack(t);toast('Suno 원곡이 라이브러리에 저장됐습니다. 선택 구간의 AI 분리도 가능합니다.');
+ }catch(e){out.textContent='오류: '+e.message;toast('Suno 파일 등록 실패: '+e.message)}finally{$('#submitNew').disabled=false}
+}
+async function splitSoundCloudSelection(){
+ if(!remoteAvailable||!active||!['soundcloud','suno','suno_local'].includes(active.mode))return toast('AI 분리할 원곡을 선택하고 로컬 서버를 실행해 주세요.');
+ const length=selectionEnd-selectionStart;
+ if(!(length>=1&&length<=480))return toast('먼저 파형에서 1~480초 구간을 선택해 주세요.');
+ const source=active;const btn=$('#scSplitButton');btn.disabled=true;$('#scSplitStatus').textContent=`${precise(selectionStart)} ~ ${precise(selectionEnd)} 구간을 AI 분리 준비 중…`;
+ try{let res;
+  if(source.mode==='suno_local'){
+   const fd=new FormData();fd.set('file',source.file);fd.set('title',source.title);fd.set('artist',source.artist);fd.set('album',source.album);fd.set('source_url',source.source_url||'');fd.set('start',String(selectionStart));fd.set('seconds',String(length));fd.set('tracks',$('#scSplitNumber').value);
+   res=await fetch('/api/split',{method:'POST',body:fd});
+  }else{
+   res=await fetch('/api/jobs/'+encodeURIComponent(source.id)+'/split',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({start:selectionStart,seconds:length,tracks:Number($('#scSplitNumber').value)})});
+  }
+  const job=await res.json();if(!res.ok)throw Error(job.detail||'AI 분리 시작 실패');
+  for(let i=0;i<2400;i++){
+   await new Promise(r=>setTimeout(r,1500));const rr=await fetch('/api/jobs/'+encodeURIComponent(job.id));const j=await rr.json();if(!rr.ok)throw Error(j.detail||'진행 상태 조회 실패');
+   $('#scSplitStatus').textContent=j.message||'분리 중…';
+   if(j.status==='ready'){await refreshLibrary();const done=tracks.find(t=>t.id===job.id);if(done)await openTrack(done);toast('선택 구간의 악기 분리가 완료됐습니다. 원하는 악기를 다중 선택해 미리 들어보세요.');return}
+   if(j.status==='error')throw Error(j.message||'악기 분리에 실패했습니다.');
+  }
+  throw Error('장시간 처리 중입니다. 새로 고침한 뒤 라이브러리를 확인하세요.');
+ }catch(e){$('#scSplitStatus').textContent='오류: '+e.message;toast('구간 분리 실패: '+e.message)}finally{btn.disabled=false}
+}
+function setup(){
+ tracks=savedSunoBookmarks().concat([{id:'demo-one',title:'NIGHT SIGNAL',artist:'STEM CLUB ORIGINAL',album:'SOUND LAB / SAMPLE',stems:['vocals','drums','bass','other'],mode:'demo',seconds:15}]);renderLibrary();
+ $('#quickSuno').onclick=()=>{showModal();switchTab('suno')};$('#quickSoundCloud').onclick=()=>{showModal();switchTab('soundcloud')};$('#addButton').onclick=showModal;$('#navAdd').onclick=showModal;$('#navLibrary').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#navReset').onclick=()=>applyPreset('all');$('#trackReset').onclick=()=>applyPreset('all');
+ $('#playButton').onclick=()=>playing?pausePlayback():startPlayback();$('#mixPreview').onclick=()=>playing?pausePlayback():startPlayback();$('#previewRegion').onclick=()=>{position=selectionStart;pausePlayback();startPlayback()};
+ $('#stopButton').onclick=stopPlayback;$('#restartButton').onclick=()=>seekTo(selectionStart);
+ $('#loopCheck').onchange=()=>toast($('#loopCheck').checked?'선택 구간을 반복 재생합니다.':'선택 구간을 한 번만 재생합니다.');
+ $('#mixExport').onclick=exportMix;$('#downloadStems').onclick=()=>downloadMany(false);$('#exportSelected').onclick=()=>downloadMany(true);
+ $('#selectAllStems').onclick=()=>{if(!active)return;selectedStems=new Set(active.stems);solo.clear();muted.clear();preset='custom';renderStems();renderPreset();updateLiveMix()};
+ $('#selectNoStems').onclick=()=>{selectedStems.clear();solo.clear();preset='custom';renderStems();renderPreset();updateLiveMix()};
+ $$('.preset').forEach(b=>b.onclick=()=>applyPreset(b.dataset.preset));$('#seek').oninput=e=>seekTo(+e.target.value);
+ $('#regionStart').addEventListener('change',()=>{let n=parseTime($('#regionStart').value);if(Number.isFinite(n)&&n<selectionEnd)chooseRange(n,selectionEnd);else{toast('구간 시작 시각이 올바르지 않습니다.');updateRangeLabels()}});
+ $('#regionEnd').addEventListener('change',()=>{let n=parseTime($('#regionEnd').value);if(Number.isFinite(n)&&n>selectionStart)chooseRange(selectionStart,n);else{toast('구간 끝 시각이 올바르지 않습니다.');updateRangeLabels()}});
+ $('#setIn').onclick=()=>{if(position>=selectionEnd-.08){toast('현재 위치가 끝보다 앞에 있어야 합니다.');return}chooseRange(position,selectionEnd)};
+ $('#setOut').onclick=()=>{if(position<=selectionStart+.08){toast('현재 위치가 시작보다 뒤에 있어야 합니다.');return}chooseRange(selectionStart,position)};
+ $('#selectWhole').onclick=()=>chooseRange(0,duration,{move:true});setupWaveSelection();
+ $('#closeModal').onclick=hideModal;$('#cancelModal').onclick=hideModal;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')hideModal()});$$('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('#submitNew').onclick=addTrack;
+ $('#scPreviewButton').onclick=previewSoundCloud;$('#sunoPreviewButton').onclick=previewSuno;$('#sunoFile').onchange=previewLocalSunoFile;$('#scSplitButton').onclick=splitSoundCloudSelection;$('#stemInputs').innerHTML=Object.entries(STEM_META).map(([n,m])=>`<div class="field"><label>${m.icon} ${m.label}</label><input type="file" data-stem-file="${n}" accept="audio/*,.flac,.m4a,.wav"/></div>`).join('');installSourcePreview();
+ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement?.tagName)&&!$('#modal').classList.contains('open')){e.preventDefault();playing?pausePlayback():startPlayback()}if(e.key==='Escape')hideModal()});
+ window.addEventListener('resize',()=>{if(active&&Object.keys(buffers).length)drawWave()});
+ switchTab('auto');openTrack(tracks[0]);initHealth();
+}
+setup();
+</script></body></html>
